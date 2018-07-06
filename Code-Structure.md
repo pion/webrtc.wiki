@@ -1,0 +1,7 @@
+> This article contains the code structure of the project and related protocols.
+
+There are three folders here, respectively, `examples`, `internal`, `pkg`.
+
+- `examples`: features display of current project
+- `internal`: business related modules
+- `pkg`: independent common modules
