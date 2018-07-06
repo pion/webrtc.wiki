@@ -1,5 +1,5 @@
 1. [Overview](https://github.com/pions/webrtc/wiki)
-2. [User Docs](https://github.com/pions/webrtc/User-Docs)
+2. [User Docs](https://github.com/pions/webrtc/wiki/User-Docs)
 3. [Dev Docs](https://github.com/pions/webrtc/wiki/Dev-Docs)
     1. [Code Structure](https://github.com/pions/webrtc/wiki/Code-Structure)
     2. [Relative Drafts And Usages](https://github.com/pions/webrtc/wiki/Relative-Drafts-And-Usages)
