@@ -6,16 +6,79 @@
 
 
 ## Protocols
+These are the protocols that make up the full WebRTC stack. The listed Sub-protocols are mentioned in the WebRTC spec.
+
+### WebRTC
+  **API spec:** https://w3c.github.io/webrtc-pc/
+
+  **Protocol overview:** https://tools.ietf.org/wg/rtcweb/
+
+  **Transports overview:** https://tools.ietf.org/html/draft-ietf-rtcweb-transports
+
+  **Data-channel overview:** https://tools.ietf.org/html/draft-ietf-rtcweb-data-channel
 
 ### ICE
-  **Usage:**
+  **Spec:** [RFC5245Bis](https://tools.ietf.org/html/draft-ietf-ice-rfc5245bis)
+
+  **Usage:** Used to establish a p2p connection by gathering network addresses using STUN and TURN and trying different combinations.
+
+  **Sub-specs:**
+
+- [IPv6](https://tools.ietf.org/html/draft-ietf-rtcweb-transports#section-3.1) support
+- [RFC6544](https://tools.ietf.org/html/rfc6544): ICE-TCP candidates
+- [Trickle ICE](https://tools.ietf.org/html/draft-ietf-ice-trickle)
+- [Dual Stack Fairness](https://tools.ietf.org/html/draft-ietf-mmusic-ice-dualstack-fairness)
 
 ### SDP
-  **Usage:**
+  **Spec:** [RFC4566](https://tools.ietf.org/html/rfc4566)
+
+  **Usage:** Used to negotiate capabilities between peers. The capabilities include but are not limited to: networking details, media tracks, data channel information.
 
 ### STUN
-  **Usage:**
+  **Spec:** [RFC5389](https://tools.ietf.org/html/rfc5389)
+
+  **Usage:** Used to identify your external IP address and keep a NAT binding alive until a direct connection to a peer can be established.
+
+  **Sub-specs:**
+
+- IPv6 support (part of the main spec).
+- [(TLS-over-)TCP](https://tools.ietf.org/html/rfc5389#section-7.2.2)
+- [ALTERNATE-SERVER](https://tools.ietf.org/html/rfc5389#section-11)
 
 ### TURN
-  **Usage:**
 
+  **Spec:** [RFC5766](https://tools.ietf.org/html/rfc5766)
+
+  **Usage:** Used to relay network traffic through the TRUN server. This is required in networks where direct p2p connection cannot be established due to highly restrictive NAT(s).
+
+  **Sub-specs:**
+
+- [RFC6156](https://tools.ietf.org/html/rfc6156): TURN Extension for IPv6
+- [(TLS-over-)TCP](https://tools.ietf.org/html/rfc5766#section-2.1) Sending over TCP or TLS-over-TCP
+
+### DTLS
+  **Spec:** [RFC6347](https://tools.ietf.org/html/rfc6347)
+
+  **Usage:** Datagram Transport Layer Security
+
+  **Sub-specs:**
+
+- [DTLS-SRTP Multiplexing](https://tools.ietf.org/html/rfc5764#section-5.1.2)
+- [RFC7983] Multiplexing Scheme Updates for SRTP Extension for DTLS
+
+### SCTP
+  **Spec:** [RFC4960](https://tools.ietf.org/html/rfc4960)
+
+  **Usage:**  Stream Control Transmission Protocol
+
+  **Sub-specs:**
+
+- [RFC3758](https://tools.ietf.org/html/rfc3758): SCTP Partial Reliability Extension
+- [RFC7496](https://tools.ietf.org/html/rfc7496): Additional Policies for Partially Reliable Extension
+- [RFC6525](https://tools.ietf.org/html/rfc6525): SCTP Stream Reconfiguration
+- [RFC8260](https://tools.ietf.org/html/rfc8260): Stream Schedulers and User Message Interleaving for the SCTP
+- [RFC8261](https://tools.ietf.org/html/rfc8261): DTLS Encapsulation of SCTP Packets
+- [RFC4821](https://tools.ietf.org/html/rfc4821): Packetization Layer Path MTU Discovery
+- [RFC4820](https://tools.ietf.org/html/rfc4820): Padding Chunk and Parameter for SCTP
+- [RFC5061](https://tools.ietf.org/html/rfc5061): SCTP Dynamic Address Reconfiguration
+ 
