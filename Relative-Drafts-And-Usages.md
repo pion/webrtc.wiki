@@ -34,6 +34,10 @@ These are the protocols that make up the full WebRTC stack. The listed Sub-proto
 
   **Usage:** Used to negotiate capabilities between peers. The capabilities include but are not limited to: networking details, media tracks, data channel information.
 
+  **Extensions**
+
+- [RFC3264](https://tools.ietf.org/html/rfc3264) An Offer/Answer Model
+
 ### STUN
   **Spec:** [RFC5389](https://tools.ietf.org/html/rfc5389)
 
