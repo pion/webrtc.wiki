@@ -65,6 +65,18 @@ These are the protocols that make up the full WebRTC stack. The listed Sub-proto
 - [RFC6156](https://tools.ietf.org/html/rfc6156): TURN Extension for IPv6
 - [(TLS-over-)TCP](https://tools.ietf.org/html/rfc5766#section-2.1) Sending over TCP or TLS-over-TCP
 
+### RTP
+
+  **Spec:** [RFC3550](https://tools.ietf.org/html/rfc3550)
+
+  **Usage:** The real-time transport protocol provides end-to-end network transport functions suitable for applications transmitting real-time data, such as audio or video.
+
+  **Sub-specs:**
+
+- [RFC5761](https://tools.ietf.org/html/rfc5761) Multiplexing RTP data packets and RTP Control Protocol
+- [RFC7022](https://tools.ietf.org/html/rfc7022) Canonical Names (CNAMEs)
+- [RFC8108](https://tools.ietf.org/html/rfc8108) Sending Multiple RTP Streams in a Single RTP Session
+
 ### DTLS
   **Spec:** [RFC6347](https://tools.ietf.org/html/rfc6347)
 
