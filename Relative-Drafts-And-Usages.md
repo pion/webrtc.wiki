@@ -37,6 +37,9 @@ These are the protocols that make up the full WebRTC stack. The listed Sub-proto
   **Extensions**
 
 - [RFC3264](https://tools.ietf.org/html/rfc3264) An Offer/Answer Model
+- [RFC5576](https://tools.ietf.org/html/rfc5576) Source-Specific Media Attributes (ssrc, ssrc-group, cname and fmtp)
+- [draft-alvestrand-mmusic-msid](https://tools.ietf.org/html/draft-alvestrand-mmusic-msid-02) Cross Session Stream Identification (msid-semantic and WMS)
+- [draft-ietf-mmusic-msid](https://tools.ietf.org/html/draft-ietf-mmusic-msid-14) Grouping Framework (group and mid)
 
 ### STUN
   **Spec:** [RFC5389](https://tools.ietf.org/html/rfc5389)
