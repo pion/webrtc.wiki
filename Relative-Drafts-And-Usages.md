@@ -1,33 +1,17 @@
-**TODO**
-
-- [ ] List the protocols used in the project
-- [ ] What are the issues that these protocols used to solve
-
-
-
-## Protocols
+## WebRTC Stack
 These are the protocols that make up the full WebRTC stack. The listed Sub-protocols are mentioned in the WebRTC spec.
+<div align="center">[[/images/stack/WebRTC.png|WebRTC Stack]]</div>
 
-### WebRTC
+### WebRTC API
   **API spec:** https://w3c.github.io/webrtc-pc/
 
-  **Protocol overview:** https://tools.ietf.org/wg/rtcweb/
+  **Draft overview:** https://tools.ietf.org/wg/rtcweb/
+
+  **WebRTC overview:** https://tools.ietf.org/html/draft-ietf-rtcweb-overview
 
   **Transports overview:** https://tools.ietf.org/html/draft-ietf-rtcweb-transports
 
   **Data-channel overview:** https://tools.ietf.org/html/draft-ietf-rtcweb-data-channel
-
-### ICE
-  **Spec:** [RFC5245Bis](https://tools.ietf.org/html/draft-ietf-ice-rfc5245bis)
-
-  **Usage:** Used to establish a p2p connection by gathering network addresses using STUN and TURN and trying different combinations.
-
-  **Sub-specs:**
-
-- [IPv6](https://tools.ietf.org/html/draft-ietf-rtcweb-transports#section-3.1) support
-- [RFC6544](https://tools.ietf.org/html/rfc6544): ICE-TCP candidates
-- [Trickle ICE](https://tools.ietf.org/html/draft-ietf-ice-trickle)
-- [Dual Stack Fairness](https://tools.ietf.org/html/draft-ietf-mmusic-ice-dualstack-fairness)
 
 ### SDP
   **Spec:** [RFC4566](https://tools.ietf.org/html/rfc4566)
@@ -42,6 +26,22 @@ These are the protocols that make up the full WebRTC stack. The listed Sub-proto
 - [RFC4574](https://tools.ietf.org/html/rfc4574) Label Attribute
 - [draft-alvestrand-mmusic-msid](https://tools.ietf.org/html/draft-alvestrand-mmusic-msid-02) Cross Session Stream Identification (msid-semantic and WMS)
 - [draft-ietf-mmusic-msid](https://tools.ietf.org/html/draft-ietf-mmusic-msid-14) Grouping Framework (group and mid)
+
+### ORTC API
+  **API spec:** http://draft.ortc.org/
+
+### ICE
+  **Spec:** [RFC5245Bis](https://tools.ietf.org/html/draft-ietf-ice-rfc5245bis)
+
+  **Usage:** Used to establish a p2p connection by gathering network addresses using STUN and TURN and trying different combinations.
+
+  **Sub-specs:**
+
+- [IPv6](https://tools.ietf.org/html/draft-ietf-rtcweb-transports#section-3.1) support
+- [RFC6544](https://tools.ietf.org/html/rfc6544): ICE-TCP candidates
+  - [RFC4571](https://tools.ietf.org/html/rfc4571): RTP Framing
+- [Trickle ICE](https://tools.ietf.org/html/draft-ietf-ice-trickle)
+- [Dual Stack Fairness](https://tools.ietf.org/html/draft-ietf-mmusic-ice-dualstack-fairness)
 
 ### STUN
   **Spec:** [RFC5389](https://tools.ietf.org/html/rfc5389)
@@ -65,9 +65,9 @@ These are the protocols that make up the full WebRTC stack. The listed Sub-proto
 - [RFC6156](https://tools.ietf.org/html/rfc6156): TURN Extension for IPv6
 - [(TLS-over-)TCP](https://tools.ietf.org/html/rfc5766#section-2.1) Sending over TCP or TLS-over-TCP
 
-### RTP
+### SRTP
 
-  **Spec:** [RFC3550](https://tools.ietf.org/html/rfc3550)
+  **Spec:** [RFC3711](https://tools.ietf.org/html/rfc3711) The Secure Real-time Transport Protocol
 
   **Usage:** The real-time transport protocol provides end-to-end network transport functions suitable for applications transmitting real-time data, such as audio or video.
 
