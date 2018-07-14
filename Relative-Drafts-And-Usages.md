@@ -50,6 +50,7 @@ These are the protocols that make up the full WebRTC stack. The listed Sub-proto
 
   **Sub-specs:**
 
+- [RFC7064](https://tools.ietf.org/html/rfc7064) URI Scheme for STUN
 - IPv6 support (part of the main spec).
 - [(TLS-over-)TCP](https://tools.ietf.org/html/rfc5389#section-7.2.2)
 - [ALTERNATE-SERVER](https://tools.ietf.org/html/rfc5389#section-11)
@@ -62,6 +63,7 @@ These are the protocols that make up the full WebRTC stack. The listed Sub-proto
 
   **Sub-specs:**
 
+- [RFC7065](https://tools.ietf.org/html/rfc7065) URI Scheme for TURN
 - [RFC6156](https://tools.ietf.org/html/rfc6156): TURN Extension for IPv6
 - [(TLS-over-)TCP](https://tools.ietf.org/html/rfc5766#section-2.1) Sending over TCP or TLS-over-TCP
 
