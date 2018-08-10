@@ -11,7 +11,6 @@ These are the protocols that make up the full WebRTC stack. The listed Sub-proto
 
   **Transports overview:** https://tools.ietf.org/html/draft-ietf-rtcweb-transports
 
-  **Data-channel overview:** https://tools.ietf.org/html/draft-ietf-rtcweb-data-channel
 
 ### SDP
   **Spec:** [RFC4566](https://tools.ietf.org/html/rfc4566)
@@ -29,6 +28,14 @@ These are the protocols that make up the full WebRTC stack. The listed Sub-proto
 
 ### ORTC API
   **API spec:** http://draft.ortc.org/
+
+### Data Channels
+  **Spec:** [draft-ietf-rtcweb-data-channel](https://tools.ietf.org/html/draft-ietf-rtcweb-data-channel)
+
+  **Usage:** Non-media data transport using WebRTC.
+  
+  **Sub-specs:**
+- [draft-ietf-rtcweb-data-protocol](https://tools.ietf.org/html/draft-ietf-rtcweb-data-protocol)
 
 ### ICE
   **Spec:** [RFC5245Bis](https://tools.ietf.org/html/draft-ietf-ice-rfc5245bis)
