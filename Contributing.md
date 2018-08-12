@@ -28,6 +28,11 @@ Currently pion-WebRTC is inconsistent about its logging, we just use the `fmt` p
 
 Someone needs to look at other libraries and find the idiomatic way to implement logging. Do we implement levels, do we allow people to pass their own logger implementation?
 
+### Build a media server powered by pion-WebRTC
+Start a thread on the mailing list and get feedback around this. Building a media server could enable a lot of people to build cool things.
+
+I am not sure what the feature set would be, but it is only worth doing if we can do something different/interesting then existing projects.
+
 ### Helping Community Projects
 There are lots of interesting projects that pion-WebRTC could be used with, these are just some of them. Feel free to add more!
 - [go-libp2p](https://github.com/libp2p/go-libp2p) ([issue](https://github.com/libp2p/go-libp2p/issues/188))
