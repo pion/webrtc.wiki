@@ -23,6 +23,11 @@ Once your PR is ready you just need one review by a pion-WebRTC developer, then 
 All the following projects are currently unowned, so feel free to work on anything here!
 If you do start on something please reach out so we can remove it from the list
 
+### Logging API
+Currently pion-WebRTC is inconsistent about its logging, we just use the `fmt` package and don't have any levels.
+
+Someone needs to look at other libraries and find the idiomatic way to implement logging. Do we implement levels, do we allow people to pass their own logger implementation?
+
 ### Add an example of pion-WebRTC <-> pion-WebRTC
 
 ### Add e2e tests of pion-WebRTC <-> pion-WebRTC
