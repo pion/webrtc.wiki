@@ -46,6 +46,20 @@ Currently it isn't possible to cross-compile pion-WebRTC for mobile. Implementin
 
 ### Add e2e tests of pion-WebRTC <-> Chromium
 
+### Handle RTP packet loss
+We currently don't handle RTP packet loss either way, implementing both would be really interesting
+
+* Add inbound/outbound RTP jitterbuffers that emit/handle NACKs
+* Grow/Shrink the latency dynamically
+* Add a output/graphs so users can debug their packet loss
+
+### Improve ICE
+Currently our ICE implementation is very naive, these are the things that need to get better
+
+* Support ICE-lite peers
+* Choose the best peer, not just the first that arrives (measure RTT etc..)
+* Actually assert the validity of incoming packets (right now we only check that the packet comes from the right IP)
+
 ### Port DTLS code to Native Go (instead of OpenSSL)
 We have a Wiki article explaining DTLS, and its purpose in the WebRTC stack [here](https://github.com/pions/webrtc/wiki/Relative-Drafts-And-Usages#dtls)
 
