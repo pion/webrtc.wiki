@@ -28,6 +28,8 @@ Currently pion-WebRTC is inconsistent about its logging, we just use the `fmt` p
 
 Someone needs to look at other libraries and find the idiomatic way to implement logging. Do we implement levels, do we allow people to pass their own logger implementation?
 
+### Add commit message formatting rules, and git hooks to enforce them
+
 ### Add an example of pion-WebRTC <-> pion-WebRTC
 
 ### Add e2e tests of pion-WebRTC <-> pion-WebRTC
