@@ -28,6 +28,16 @@ Currently pion-WebRTC is inconsistent about its logging, we just use the `fmt` p
 
 Someone needs to look at other libraries and find the idiomatic way to implement logging. Do we implement levels, do we allow people to pass their own logger implementation?
 
+### Helping Community Projects
+There are lots of interesting projects that pion-WebRTC could be used with, these are just some of them. Feel free to add more!
+- [go-libp2p](https://github.com/libp2p/go-libp2p) ([issue](https://github.com/libp2p/go-libp2p/issues/188))
+- [WebTorrent](https://github.com/webtorrent/webtorrent) support for [anacrolix/torrent](https://github.com/anacrolix/torrent) ([issue](https://github.com/anacrolix/torrent/issues/138))
+- [CoreOS](https://coreos.com) Sean-Der reached out but didn't hear. Someone should email the dev list to see if there is still interest maybe? [project](https://github.com/coreos/go-webrtc-datachannel)
+- [LivePeer](https://github.com/livepeer) ([issue](https://github.com/livepeer/lpms/issues/38), [issue](https://github.com/livepeer/project-management/issues/5))
+
+### Mobile Support
+Currently it isn't possible to cross-compile pion-WebRTC for mobile. Implementing this would open up a lot of interesting possibilities
+
 ### Add commit message formatting rules, and git hooks to enforce them
 
 ### Add an example of pion-WebRTC <-> pion-WebRTC
