@@ -28,6 +28,9 @@ Currently pion-WebRTC is inconsistent about its logging, we just use the `fmt` p
 
 Someone needs to look at other libraries and find the idiomatic way to implement logging. Do we implement levels, do we allow people to pass their own logger implementation?
 
+### Enable disabled linters
+Some of our linters are turned off because the effort to fix the issues was too high at the time, turning them on [here](https://github.com/pions/webrtc/blob/master/.golangci.yml#L9) and fixing them in a PR would be a huge help for code quality.
+
 ### Public Website
 Start a public website build with hugo. It would be a nice way for us to quickly communicate what pion-WebRTC is, projects that use it and try to get people excited about it.
 
