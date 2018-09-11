@@ -13,7 +13,9 @@ Thank you for contributing! Every PR is different, but here are some high level 
   - Try to conform to the WebRTC JS API as closely as possible. Users should be able to use API without even reading the docs.
   - Should be actionable. Many parts of the WebRTC API don't apply to our use cases, use your best judgement.
   - If you are creating something new, create an example to demo it and help users explore it quickly!
-  - Seperate into reusable modules so others can easily read and reuse your work.
+  - Separate into reusable modules so others can easily read and reuse your work.
+* Install the commit message hook `ln -r -s .github/lint-commit-message.sh .git/hooks/commit-msg`
+  - This is tested in CI, the rules are available [here](https://github.com/pions/webrtc/blob/master/.github/lint-commit-message.sh)
 * Create your PR early. Even if the code isn't complete this gives others the chance to know your working on it.
 * Make sure all the linters and checks pass, for extra credit try to even raise the code coverage!
 
