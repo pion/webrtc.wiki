@@ -256,11 +256,11 @@ The tight coupling of Transports now allows them to talk to each other. One scen
 How would you implement this? Can we have a generic API for 'events'?
 
 ## parsing multiple time
-I don't think this will be large performance concern, but is it an issue we need to parse multiple times? If Transports can only send/recv `[]byte` will we be Marshaling/Unmarshaling multiple times? How would you implement DataChannel sending an SCTP message?
+I don't think this will be large performance concern, but is it an issue we need to parse multiple times? This might be doing lots of pointless copies. If Transports can only send/recv `[]byte` will we be Marshaling/Unmarshaling multiple times? How would you implement DataChannel sending an SCTP message?
 
 1.) DataChannel Transport constructs a SCTP struct, and populates the values
 2.) DataChannel does an unmarshal to send via SCTP
 3.) SCTP Marshals because it needs data about the SCTP packet we want to send
 
-## Trying to satisfy interfaces that don't make sense
+## Implementing interfaces that we can't satisfy
 I think this is only an issue for SRTP/DataChannel/ICE but what will LocalAddr/RemoteAddr return (just be nil?) I actually don't even think this an issue just asserting! But that is really cool, people can use ICE and hook it up to anything that wants to write generic data over the internet.
