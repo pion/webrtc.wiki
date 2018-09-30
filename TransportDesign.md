@@ -36,7 +36,7 @@ it isn't async so provides simple Encrypt/Decrypt blocking APIs
 
 
 ## Proposed API
-The new API is designed to take advantage of Go channels, and copies the paradigm of 'Transport Chaining'
+The new API is designed to take advantage of Go channels, and tries copy the pattern of 'Transport Chaining' see in WebRTC documentation.
 
 A new package will be created `internal/transport`, this package will contain chainable transports that all inherit from a generic
 interface. Transports that that implement it will also add their own generic APIs, but MUST be MT safe.
@@ -90,5 +90,10 @@ func (r *RTCPeerConnection) Start() {
 func (r *RTCPeerConnection) SendRTPPacket(p *rtp.Packet) {
     r.srtpTransport.Send(p)
 }
+## Notes
+This design isn't concerned with someday exporting parts of `pion-WebRTC`. I don't see much value in that, one of the mistakes of the TURN server was exporting STUN. It would have been better that we exported it after we started the WebRTC project, then we would have known the API we wanted.
+
+Instead we designed it for a theoretical user, which ended up being much different then we expected. 
+
 ```
 # Feedback
