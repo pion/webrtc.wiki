@@ -90,10 +90,11 @@ func (r *RTCPeerConnection) Start() {
 func (r *RTCPeerConnection) SendRTPPacket(p *rtp.Packet) {
     r.srtpTransport.Send(p)
 }
+```
+
 ## Notes
 This design isn't concerned with someday exporting parts of `pion-WebRTC`. I don't see much value in that, one of the mistakes of the TURN server was exporting STUN. It would have been better that we exported it after we started the WebRTC project, then we would have known the API we wanted.
 
 Instead we designed it for a theoretical user, which ended up being much different then we expected. 
 
-```
 # Feedback
