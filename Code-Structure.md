@@ -5,3 +5,8 @@ There are three folders here, respectively, `examples`, `internal`, `pkg`.
 - `examples`: features display of current project
 - `internal`: business related modules
 - `pkg`: independent common modules
+
+# Design Proposals
+[TransportDesign](https://github.com/pions/webrtc/wiki/TransportDesign)
+
+# Architecture
