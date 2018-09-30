@@ -35,12 +35,12 @@ it isn't async so provides simple Encrypt/Decrypt blocking APIs
 
 
 
-## Proposed API
+## Proposed API: Sean
 The new API is designed to take advantage of Go channels, and tries copy the pattern of 'Transport Chaining' see in WebRTC documentation.
 
 A new package will be created `internal/transport`, this package will contain chainable transports that all inherit from a generic
 interface. Transports that that implement it will also add their own generic APIs, but MUST be MT safe.
-```
+```go
 type Transport interface {
   // Stop tears down the transport, cleaning up any state.
   Stop()
@@ -62,8 +62,8 @@ With the following instances
 * internal/Transport.SCTP
 * internal/Transport.SRTP
 
-## Example usage
-```
+### Example usage
+```go
 package webrtc
 
 type RTCPeerConnection struct {
@@ -92,9 +92,158 @@ func (r *RTCPeerConnection) SendRTPPacket(p *rtp.Packet) {
 }
 ```
 
-## Notes
+### Notes
 This design isn't concerned with someday exporting parts of `pion-WebRTC`. I don't see much value in that, one of the mistakes of the TURN server was exporting STUN. It would have been better that we exported it after we started the WebRTC project, then we would have known the API we wanted.
 
 Instead we designed it for a theoretical user, which ended up being much different then we expected. 
 
-# Feedback
+### Feedback
+
+Backkem:
+- Transports knowing about each other could lead to circularity issues.
+- Do transports need each others data structs? Or do you also mean to pass events using Send/Recv?
+- Lots of ``interface{}`` creeps me out :/
+
+## Proposed API: Backkem
+This proposal is inspired by work done in ``libp2p/go-libp2p-transport``, ``perlin-network/noise`` and ``xtaci/kcp-go``.
+In addition, it mirrors some basic interfaces in the ``io`` and ``net`` package.
+Note: Some details may be missing but the overall approach seems feasible.
+
+```go
+// Transport represents a layer-able transport
+type Transport interface {
+  Dial(Conn) (Conn, error)
+  Listen(Conn) (net.Listener, error)
+}
+
+// Conn is a minimal clone of the net.Conn interface to reduce implementation overhead. Could be completed down the line.
+type Conn interface {
+  // Read reads data from the connection.
+  Read(b []byte) (n int, err error)
+
+  // Write writes data to the connection.
+  Write(b []byte) (n int, err error)
+
+  // LocalAddr returns the local network address.
+  LocalAddr() net.Addr
+
+  // RemoteAddr returns the remote network address.
+  RemoteAddr() net.Addr
+
+  // Close shuts down the transport and the underlying transports
+  // Any blocked Accept operations will be unblocked and return errors.
+  Close()
+}
+```
+
+The net.Listener interface for reference:
+```go
+type Listener interface {
+    // Accept waits for and returns the next connection to the listener.
+    Accept() (Conn, error)
+
+    // Close closes the listener.
+    // Any blocked Accept operations will be unblocked and return errors.
+    Close() error
+
+    // Addr returns the listener's network address.
+    Addr() Addr
+}
+```
+
+With the following instances:
+* internal/Transport.ICE
+  - Dial & Listen return once the first candidate valid pair binding succeeds. At that point upper lagers may start talking.
+  - Read/Write calls Read/Write on the current best valid candidate pair.
+* internal/Transport.DTLS
+  - Dial & Listen return once the handshake succeeds. At that point upper lagers may start talking.
+  - Read/Write encrypts the data and calls Read/Write on the underlying conn.
+* internal/Transport.SRTP
+  - Read/Write calls Read/Write on the underlying conn.
+* internal/Transport.SCTP
+  - Dial & Listen return once SCTP Init succeeds. At that point upper lagers may start talking.
+  - Read/Write do the needed queuing and calls Read/Write on the underlying conn.
+* internal/Transport.DataChannel: In charge data channel connections (Seems best to split Binary/Text in the WebRTC layer)
+  - Dial & Listen return once the data channel is open. At that point upper lagers may start talking. 
+  - Read/Write wraps the data and calls Read/Write on the underlying conn.
+
+Each instance has a specialized constructor for passing options. In addition, they expose their own specific methods for introspection by the upper WebRTC layer. Some of the protocol RFCs actually contain recommendations for those. Any values used by these methods will be translated into their RTP* alternatives by the WebRTC layer this entails some code duplication but the internal state will be safe.
+
+It seems advisable to create a ``TransportBuilder`` that can dynamically build the correct transport based on the SDP info. This is also where protocol re-starts would be handled. And we could do things like avoid spinning up SCTP when no data channels are used.
+
+### Example usage
+The following show an example of API usage. The examples hides some edge cases and error handling for clarity.
+
+```go
+// # Initialization
+
+iceTransport := NewICETransport(specificOptions...)
+dtlsTransport := NewDTLSTransport(specificOptions...)
+
+srtpTransport := NewSRTPTransport(specificOptions...)
+
+sctpTransport := NewSCTPTransport(specificOptions...)
+dcTransport := NewDCTransport(specificOptions...)
+
+// # Dial
+
+// Note: This example will probably need some muxers for (de-)multiplexing the different protocols, E.g.: NewABMux(a Conn, b Conn) Conn
+//       I see this as a positive since now this logic is kinda hidden in port-send and port-receive
+
+iceConn, _ := iceTransport.Dial(nil)
+dtlsConn, _ := dtlsTransport.Dial(iceConn)
+
+srtpConn, _ := srtpTransport.Dial(dtlsConn)
+
+sctpConn, _ := sctpTransport.Dial(dtlsConn)
+dcConn, _ := dcTransport.Dial(sctpConn)
+
+// Listen
+iceListener, _ := iceTransport.Listen(nil)
+iceConn, _ := iceListener.Accept()
+
+dtlsListener, _ := dtlsTransport.Listen(iceConn)
+dtlsConn, _ := dtlsListener.Accept()
+
+// etc...
+
+// # Sending data
+
+// Option 1: Marshal and call write on the conn:
+var p *rtp.Packet
+b, _ := p.Marshal()
+_, _ := srtpConn.Write(b)
+
+
+// Option 2: Pass the io.Writer:
+var p *rtp.Packet
+p.WriteTo(srtpConn)
+
+// # Writing data
+
+// Option 1: Read on the conn and unmarshal:
+b := make([]byte, 1024)
+_, _ = srtpConn.Read(b)
+var p *rtp.Packet
+_ = p.Unmarshal(b, p)
+
+// Option 2: Pass the io.Reader:
+var p *rtp.Packet
+p.ReadFrom(srtpConn)
+
+```
+
+### Notes
+- The API is familiar to anyone that has worked with a io.ReadWriteCloser or the net package.
+- The API is blocking, reducing the need for 'OnConnected' or 'OnClose' events. Instead, the caller just waits for Dial or Accept to finish.
+- For SRTP we could provide a io.ReadWriter all the way into the RTCTrack object. Intensive DataChannels apps may want a similar option, can be investigated in the future.
+- Hardcore separation of concerns (Hopefully not to much).
+- If we want to add buffering we can create an instance of ``Conn`` around a ``bytes.Buffer`` and inject them into the transport stack.
+- There is an argument for making STUN/TRUN a transport as well. I kept it out of the above discussion for clarity, but:
+  - The STUN transport can keep its binding alive (becomes even more important in the TCP case).
+  - The TURN transport can keep its association/channel alive.
+  - Making them separate transports could keep this additional complexity out of the ICE package.
+- We could take a shortcut and put ``Accept`` directly on ``Transport`` but this seems like a minor sacrifice for sticking to the standard interfaces.
+- I'm not suggesting we do this now but if/when we want to expose protocols in their own package at some point in the future we only need to add basic ``Dial(address string)`` and ``Accept(address string)`` methods. (I do expect there will be a high demand for DTLS.)
+
+### Feedback
