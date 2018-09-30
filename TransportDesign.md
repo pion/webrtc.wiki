@@ -164,7 +164,7 @@ With the following instances:
   - Dial & Listen return once SCTP Init succeeds. At that point upper lagers may start talking.
   - Read/Write do the needed queuing and calls Read/Write on the underlying conn.
 * internal/Transport.DataChannel: In charge data channel connections (Seems best to split Binary/Text in the WebRTC layer)
-  - Dial & Listen return once the data channel is open. At that point upper lagers may start talking. 
+  - Dial & Listen return once the data channel is open. At that point upper layers may start talking. 
   - Read/Write wraps the data and calls Read/Write on the underlying conn.
 
 Each instance has a specialized constructor for passing options. In addition, they expose their own specific methods for introspection by the upper WebRTC layer. Some of the protocol RFCs actually contain recommendations for those. Any values used by these methods will be translated into their RTP* alternatives by the WebRTC layer this entails some code duplication but the internal state will be safe.
@@ -239,7 +239,7 @@ p.ReadFrom(srtpConn)
 - For SRTP we could provide a io.ReadWriter all the way into the RTCTrack object. Intensive DataChannels apps may want a similar option, can be investigated in the future.
 - Hardcore separation of concerns (Hopefully not to much).
 - If we want to add buffering we can create an instance of ``Conn`` around a ``bytes.Buffer`` and inject them into the transport stack.
-- There is an argument for making STUN/TRUN a transport as well. I kept it out of the above discussion for clarity, but:
+- There is an argument for making STUN/TURN a transport as well. I kept it out of the above discussion for clarity, but:
   - The STUN transport can keep its binding alive (becomes even more important in the TCP case).
   - The TURN transport can keep its association/channel alive.
   - Making them separate transports could keep this additional complexity out of the ICE package.
@@ -247,3 +247,20 @@ p.ReadFrom(srtpConn)
 - I'm not suggesting we do this now but if/when we want to expose protocols in their own package at some point in the future we only need to add basic ``Dial(address string)`` and ``Accept(address string)`` methods. (I do expect there will be a high demand for DTLS.)
 
 ### Feedback
+**Sean**
+Backkem's API is 100% the way we should go. Reading through it now all seems so obvious! Thanks for taking the time to explain/formalize this!
+
+## Async Events between Transports
+The tight coupling of Transports now allows them to talk to each other. One scenario is that DTLS must send a message to SRTP when a certificate is ready, this can't be done via Dial. SRTP doesn't use DTLS, it just gets a certificate from it.
+
+How would you implement this? Can we have a generic API for 'events'?
+
+## parsing multiple time
+I don't think this will be large performance concern, but is it an issue we need to parse multiple times? If Transports can only send/recv `[]byte` will we be Marshaling/Unmarshaling multiple times? How would you implement DataChannel sending an SCTP message?
+
+1.) DataChannel Transport constructs a SCTP struct, and populates the values
+2.) DataChannel does an unmarshal to send via SCTP
+3.) SCTP Marshals because it needs data about the SCTP packet we want to send
+
+## Trying to satisfy interfaces that don't make sense
+I think this is only an issue for SRTP/DataChannel/ICE but what will LocalAddr/RemoteAddr return (just be nil?) I actually don't even think this an issue just asserting! But that is really cool, people can use ICE and hook it up to anything that wants to write generic data over the internet.
