@@ -1,5 +1,3 @@
-# Transport Rewrite
-
 ## Issues with Current API
 Concurrency/Race issues  -- Golang provides an excellent API for sharing data between threads (channels) and we
 aren't taking advantage of them at all. There is a big mental burden (and chance of error) by locking/unlocking in
@@ -93,3 +91,4 @@ func (r *RTCPeerConnection) SendRTPPacket(p *rtp.Packet) {
     r.srtpTransport.Send(p)
 }
 ```
+# Feedback
