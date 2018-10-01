@@ -250,17 +250,60 @@ p.ReadFrom(srtpConn)
 **Sean**
 Backkem's API is 100% the way we should go. Reading through it now all seems so obvious! Thanks for taking the time to explain/formalize this!
 
-## Async Events between Transports
+#### Async Events between Transports
+**Sean**
 The tight coupling of Transports now allows them to talk to each other. One scenario is that DTLS must send a message to SRTP when a certificate is ready, this can't be done via Dial. SRTP doesn't use DTLS, it just gets a certificate from it.
 
 How would you implement this? Can we have a generic API for 'events'?
 
-## parsing multiple time
+**Backkem**
+Ah, I didn't know about this before. Basic options:
+- Add an event interface.
+  Advantage: You get it everywhere.
+  Disadvantage: Likely lots of generic String and Interface{} types. 
+- Specific implementations per transport:
+  Advantage: Static types, self documenting.
+  Disadvantage: Custom logic needed to wire the transports together. (Note that a generic event interface would still need custom logic in the upper transport to interpret the generic events being thrown.) 
+
+**==>** One thought I had: The TransportBuilder wraps ``DTLS.Dial`` and ``DTLS.Accept`` with a tiny wrapper function. This function takes the concrete DTLS.Conn struct returned by these dial/accept methods. This concrete DTLSConn exposes the certPair. The wrapper passes the certpair to SRTP and returns the Conn to the upper layers. Example for ``DTLS.Dial``:
+```go
+func WrapDTLSDial(dial func(Transport.Conn) (*DTLS.Conn, error)) {
+  conn, err := dial()
+  if err != nil {
+    return nil, err
+  }
+
+  srtpConn.SetCertPair(conn.certPair) // Should be possible to find a way to make srtpConn available here.
+
+  return conn, nil
+}
+```
+The TransportBuilder would be in charge of stitching all this together. This allows static typing and moves the stitching magic from the transport implementations to the TransportBuilder (which is what it's for). 
+
+#### parsing multiple time
 I don't think this will be large performance concern, but is it an issue we need to parse multiple times? This might be doing lots of pointless copies. If Transports can only send/recv `[]byte` will we be Marshaling/Unmarshaling multiple times? How would you implement DataChannel sending an SCTP message?
 
 1.) DataChannel Transport constructs a SCTP struct, and populates the values
 2.) DataChannel does an unmarshal to send via SCTP
 3.) SCTP Marshals because it needs data about the SCTP packet we want to send
 
-## Implementing interfaces that we can't satisfy
+**Backkem**
+Indeed, the transport boundaries seem less clear cut than I originally thought.
+
+**==>** One thought I had is that maybe trying to force the ``Transport`` interface on every layer isn't needed. The TransportBuilder (or TransportManager) can be smart enough to glue some different things together. In our case it seems more important to make the individual transports do their own thing rather than force them to conform to the ``Transport`` interface.
+
+**==>** (Incomplete) idea for SCTP: The SCTP.Dial (or some other function) could return a struct that implements a 'Streamer' interface:
+```go
+type Streamer interface {
+  Stream(streamIdentifier uint16, payloadType PayloadProtocolIdentifier) Conn
+}
+```
+Instead of consuming a Conn directly, the DataChannel transport can be get ``Conn``s from the Streamer. Now you can write raw data to the Conn returned by Steam() which can automatically (de-)chunk the data.
+-> The 'sad' part is that a data channel would have to open 5 'streams' in the worst case: DCEP, String, StringEmpty, Binary, BinaryEmpty (Who comes up with these things...). I don't hate the high amount of streams but don't love it either, maybe there is an iteration of this idea that makes it cleaner... 
+
+#### Implementing interfaces that we can't satisfy
+**Sean**
 I think this is only an issue for SRTP/DataChannel/ICE but what will LocalAddr/RemoteAddr return (just be nil?) I actually don't even think this an issue just asserting! But that is really cool, people can use ICE and hook it up to anything that wants to write generic data over the internet.
+
+**Backkem**
+Re-thinking it, we don't really care about LocalAddr and RemoteAddr within the context of Pion. Maybe we can just drop them and make the Conn interface look like a regular io.ReadWriteCloser. If we ever want to separate a transport into an individual package we can add these missing interfaces when needed. As long as the common ones are the same we should be good.
