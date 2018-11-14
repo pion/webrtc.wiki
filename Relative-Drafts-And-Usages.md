@@ -26,6 +26,7 @@ These are the protocols that make up the full WebRTC stack. The listed Sub-proto
 - [draft-ietf-mmusic-ice-sip-sdp](https://tools.ietf.org/html/draft-ietf-mmusic-ice-sip-sdp) ICE Candidates
 - [draft-alvestrand-mmusic-msid](https://tools.ietf.org/html/draft-alvestrand-mmusic-msid-02) Cross Session Stream Identification (msid-semantic and WMS)
 - [draft-ietf-mmusic-msid](https://tools.ietf.org/html/draft-ietf-mmusic-msid-14) Grouping Framework (group and mid)
+- [RFC8122](https://tools.ietf.org/html/rfc8122) TCP/TLS and SDP 'fingerprint' attribute.
 
 ### ORTC API
   **API spec:** http://draft.ortc.org/
