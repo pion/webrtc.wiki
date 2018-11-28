@@ -95,6 +95,7 @@ These are the protocols that make up the full WebRTC stack. The listed Sub-proto
 
   **Sub-specs:**
 
+- [RFC5246](https://tools.ietf.org/html/rfc5246) TLS 1.2
 - [DTLS-SRTP Multiplexing](https://tools.ietf.org/html/rfc5764#section-5.1.2)
 - [RFC7983] Multiplexing Scheme Updates for SRTP Extension for DTLS
 
