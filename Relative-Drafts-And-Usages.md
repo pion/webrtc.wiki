@@ -40,7 +40,7 @@ These are the protocols that make up the full WebRTC stack. The listed Sub-proto
 - [draft-ietf-rtcweb-data-protocol](https://tools.ietf.org/html/draft-ietf-rtcweb-data-protocol)
 
 ### ICE
-  **Spec:** [RFC5245Bis](https://tools.ietf.org/html/draft-ietf-ice-rfc5245bis)
+  **Spec:** [RFC8445](https://tools.ietf.org/html/rfc8445)
 
   **Usage:** Used to establish a p2p connection by gathering network addresses using STUN and TURN and trying different combinations.
 
