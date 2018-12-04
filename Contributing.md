@@ -75,15 +75,6 @@ Currently our ICE implementation is very naive, these are the things that need t
 * Choose the best peer, not just the first that arrives (measure RTT etc..)
 * Actually assert the validity of incoming packets (right now we only check that the packet comes from the right IP)
 
-### Port DTLS code to Native Go (instead of OpenSSL)
-We have a Wiki article explaining DTLS, and its purpose in the WebRTC stack [here](https://github.com/pions/webrtc/wiki/Relative-Drafts-And-Usages#dtls)
-
-There are some existing DTLS Golang implementations, but they aren't complete
-* https://github.com/bocajim/dtls
-* https://github.com/golang/go/issues/13525
-
-This will be a difficult task, but is something we can split between multiple devs
-
 ### Separate the stack into reusable modules
 WebRTC is made up of many distinct technologies, which can be seen [here](https://github.com/pions/webrtc/wiki/Relative-Drafts-And-Usages)
 
