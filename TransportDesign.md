@@ -236,3 +236,65 @@ I think this is only an issue for SRTP/DataChannel/ICE but what will LocalAddr/R
 
 **Backkem**
 Re-thinking it, we don't really care about LocalAddr and RemoteAddr within the context of Pion. Maybe we can just drop them and make the Conn interface look like a regular io.ReadWriteCloser. If we ever want to separate a transport into an individual package we can add these missing interfaces when needed. As long as the common ones are the same we should be good.
+
+## RTP Refactor
+
+Quick write-up of my current thinking around the RTP refactor.
+- The ideas basically mirror the work done for package sctp & datachannel.
+- This is a high level sketch. It may need refinement to put into practice.
+- Make the SRTP Context generic
+	- it already just duplicates most variables
+	- Here it's annoying that EncryptRTP and EncryptRTCP have a different signature.
+- Create a Conn for SRTP
+	- Has an incoming and outgoing context.
+	- Methods:
+```Go
+Client(net.Conn, srtp.Config) *Session // Config passes KeyingMaterial & RTP profile
+Server(net.Conn, srtp.Config) *Session
+session.OpenStream(SSRC uint16) (*Stream, error)  // See sctp.OpenStream
+session.AcceptStream() (*Stream, error) // Here there may be need for a little hack around PayloadType; See sctp.AcceptStream
+session.Close() error
+stream.Read([]byte) (int, error) // Returns payload in byte, drops header; Satisfies io.Reader for easy testing (see sctp.Read); decrypts using the correct context
+stream.ReadSRTP([]byte) (int, rtp.Header, error) // Returns payload in byte, header in return argument (see sctp.ReadSCTP); decrypts using the correct context
+stream.Write([]byte) (int, error)  // Uses default (useful if possible) RTP header; Satisfies io.Writer for easy testing (see sctp.Write); encrypts using the correct context
+stream.WriteSRTP([]byte, rtp.Header) (int, error)  // Allows writing with a specific header (see sctp.WriteSRTP); encrypts using the correct context
+stream.Close() error
+```
+- Change the packetizers to a Conn to ingest samples.
+	- Methods:
+```Go
+New(*srtp.Conn) *Conn // Constructor, direction doesn't matter I think
+conn.Read([]byte) (int, error) // Assumes 1 sample; Satisfies io.Reader for easy testing  (see datachannel.Read)
+conn.ReadSamples([]byte) (int, samples uint32, error) // Returns payload in byte, amount of samples in return argument (see datachannel.ReadDataChannel)
+conn.Write([]byte) (int, error)  // Write 1 sample; Satisfies io.Writer for easy testing  (see datachannel.Write)
+conn.WriteSamples([]byte, samples uint32) (int, error)  // Allows writing a specific amount of samples  (see datachannel.WriteDataChannel)
+```
+- Create a Conn for SRTCP
+	- Has an incoming and outgoing context.
+	- Methods:
+```Go
+Client(net.Conn, srtp.Config) *Session // Config passes KeyingMaterial & RTP profile
+Server(net.Conn, srtp.Config) *Session
+session.OpenStream(SSRC uint16) (*Stream, error) // See sctp.OpenStream
+session.AcceptStream() (*Stream, error) // See sctp.AcceptStream
+session.Close() error
+stream.Read([]byte) (int, error) // Returns payload in byte, drops header; Satisfies io.Reader for easy testing (see sctp.Read); decrypts using the correct context
+stream.ReadSRTCP([]byte) (int, rtcp.Header, error) // Returns payload in byte, header in return argument (see sctp.ReadSCTP); decrypts using the correct context
+stream.Write([]byte) (int, error)  // Uses some default RTCP header; Satisfies io.Writer for easy testing  (see sctp.Write); encrypts using the correct context
+stream.WriteSRTCP([]byte, rtcp.Header) (int, error) // Allows writing with a specific header (see sctp.WriteSRTP); encrypts using the correct context
+stream.Close() error
+```
+- Mux everything using the same mux that is already in the network Manager:
+```Go
+mx := mux.NewMux(iceConn, receiveMTU)
+
+dtlsEndpoint = mx.NewEndpoint(mux.MatchDTLS) // Mux DTLS
+
+dtlsConn := setupDTLS(dtlsEndpoint) // Runs dtls.Client/Server to connect DTLS 
+
+srtpEndpoint = mx.NewEndpoint(mux.MatchSRTP) // Note: Change matching to only SRTP, not SRTCP
+srtpConn := setupSRTP(srtpEndpoint, config) // Config is based on keying material from dtlsConn
+
+srtcpEndpoint = mx.NewEndpoint(mux.MatchSRTCP) // Note: Change matching to only SRTCP, not SRTP
+srtpConn := setupSRTP(srtcpEndpoint, config) // Config is based on keying material from dtlsConn
+```
