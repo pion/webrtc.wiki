@@ -127,5 +127,5 @@ These are the protocols that make up the full WebRTC stack. The listed Sub-proto
   **Sub-specs:**
 
 - [draft-ietf-quic-transport](https://tools.ietf.org/html/draft-ietf-quic-transport)
-- [QUIC Multiplexing](https://tools.ietf.org/html/draft-aboba-avtcore-quic-multiplexing)
+- [QUIC Multiplexing](https://tools.ietf.org/html/draft-aboba-avtcore-quic-multiplexing) [Lacking?](https://github.com/quicwg/base-drafts/issues/426)
 - [RTP over QUIC](https://tools.ietf.org/html/draft-rtpfolks-quic-rtp-over-quic)
