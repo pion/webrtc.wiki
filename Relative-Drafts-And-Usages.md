@@ -119,3 +119,13 @@ These are the protocols that make up the full WebRTC stack. The listed Sub-proto
 - [RFC4820](https://tools.ietf.org/html/rfc4820): Padding Chunk and Parameter for SCTP
 - [RFC5061](https://tools.ietf.org/html/rfc5061): SCTP Dynamic Address Reconfiguration
  
+### QUIC
+  **API:** [webrtc-quic](https://w3c.github.io/webrtc-quic/)
+
+  **Usage:** QUIC API for Peer-to-peer Connections
+
+  **Sub-specs:**
+
+- [draft-ietf-quic-transport](https://tools.ietf.org/html/draft-ietf-quic-transport)
+- [QUIC Multiplexing](https://tools.ietf.org/html/draft-aboba-avtcore-quic-multiplexing)
+- [RTP over QUIC](https://tools.ietf.org/html/draft-rtpfolks-quic-rtp-over-quic)
