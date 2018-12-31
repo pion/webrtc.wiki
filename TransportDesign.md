@@ -299,18 +299,18 @@ srtcpEndpoint = mx.NewEndpoint(mux.MatchSRTCP) // Note: Change matching to only 
 srtpConn := setupSRTP(srtcpEndpoint, config) // Config is based on keying material from dtlsConn
 ```
 
-## Optimizations
+### Optimizations
 Current problems:
 - Double un-marshaling
 - Multiple buffer allocations
 
-### Double un-marshaling
+#### Double un-marshaling
 The current implementation un-marshals the rt(c)p packet multiple times:
 - In session readloop (it currently doesn't but would have to to dispatch them to the correct Stream).
 - In Encrypt/Decrypt
 - In the upper layer consuming the packet
 In general this can be avoided by adding additional methods that pass the parsed packet header to the next layer.
-#### ReadRTP
+##### ReadRTP
 As mentioned above, in order to pass the rtp header to the upper layer we can add a `ReadRTP` method. Similar to the `ReadSCTP` method in the sctp package:
 ```Go
 (s *Stream) ReadRTP(payload []byte) (int, *rtp.Header, error)
@@ -321,13 +321,13 @@ The same goes for the Write method:
 (s *Stream) WriteRTP(header *rtp.Header, payload []byte) (int, error)
 ```
 The plain `Write` method should still exist to implement the `io.ReadWriter` interface. It creates its own header with sane defaults: the SSRC is known by the Stream object, assume 1 sample, ... (see sctp & datachannel for an example).
-#### Encrypt/Decrypt
+##### Encrypt/Decrypt
 The header can also be passed to the Encrypt/Decrypt methods to avoid double parsing:
 ```Go
 (c *Context) DecryptRTP(header *rtp.Header, encrypted []byte) ([]byte, error)
 ```
 
-### Multiple buffer allocations
+#### Multiple buffer allocations
 The first thing we can do to avoid allocating to many buffers is change the signature of the Encrypt/Decrypt methods so the target buffer is passed by the caller from:
 ```Go
 Decrypt(encrypted []byte) ([]byte, error)
@@ -339,13 +339,14 @@ Decrypt(encrypted, decrypted []byte) error
 This way the caller can provide the target buffer, potentially reusing it to reduce buffer allocations.
 Next, instead of passing incoming packets from the session readloop to the `Read()` method, we can change this direction around. Take the buffer passed to the `Read()` method and pass it over a channel to the session readloop. This puts decisions over buffer allocation/copying in the readloop. (See example in internal/mux or dtls/internal/udp).
 
-### Decrypt into read buffer
+#### Decrypt into read buffer
 One more thing we can do is decrypt straight into the read buffer. This however means that we have to either:
 - Return the entire package in the readbuffer.
 - Only decrypt the payload into the readbuffer.
+
 -> Not sure what is best here. The second seems to be a cleaner abstraction if it's feasible for all use-cases. It also matches what we do in the other transports.
 
-### Putting it all together
+#### Putting it all together
 The Decrypt would look like this:
 ```Go
 (c *Context) DecryptRTP(header *rtp.Header, encrypted, decrypted []byte) (int, error)
