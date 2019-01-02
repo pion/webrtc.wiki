@@ -376,3 +376,50 @@ for {
 }
 ```
 
+#### Raw RTP
+Goals:
+- Allow the srtp.Stream to read/write only the payload data (Header still available in ReadRTP/WriteRTP). This allows the cleanest abstraction, inline with the other transports. 
+- Allow passing raw rtp packets to the srtp.Session
+- The raw rtp packets can be for multiple SSRC's
+
+The idea is to provide a separate API for raw RTP so the srtp.Stream can just deal with payload data as described in the previous sections. Suggested API:
+First for the srtp.Session. We'll add the ability to write raw packets:
+```Go
+// Write writes full rtp packets to the rtp session, regardless of their SSRC.
+(s *Session) Write(b []byte) (int, error)
+```
+Next we need a way to expose sending raw RTP through the public WebRTC & ORTC APIs. Let's first take a look what the normal non-raw flow looks like with ORTC:
+```Go
+// Create a track
+track := webrtc.NewTrack(payloadType uint8, ssrc uint32, id, label string)
+// Create the sender
+audioSender := webrtc.NewRTCRtpSender(track, dtls)
+// Start the sender
+audioSender.Send()
+// Get capabilities to exchange
+var sendAudioCaps = audioSender.GetCapabilities("audio");
+```
+Next, some design considerations:
+- For sending raw tracks it seems to be convenient to have the same API: A RTCTrack
+- The RTCDtlsTransport will likely hold the srtp.Session. Therefore it makes sense to add the track straight to the DTLS transport. That also avoids another RTCRtpSender-like object.
+- We have to take into account that the tracks (SSRC mapping) needs to be negotiated. The SDP (m= lines) for this will be built based on the RTCRtpSender objects so these have to be created, even if we won't use them for sending.
+
+API suggestion:
+```Go
+// ORTC: Get a track for sending raw packets
+func (t *RTCDtlsTransport) NewRawTrack() *RTCTrack
+
+// ORTC: Leaving signaling up to the user seems fine for ORTC.
+// We could provide some helpers to create the correct RTCRtpCapabilities objects.
+
+// WebRTC: Get a track for sending raw packets
+func (pc *RTCPeerConnection) NewRawTrack() *RTCTrack
+
+// WebRTC: Allow registering tracks that are only used for signaling, not sending
+// Note: This allows you to create the required (m= lines).
+// Under the hood this will probably create RTCRtpSender object but never start them.
+func (pc *RTCPeerConnection) NewDummyTrack(payloadType uint8, ssrc uint32, id, label string)
+```
+
+#### RTCTrack API
+I think we should either reconsider the RTCTrack API to move from channels to `io.ReadWriter` or mirror the `Detach` setup we did for RTCDataChannels.
