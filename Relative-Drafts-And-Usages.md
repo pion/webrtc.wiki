@@ -118,7 +118,8 @@ These are the protocols that make up the full WebRTC stack. The listed Sub-proto
 - [RFC4821](https://tools.ietf.org/html/rfc4821): Packetization Layer Path MTU Discovery
 - [RFC4820](https://tools.ietf.org/html/rfc4820): Padding Chunk and Parameter for SCTP
 - [RFC5061](https://tools.ietf.org/html/rfc5061): SCTP Dynamic Address Reconfiguration
- 
+- [RFC4895](https://tools.ietf.org/html/rfc4895): Authenticated Chunks
+
 ### QUIC
   **API:** [webrtc-quic](https://w3c.github.io/webrtc-quic/)
 
