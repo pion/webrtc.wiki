@@ -118,6 +118,6 @@ Following chart summarises types of candidates that contribute to successful NAT
 * PR.Cone: Port restricted-cone NAT
 * Symmetric: Symmetric NAT
 * host: Local (host) address candidate
-* srflx: Server reflexive candidate (aka STUN)
+* srflx: Server reflexive candidate (a candidate derived from STUN)
 * prflx: Peer refxexive candidate
-* relay: Relay NAT (aka TURN)
+* relay: Relay NAT (a candidate derived from TURN)
