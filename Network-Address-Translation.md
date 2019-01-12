@@ -106,11 +106,11 @@ Following chart summarises types of candidates that contribute to successful NAT
 
 |     | Open | F.Cone | R.Cone | PR.Cone | Symmetric |
 |:--:|:--:|:--:|:--:|:--:|:--:|
-| Open |host|srflx or prflx|srflx or prflx|srflx or prflx|srflx **and** prflx|
+| Open |host|srflx or prflx|srflx or prflx|srflx or prflx|prflx|
 | F.Cone |srflx or prflx|srflx|srflx|srflx|srflx **and** prflx|
 | R.Cone |srflx or prflx|srflx|srflx|srflx|srflx **and** prflx|
 | PR.Cone |srflx or prflx|srflx|srflx|srflx|relay|
-| Symmetric |srflx **and** prflx|srflx **and** prflx|srflx **and** prflx|relay|relay|
+| Symmetric |prflx|srflx **and** prflx|srflx **and** prflx|relay|relay|
 
 * Open: Open to the Internet
 * F.Cone: Full-cone NAT
