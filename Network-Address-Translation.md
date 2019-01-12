@@ -119,5 +119,5 @@ Following chart summarises which types of candidates contribute to a successful 
 * Symmetric: Symmetric NAT
 * host: Local (host) address candidate
 * srflx: Server reflexive candidate (a candidate derived from STUN)
-* prflx: Peer refxexive candidate
+* prflx: Peer reflexive candidate
 * relay: Relay NAT (a candidate derived from TURN)
