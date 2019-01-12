@@ -102,7 +102,7 @@ func controlOnConnSetup(network string, address string, c syscall.RawConn) error
 ```
 
 ### Candidate types and combinations of NAT types
-Following chart summarises types of candidates that contribute to successful NAT traversal through various combinations of local and remote NAT types.
+Following chart summarises which types of candidates contribute to a successful NAT traversal in each combination of local and remote NAT types.
 
 |     | Open | F.Cone | R.Cone | PR.Cone | Symmetric |
 |:--:|:--:|:--:|:--:|:--:|:--:|
