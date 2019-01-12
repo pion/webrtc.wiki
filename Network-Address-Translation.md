@@ -101,3 +101,23 @@ func controlOnConnSetup(network string, address string, c syscall.RawConn) error
 }
 ```
 
+### Candidate types and combinations of NAT types
+Following chart summarises types of candidates that contribute to successful NAT traversal.
+
+|     | Open | F.Cone | R.Cone | PR.Cone | Symmetric |
+|:--:|:--:|:--:|:--:|:--:|:--:|
+| Open |host|srflx or prflx|srflx or prflx|srflx or prflx|srflx **and** prflx|
+| F.Cone |srflx or prflx|srflx|srflx|srflx|srflx **and** prflx|
+| R.Cone |srflx or prflx|srflx|srflx|srflx|srflx **and** prflx|
+| PR.Cone |srflx or prflx|srflx|srflx|srflx|relay|
+| Symmetric |srflx **and** prflx|srflx **and** prflx|srflx **and** prflx|relay|relay|
+
+* Open: Open to the Internet
+* F.Cone: Full-cone NAT
+* R.Cone: Restricted-cone NAT
+* PR.Cone: Port restricted-cone NAT
+* Symmetric: Symmetric NAT
+* host: Local (host) address candidate
+* srflx: Server reflexive candidate (aka STUN)
+* prflx: Peer refxexive candidate
+* relay: Relay NAT (aka TURN)
