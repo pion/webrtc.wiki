@@ -25,18 +25,8 @@ Once your PR is ready you just need one review by a pion-WebRTC developer, then 
 All the following projects are currently unowned, so feel free to work on anything here!
 If you do start on something please reach out so we can remove it from the list
 
-### Logging API
-Currently pion-WebRTC is inconsistent about its logging, we just use the `fmt` package and don't have any levels.
-
-Someone needs to look at other libraries and find the idiomatic way to implement logging. Do we implement levels, do we allow people to pass their own logger implementation?
-
 ### Enable disabled linters
 Some of our linters are turned off because the effort to fix the issues was too high at the time, turning them on [here](https://github.com/pions/webrtc/blob/master/.golangci.yml#L9) and fixing them in a PR would be a huge help for code quality.
-
-### Public Website
-Start a public website build with hugo. It would be a nice way for us to quickly communicate what pion-WebRTC is, projects that use it and try to get people excited about it.
-
-It should just be hosted on gh-pages, and we can get a domain to redirect to it. Would also like to move our jsfiddles to this instead, so we can control how that all works.
 
 ### Build a media server powered by pion-WebRTC
 Start a thread on the mailing list and get feedback around this. Building a media server could enable a lot of people to build cool things.
@@ -51,9 +41,7 @@ There are lots of interesting projects that pion-WebRTC could be used with, thes
 - [LivePeer](https://github.com/livepeer) ([issue](https://github.com/livepeer/lpms/issues/38), [issue](https://github.com/livepeer/project-management/issues/5))
 
 ### Mobile Support
-Currently it isn't possible to cross-compile pion-WebRTC for mobile. Implementing this would open up a lot of interesting possibilities
-
-### Add commit message formatting rules, and git hooks to enforce them
+Document how people can use pion-WebRTC on Android/IOS. Is it possible to capture webcam + encode?
 
 ### Add an example of pion-WebRTC <-> pion-WebRTC
 
@@ -61,22 +49,9 @@ Currently it isn't possible to cross-compile pion-WebRTC for mobile. Implementin
 
 ### Add e2e tests of pion-WebRTC <-> Chromium
 
-### Handle RTP packet loss
-We currently don't handle RTP packet loss either way, implementing both would be really interesting
-
-* Add inbound/outbound RTP jitterbuffers that emit/handle NACKs
-* Grow/Shrink the latency dynamically
-* Add a output/graphs so users can debug their packet loss
-
 ### Improve ICE
 Currently our ICE implementation is very naive, these are the things that need to get better
 
 * Support ICE-lite peers
 * Choose the best peer, not just the first that arrives (measure RTT etc..)
 * Actually assert the validity of incoming packets (right now we only check that the packet comes from the right IP)
-
-### Separate the stack into reusable modules
-WebRTC is made up of many distinct technologies, which can be seen [here](https://github.com/pions/webrtc/wiki/Relative-Drafts-And-Usages)
-
-We have implemented a lot of these things and most of these components deserve their own package.
-Create a plan to seperate these things out, we should not lose any development speed and still have all the CI we have now.
