@@ -62,6 +62,7 @@ startConnectivityChecks
 
 call `onICEConnectionStateChange` when hooked
  
+NewRTCPeerConnection -> pc.createICETransport() -> t.OnConnectionStateChange will setup `t.onConnectionStateChangeHdlr`
 
 ```
 0  0x000000000086cbb8 in github.com/pions/webrtc.(*RTCPeerConnection).onICEConnectionStateChange
