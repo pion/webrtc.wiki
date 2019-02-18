@@ -78,3 +78,4 @@ NewRTCPeerConnection -> pc.createICETransport() -> t.OnConnectionStateChange wil
 ```
 
  
+pingCandidate will send STUN binding request to candidates.
