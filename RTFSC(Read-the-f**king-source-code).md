@@ -17,6 +17,23 @@ The listenUDP will check from port = 0 to port = max, listen a port.
 
 `a.gatherCandidatesReflective()` will use STUN.
 
+`peerConnection.SetRemoteDescription` will set the state to `have-remote-offer` and run a goroutine
+
+startConnectivityChecks
+
+```
+0  0x000000000077d89b in github.com/pions/webrtc/pkg/ice.(*Agent).startConnectivityChecks
+   at /home/jinlei1/ksyun/src/github.com/pions/webrtc/pkg/ice/agent.go:297
+1  0x0000000000786153 in github.com/pions/webrtc/pkg/ice.(*Agent).connect
+   at /home/jinlei1/ksyun/src/github.com/pions/webrtc/pkg/ice/transport.go:38
+2  0x0000000000785f5b in github.com/pions/webrtc/pkg/ice.(*Agent).Accept
+   at /home/jinlei1/ksyun/src/github.com/pions/webrtc/pkg/ice/transport.go:21
+3  0x000000000086a9b3 in github.com/pions/webrtc.(*RTCIceTransport).Start
+   at /home/jinlei1/ksyun/src/github.com/pions/webrtc/rtcicetransport.go:95
+4  0x00000000008796e8 in github.com/pions/webrtc.(*RTCPeerConnection).SetRemoteDescription.func2
+   at /home/jinlei1/ksyun/src/github.com/pions/webrtc/rtcpeerconnection.go:805
+```
+
 ```
 0  0x000000000086c688 in github.com/pions/webrtc.(*RTCPeerConnection).onSignalingStateChange
    at /home/jinlei1/ksyun/src/github.com/pions/webrtc/rtcpeerconnection.go:245
@@ -25,6 +42,25 @@ The listenUDP will check from port = 0 to port = max, listen a port.
 2  0x000000000086ff77 in github.com/pions/webrtc.(*RTCPeerConnection).SetRemoteDescription
    at /home/jinlei1/ksyun/src/github.com/pions/webrtc/rtcpeerconnection.go:732
 ```
+
+
+onICEConnectionStateChange
+
+
+```
+0  0x000000000086cbb8 in github.com/pions/webrtc.(*RTCPeerConnection).onICEConnectionStateChange
+   at /home/jinlei1/ksyun/src/github.com/pions/webrtc/rtcpeerconnection.go:309
+1  0x0000000000872df8 in github.com/pions/webrtc.(*RTCPeerConnection).iceStateChange
+   at /home/jinlei1/ksyun/src/github.com/pions/webrtc/rtcpeerconnection.go:1405
+2  0x0000000000879426 in github.com/pions/webrtc.(*RTCPeerConnection).createICETransport.func1
+   at /home/jinlei1/ksyun/src/github.com/pions/webrtc/rtcpeerconnection.go:492
+3  0x000000000086acac in github.com/pions/webrtc.(*RTCIceTransport).onConnectionStateChange
+   at /home/jinlei1/ksyun/src/github.com/pions/webrtc/rtcicetransport.go:140
+4  0x0000000000879296 in github.com/pions/webrtc.(*RTCIceTransport).Start.func1
+   at /home/jinlei1/ksyun/src/github.com/pions/webrtc/rtcicetransport.go:71
+```
+
+
 
 
 go program callback  trace:
