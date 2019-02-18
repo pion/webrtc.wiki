@@ -60,9 +60,8 @@ startConnectivityChecks
    at /home/jinlei1/ksyun/src/github.com/pions/webrtc/rtcpeerconnection.go:732
 ```
 
-
-onICEConnectionStateChange
-
+call `onICEConnectionStateChange` when hooked
+ 
 
 ```
 0  0x000000000086cbb8 in github.com/pions/webrtc.(*RTCPeerConnection).onICEConnectionStateChange
@@ -77,8 +76,4 @@ onICEConnectionStateChange
    at /home/jinlei1/ksyun/src/github.com/pions/webrtc/rtcicetransport.go:71
 ```
 
-
-
-
-
-```
+ 
