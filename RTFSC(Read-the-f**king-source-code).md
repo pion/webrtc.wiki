@@ -13,7 +13,18 @@ ice DEBUG: 15:40:58.539395 agent.go:305: Started agent: isControlling? false, re
 pc INFO: 2019/02/18 15:40:58 ICE connection state changed: Checking
 pc INFO: 2019/02/18 15:40:58 signaling state changed to stable
 ```
+The listenUDP will check from port = 0 to port = max, listen a port.
 
+`a.gatherCandidatesReflective()` will use STUN.
+
+```
+0  0x000000000086c688 in github.com/pions/webrtc.(*RTCPeerConnection).onSignalingStateChange
+   at /home/jinlei1/ksyun/src/github.com/pions/webrtc/rtcpeerconnection.go:245
+1  0x000000000086e78e in github.com/pions/webrtc.(*RTCPeerConnection).setDescription
+   at /home/jinlei1/ksyun/src/github.com/pions/webrtc/rtcpeerconnection.go:673
+2  0x000000000086ff77 in github.com/pions/webrtc.(*RTCPeerConnection).SetRemoteDescription
+   at /home/jinlei1/ksyun/src/github.com/pions/webrtc/rtcpeerconnection.go:732
+```
 
 
 go program callback  trace:
