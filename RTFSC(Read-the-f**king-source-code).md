@@ -17,7 +17,7 @@ The listenUDP will check from port = 0 to port = max, listen a port.
 
 `a.gatherCandidatesReflective()` will use STUN.
 
-`peerConnection.SetRemoteDescription` will set the state to `have-remote-offer` and run a goroutine
+`peerConnection.SetRemoteDescription` will set the state to `have-remote-offer` and run a goroutine `err := pc.iceTransport.Start`
 
 startConnectivityChecks
 
