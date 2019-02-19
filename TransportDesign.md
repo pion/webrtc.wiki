@@ -448,3 +448,11 @@ track.WriteRTCP(context.Context, rtcp.Packet) error
 track.ReadRTP(context.Context, *rtp.Packet) error
 track.ReadRTCP(context.Context, rtcp.Packet) error
 ```
+
+##### Track feedback @backkem
+- I like putting the additional functionality in rtpengine. We should determine if we want to build this as a single black box vs a collection of pipeline building blocks.
+- On internal vs external rtpengine: It would seem we can allow for both internal and external rtpengine. If we make the internal & external API are the same we can allow for supplying your own engine or wrapping with your own engine. This would still allow us to set a good default for must uses.
+- I'm a bit conflicted about adding the context to the API. I wonder how important it would be to cancel writing a single packet (without closing)? It seems we would also have to add this to the rest of the underlying stack or there wouldn't be much to cancel? In the current design closing a track would mean closing the underlying srtp stream, but not the rest of underlying the stack. This seems sufficient for re-negotiating tracks?
+- My suggestion for Read/Write from above: Make assumptions. For example in pions/datachannel this means Read & Write assume you are working with Binary data, not Strings. In this case RTP only doesn't seem like a bad assumption.
+- I still prefer `ReadRTP(payload []byte) (int, *rtp.Header, error)` and `WriteRTP(header *rtp.Header, payload []byte) (int, error)` over passing `*rtp.Packet`. The performance problem Luke mentioned can also be solved by extending this API down to srtp.Session (by implementing a SessionRTP and SessionRTCP which have the header+[]byte signature).
+- We should make sure to document that the implementer has to consume both RTP & RTCP or risk blocking the stack. We can provide an option to drain RTCP if the user doesn't care about it.
