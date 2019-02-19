@@ -93,7 +93,7 @@ With the following instances:
   - Dial & Listen return once SCTP Init succeeds. At that point upper lagers may start talking.
   - Read/Write do the needed queuing and calls Read/Write on the underlying conn.
 * internal/Transport.DataChannel: In charge data channel connections (Seems best to split Binary/Text in the WebRTC layer)
-  - Dial & Listen return once the data channel is open. At that point upper layers may start talking. 
+  - Dial & Listen return once the data channel is open. At that point upper layers may start talking.
   - Read/Write wraps the data and calls Read/Write on the underlying conn.
 
 Each instance has a specialized constructor for passing options. In addition, they expose their own specific methods for introspection by the upper WebRTC layer. Some of the protocol RFCs actually contain recommendations for those. Any values used by these methods will be translated into their RTP* alternatives by the WebRTC layer this entails some code duplication but the internal state will be safe.
@@ -165,7 +165,7 @@ p.ReadFrom(srtpConn)
 ### Notes
 - The API is familiar to anyone that has worked with a io.ReadWriteCloser or the net package.
 - The API is blocking, reducing the need for 'OnConnected' or 'OnClose' events. Instead, the caller just waits for Dial or Accept to finish.
-- For SRTP we could provide a io.ReadWriter all the way into the RTCTrack object. Intensive DataChannels apps may want a similar option, can be investigated in the future.
+- For SRTP we could provide a io.ReadWriter all the way into the Track object. Intensive DataChannels apps may want a similar option, can be investigated in the future.
 - Hardcore separation of concerns (Hopefully not to much).
 - If we want to add buffering we can create an instance of ``Conn`` around a ``bytes.Buffer`` and inject them into the transport stack.
 - There is an argument for making STUN/TURN a transport as well. I kept it out of the above discussion for clarity, but:
@@ -189,10 +189,10 @@ How would you implement this? Can we have a generic API for 'events'?
 Ah, I didn't know about this before. Basic options:
 - Add an event interface.
   Advantage: You get it everywhere.
-  Disadvantage: Likely lots of generic String and Interface{} types. 
+  Disadvantage: Likely lots of generic String and Interface{} types.
 - Specific implementations per transport:
   Advantage: Static types, self documenting.
-  Disadvantage: Custom logic needed to wire the transports together. (Note that a generic event interface would still need custom logic in the upper transport to interpret the generic events being thrown.) 
+  Disadvantage: Custom logic needed to wire the transports together. (Note that a generic event interface would still need custom logic in the upper transport to interpret the generic events being thrown.)
 
 **==>** One thought I had: The TransportBuilder wraps ``DTLS.Dial`` and ``DTLS.Accept`` with a tiny wrapper function. This function takes the concrete DTLS.Conn struct returned by these dial/accept methods. This concrete DTLSConn exposes the certPair. The wrapper passes the certpair to SRTP and returns the Conn to the upper layers. Example for ``DTLS.Dial``:
 ```go
@@ -207,7 +207,7 @@ func WrapDTLSDial(dial func(Transport.Conn) (*DTLS.Conn, error)) {
   return conn, nil
 }
 ```
-The TransportBuilder would be in charge of stitching all this together. This allows static typing and moves the stitching magic from the transport implementations to the TransportBuilder (which is what it's for). 
+The TransportBuilder would be in charge of stitching all this together. This allows static typing and moves the stitching magic from the transport implementations to the TransportBuilder (which is what it's for).
 
 #### parsing multiple time
 I don't think this will be large performance concern, but is it an issue we need to parse multiple times? This might be doing lots of pointless copies. If Transports can only send/recv `[]byte` will we be Marshaling/Unmarshaling multiple times? How would you implement DataChannel sending an SCTP message?
@@ -228,7 +228,7 @@ type Streamer interface {
 }
 ```
 Instead of consuming a Conn directly, the DataChannel transport can be get ``Conn``s from the Streamer. Now you can write raw data to the Conn returned by Steam() which can automatically (de-)chunk the data.
--> The 'sad' part is that a data channel would have to open 5 'streams' in the worst case: DCEP, String, StringEmpty, Binary, BinaryEmpty (Who comes up with these things...). I don't hate the high amount of streams but don't love it either, maybe there is an iteration of this idea that makes it cleaner... 
+-> The 'sad' part is that a data channel would have to open 5 'streams' in the worst case: DCEP, String, StringEmpty, Binary, BinaryEmpty (Who comes up with these things...). I don't hate the high amount of streams but don't love it either, maybe there is an iteration of this idea that makes it cleaner...
 
 #### Implementing interfaces that we can't satisfy
 **Sean**
@@ -290,7 +290,7 @@ mx := mux.NewMux(iceConn, receiveMTU)
 
 dtlsEndpoint = mx.NewEndpoint(mux.MatchDTLS) // Mux DTLS
 
-dtlsConn := setupDTLS(dtlsEndpoint) // Runs dtls.Client/Server to connect DTLS 
+dtlsConn := setupDTLS(dtlsEndpoint) // Runs dtls.Client/Server to connect DTLS
 
 srtpEndpoint = mx.NewEndpoint(mux.MatchSRTP) // Note: Change matching to only SRTP, not SRTCP
 srtpConn := setupSRTP(srtpEndpoint, config) // Config is based on keying material from dtlsConn
@@ -357,14 +357,14 @@ b := make([]byte, 8192)
 for {
 	// Read
 	n, _ := s.nextConn.Read(b)
-	
+
 	// Parse header
 	h := &rtp.Header{}
 	h.Unmarshal(b[:headerSize])
 
 	// Lookup the correct stream (omitted: create stream if it doesn't exist)
 	stream := s.streams[h.SSRC]
-	
+
 	// Receive a buffer from the Read method
 	readBuf := <-stream.readCh
 
@@ -378,7 +378,7 @@ for {
 
 #### Raw RTP
 Goals:
-- Allow the srtp.Stream to read/write only the payload data (Header still available in ReadRTP/WriteRTP). This allows the cleanest abstraction, inline with the other transports. 
+- Allow the srtp.Stream to read/write only the payload data (Header still available in ReadRTP/WriteRTP). This allows the cleanest abstraction, inline with the other transports.
 - Allow passing raw rtp packets to the srtp.Session
 - The raw rtp packets can be for multiple SSRC's
 
@@ -393,33 +393,58 @@ Next we need a way to expose sending raw RTP through the public WebRTC & ORTC AP
 // Create a track
 track := webrtc.NewTrack(payloadType uint8, ssrc uint32, id, label string)
 // Create the sender
-audioSender := webrtc.NewRTCRtpSender(track, dtls)
+audioSender := webrtc.NewRtpSender(track, dtls)
 // Start the sender
 audioSender.Send()
 // Get capabilities to exchange
 var sendAudioCaps = audioSender.GetCapabilities("audio");
 ```
 Next, some design considerations:
-- For sending raw tracks it seems to be convenient to have the same API: A RTCTrack
-- The RTCDtlsTransport will likely hold the srtp.Session. Therefore it makes sense to add the track straight to the DTLS transport. That also avoids another RTCRtpSender-like object.
-- We have to take into account that the tracks (SSRC mapping) needs to be negotiated. The SDP (m= lines) for this will be built based on the RTCRtpSender objects so these have to be created, even if we won't use them for sending.
+- For sending raw tracks it seems to be convenient to have the same API: A Track
+- The DtlsTransport will likely hold the srtp.Session. Therefore it makes sense to add the track straight to the DTLS transport. That also avoids another RtpSender-like object.
+- We have to take into account that the tracks (SSRC mapping) needs to be negotiated. The SDP (m= lines) for this will be built based on the RtpSender objects so these have to be created, even if we won't use them for sending.
 
 API suggestion:
 ```Go
 // ORTC: Get a track for sending raw packets
-func (t *RTCDtlsTransport) NewRawTrack() *RTCTrack
+func (t *DtlsTransport) NewRawTrack() *Track
 
 // ORTC: Leaving signaling up to the user seems fine for ORTC.
-// We could provide some helpers to create the correct RTCRtpCapabilities objects.
+// We could provide some helpers to create the correct RtpCapabilities objects.
 
 // WebRTC: Get a track for sending raw packets
-func (pc *RTCPeerConnection) NewRawTrack() *RTCTrack
+func (pc *PeerConnection) NewRawTrack() *Track
 
 // WebRTC: Allow registering tracks that are only used for signaling, not sending
 // Note: This allows you to create the required (m= lines).
-// Under the hood this will probably create RTCRtpSender object but never start them.
-func (pc *RTCPeerConnection) NewDummyTrack(payloadType uint8, ssrc uint32, id, label string)
+// Under the hood this will probably create RtpSender object but never start them.
+func (pc *PeerConnection) NewDummyTrack(payloadType uint8, ssrc uint32, id, label string)
 ```
 
-#### RTCTrack API
-I think we should either reconsider the RTCTrack API to move from channels to `io.ReadWriter` or mirror the `Detach` setup we did for RTCDataChannels.
+#### Track API
+Track is a Pion specific structure that somewhat mirrors MediaStreamTrack. It serves as the entry/exit point for media. RtpSender and RtpReceiver are not written against directly because tracks can be replaced on them at anytime (switching front/rear camera on a mobile phone)
+
+`Track` by default has no internal cache and just reads/writes to the nextConn (or errors if it doesn't have one)
+
+I propose dropping samples from the public API. We can have people generate packets from samples, this reduces the complexity of the API
+
+For handling loss/jitter we have two choices
+* people can wrap a `Track` with a `github.com/pions/rtpengine` and they can decide how much latency they want (and pull stats)
+* we put a `rtpengine` inside the `RtpSender` and `RtpReceiver` we can give people a hook to mess with it, but this might be the best approach things will just 'work' by default for most
+
+Having Read/Write methods might be confusing,
+* do we expect users to demux RTP and RTCP?
+* Do we assert what the user is sending, what if they send garbage. What is stopping them from just sending junk SCTP or hand crafted ICE?
+* Should Read/Write be RTP only?
+
+```
+track.Read(context.Context, []byte) (int, error)   // How do we handle RTP and RTCP? Do we just allow people to write anything?
+track.Write(context.Context, []byte) (int, error)  // How do we handle RTP and RTCP? Do we just allow people to write anything?
+
+// TODO
+track.WriteRTP(context.Context, *rtp.Packet) error
+track.WriteRTCP(context.Context, rtcp.Packet) error
+
+track.ReadRTP(context.Context, *rtp.Packet) error
+track.ReadRTCP(context.Context, rtcp.Packet) error
+```
