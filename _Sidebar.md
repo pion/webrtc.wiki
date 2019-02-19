@@ -11,3 +11,4 @@
 1. Miscs
     1. [How to debug](https://github.com/pions/webrtc/wiki/How-to-debug%3F)
     1. [RTFSC](https://github.com/pions/webrtc/wiki/RTFSC(Read-the-f**king-source-code))
+1. [FAQ](https://github.com/pions/webrtc/wiki/FAQ)
