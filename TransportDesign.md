@@ -456,3 +456,19 @@ track.ReadRTCP(rtcp.Packet) error
 - My suggestion for Read/Write from above: Make assumptions. For example in pions/datachannel this means Read & Write assume you are working with Binary data, not Strings. In this case RTP only doesn't seem like a bad assumption.
 - I still prefer `ReadRTP(payload []byte) (int, *rtp.Header, error)` and `WriteRTP(header *rtp.Header, payload []byte) (int, error)` over passing `*rtp.Packet`. The performance problem Luke mentioned can also be solved by extending this API down to srtp.Session (by implementing a SessionRTP and SessionRTCP which have the header+[]byte signature).
 - We should make sure to document that the implementer has to consume both RTP & RTCP or risk blocking the stack. We can provide an option to drain RTCP if the user doesn't care about it.
+
+##### Track feedback @kixelated
+I think these should be the requirements:
+
+1. `Write` maps to the correct socket based on the track SSRC.
+2. `Write` writes the data to the socket without buffering.
+3. `WriteRTP`/`WriteRTCP` additionally performs marshaling and encryption.
+4. `Read` maps from the track SSRC to the correct socket.
+5. `Read` reads from the data from the socket without buffering
+6. `ReadRTP`/`ReadRTCP` additionally performs unmarshalling and decryption.
+
+The kernel will be responsible for buffering reads and writes. This is done without running intermediate Goroutines for higher performance. If the caller wishes to perform lossy-reads or lossy-writes, they can use a goroutine and buffered channel like the existing code.
+
+As for context, it's fine to drop it because the underlying `net.Conn` doesn't actually support it. This makes me sad but there no point adding extra overhead to support context in a sub-optimal way.
+
+I don't think `Write` or `Read` are particularly useful and can be made private. There's really no point performing the encryption/decryption there because you need to know if it's an RTP/RTCP packet, in which case they should just use the other methods.
