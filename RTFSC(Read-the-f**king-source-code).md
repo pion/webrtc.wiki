@@ -86,6 +86,8 @@ When click the `start session` button
 
 go program will get inbound binding
 
+`func (a *Agent) handleInbound`
+
 ```
 0  0x000000000078166b in github.com/pions/webrtc/pkg/ice.(*Agent).handleInbound
    at /home/jinlei1/ksyun/src/github.com/pions/webrtc/pkg/ice/agent.go:704
@@ -94,3 +96,5 @@ go program will get inbound binding
 2  0x000000000077f49a in github.com/pions/webrtc/pkg/ice.(*Agent).taskLoop
    at /home/jinlei1/ksyun/src/github.com/pions/webrtc/pkg/ice/agent.go:440
 ```
+
+
