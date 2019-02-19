@@ -438,15 +438,15 @@ Having Read/Write methods might be confusing,
 * Should Read/Write be RTP only?
 
 ```
-track.Read(context.Context, []byte) (int, error)   // How do we handle RTP and RTCP? Do we just allow people to write anything?
-track.Write(context.Context, []byte) (int, error)  // How do we handle RTP and RTCP? Do we just allow people to write anything?
+track.Read([]byte) (int, error)   // How do we handle RTP and RTCP? Do we just allow people to write anything?
+track.Write([]byte) (int, error)  // How do we handle RTP and RTCP? Do we just allow people to write anything?
 
 // TODO
-track.WriteRTP(context.Context, *rtp.Packet) error
-track.WriteRTCP(context.Context, rtcp.Packet) error
+track.WriteRTP(*rtp.Packet) error
+track.WriteRTCP(rtcp.Packet) error
 
-track.ReadRTP(context.Context, *rtp.Packet) error
-track.ReadRTCP(context.Context, rtcp.Packet) error
+track.ReadRTP(*rtp.Packet) error
+track.ReadRTCP(rtcp.Packet) error
 ```
 
 ##### Track feedback @backkem
