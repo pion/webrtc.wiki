@@ -54,9 +54,9 @@ NewAgent will
 sfu will use the SDP from browser offer call this func
 
 
-`peerConnection.SetRemoteDescription` will set the state to `have-remote-offer` and run a goroutine `err := pc.iceTransport.Start`
-
-startConnectivityChecks
+* `peerConnection.SetRemoteDescription` will set the state to `have-remote-offer` and run a goroutine `err := pc.iceTransport.Start`
+* add remote candidates from SDP to icetransport
+* startConnectivityChecks
 
 ```
 0  0x000000000077d89b in github.com/pions/webrtc/pkg/ice.(*Agent).startConnectivityChecks
