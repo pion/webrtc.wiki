@@ -9,11 +9,10 @@ the logs:
 ice WARNING: 2019/02/18 15:40:58 could not listen udp xxx
 ice WARNING: 2019/02/18 15:40:58 could not listen udp xxx
 ice WARNING: 2019/02/18 15:40:58 could not listen udp xxx
-ice WARNING: 2019/02/18 15:40:58 could not allocate udp6 stun:stun.l.google.com:19302: Failed to create STUN client: dial udp6 [2404:6800:4008:c02::7f]:19302: connect: network is unreachable
+ice WARNING: 2019/02/18 15:40:58 could not allocate udp6 stun:stun.l.google.com:19302: Failed to create STUN client: dial udp6 xxxxxxxxxxx  connect: network is unreachable
 ```
 
-~`a.gatherCandidatesReflective()` will use STUN.~
-
+ 
 go program callback  trace:
 
 ```
