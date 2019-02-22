@@ -15,9 +15,8 @@ ice DEBUG: 15:40:58.539395 agent.go:305: Started agent: isControlling? false, re
 pc INFO: 2019/02/18 15:40:58 ICE connection state changed: Checking
 pc INFO: 2019/02/18 15:40:58 signaling state changed to stable
 ```
-The listenUDP will check from port = 0 to port = max, listen a port.
 
-`a.gatherCandidatesReflective()` will use STUN.
+~`a.gatherCandidatesReflective()` will use STUN.~
 
 go program callback  trace:
 
@@ -37,7 +36,8 @@ go program callback  trace:
 
 NewAgent will 
 
-* `a.gatherCandidatesLocal` will listen udp ports. Each port will setup a goroutine to recv udp messages.
+* `a.gatherCandidatesLocal` will listen udp ports. Each port will setup a goroutine to recv udp messages. 
+    * The listenUDP will check from port = 0 to port = max, listen a port.
 * setup a goroutine `a.taskLoop`. Then wait for pinging the all candidates.
 ```
 | 312 ▸   ▸   // TODO this should be dynamic, and grow when the connection is stable¬
