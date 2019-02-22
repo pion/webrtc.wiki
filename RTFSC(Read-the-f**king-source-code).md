@@ -2,6 +2,8 @@
 
 ## When call `curl`, the server will:
 
+### webrtc.New
+
 the logs:
 ```
 ice WARNING: 2019/02/18 15:40:58 could not listen udp fe80::21b:21ff:fe89:2400
@@ -47,6 +49,9 @@ NewAgent will
 * startConnectivityChecks will setup a timer. When fire (SetRemoteDescription), call the pingAllcandidates
 
 
+### peerConnection.SetRemoteDescription
+
+sfu will use the SDP from browser offer call this func
 
 
 `peerConnection.SetRemoteDescription` will set the state to `have-remote-offer` and run a goroutine `err := pc.iceTransport.Start`
