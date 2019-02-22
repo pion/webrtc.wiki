@@ -47,12 +47,11 @@ NewAgent will
 
 ### peerConnection.SetRemoteDescription
 
->> 
-pc INFO: 2019/02/18 15:40:58 signaling state changed to have-remote-offer
-ice DEBUG: 15:40:58.539395 agent.go:305: Started agent: isControlling? false, remoteUfrag: "ScIg", remotePwd: "TnmN1vmivhi71I6koIojEkSF"
-pc INFO: 2019/02/18 15:40:58 ICE connection state changed: Checking
-pc INFO: 2019/02/18 15:40:58 signaling state changed to stable
->>
+
+> pc INFO: 2019/02/18 15:40:58 signaling state changed to have-remote-offer
+> ice DEBUG: 15:40:58.539395 agent.go:305: Started agent: isControlling? false, remoteUfrag: "ScIg", remotePwd: "TnmN1vmivhi71I6koIojEkSF"
+> pc INFO: 2019/02/18 15:40:58 ICE connection state changed: Checking
+> pc INFO: 2019/02/18 15:40:58 signaling state changed to stable
 
 sfu will use the SDP from browser offer call this func
 
