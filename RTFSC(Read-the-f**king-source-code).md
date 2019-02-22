@@ -10,10 +10,6 @@ ice WARNING: 2019/02/18 15:40:58 could not listen udp fe80::21b:21ff:fe89:2400
 ice WARNING: 2019/02/18 15:40:58 could not listen udp fe80::21b:21ff:fe89:2401
 ice WARNING: 2019/02/18 15:40:58 could not listen udp fe80::c49a:e0ff:fe6a:9037
 ice WARNING: 2019/02/18 15:40:58 could not allocate udp6 stun:stun.l.google.com:19302: Failed to create STUN client: dial udp6 [2404:6800:4008:c02::7f]:19302: connect: network is unreachable
-pc INFO: 2019/02/18 15:40:58 signaling state changed to have-remote-offer
-ice DEBUG: 15:40:58.539395 agent.go:305: Started agent: isControlling? false, remoteUfrag: "ScIg", remotePwd: "TnmN1vmivhi71I6koIojEkSF"
-pc INFO: 2019/02/18 15:40:58 ICE connection state changed: Checking
-pc INFO: 2019/02/18 15:40:58 signaling state changed to stable
 ```
 
 ~`a.gatherCandidatesReflective()` will use STUN.~
@@ -50,6 +46,13 @@ NewAgent will
 
 
 ### peerConnection.SetRemoteDescription
+
+>> 
+pc INFO: 2019/02/18 15:40:58 signaling state changed to have-remote-offer
+ice DEBUG: 15:40:58.539395 agent.go:305: Started agent: isControlling? false, remoteUfrag: "ScIg", remotePwd: "TnmN1vmivhi71I6koIojEkSF"
+pc INFO: 2019/02/18 15:40:58 ICE connection state changed: Checking
+pc INFO: 2019/02/18 15:40:58 signaling state changed to stable
+>>
 
 sfu will use the SDP from browser offer call this func
 
