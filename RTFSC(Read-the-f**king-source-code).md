@@ -1,6 +1,6 @@
 # SFU 
 
-When call `curl`, the server will:
+## When call `curl`, the server will:
 
 the logs:
 ```
@@ -36,15 +36,17 @@ go program callback  trace:
 NewAgent will 
 
 * `a.gatherCandidatesLocal` will listen udp ports. Each port will setup a goroutine to recv udp messages.
-* setup a goroutine `a.taskLoop`. Then ping the all candidates.
-* startConnectivityChecks will setup a timer. When fire, call the pingAllcandidates
-
+* setup a goroutine `a.taskLoop`. Then wait for pinging the all candidates.
 ```
 | 312 ▸   ▸   // TODO this should be dynamic, and grow when the connection is stable¬
 | 313 ▸   ▸   t := time.NewTicker(taskLoopInterval)¬
 | 314 ▸   ▸   agent.connectivityTicker = t¬
 | 315 ▸   ▸   agent.connectivityChan = t.C¬
 ```
+
+* startConnectivityChecks will setup a timer. When fire (SetRemoteDescription), call the pingAllcandidates
+
+
 
 
 `peerConnection.SetRemoteDescription` will set the state to `have-remote-offer` and run a goroutine `err := pc.iceTransport.Start`
