@@ -33,6 +33,8 @@ go program callback  trace:
 5  0x000000000086154d in github.com/pions/webrtc.New
 ```
 
+NewAgent will setup a goroutine `a.taskLoop`. Then ping the all candidates.
+
 
 `peerConnection.SetRemoteDescription` will set the state to `have-remote-offer` and run a goroutine `err := pc.iceTransport.Start`
 
