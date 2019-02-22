@@ -6,9 +6,9 @@
 
 the logs:
 ```
-ice WARNING: 2019/02/18 15:40:58 could not listen udp fe80::21b:21ff:fe89:2400
-ice WARNING: 2019/02/18 15:40:58 could not listen udp fe80::21b:21ff:fe89:2401
-ice WARNING: 2019/02/18 15:40:58 could not listen udp fe80::c49a:e0ff:fe6a:9037
+ice WARNING: 2019/02/18 15:40:58 could not listen udp xxx
+ice WARNING: 2019/02/18 15:40:58 could not listen udp xxx
+ice WARNING: 2019/02/18 15:40:58 could not listen udp xxx
 ice WARNING: 2019/02/18 15:40:58 could not allocate udp6 stun:stun.l.google.com:19302: Failed to create STUN client: dial udp6 [2404:6800:4008:c02::7f]:19302: connect: network is unreachable
 ```
 
