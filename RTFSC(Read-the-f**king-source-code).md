@@ -33,7 +33,18 @@ go program callback  trace:
 5  0x000000000086154d in github.com/pions/webrtc.New
 ```
 
-NewAgent will setup a goroutine `a.taskLoop`. Then ping the all candidates.
+NewAgent will 
+
+* `a.gatherCandidatesLocal` will listen udp ports. Each port will setup a goroutine to recv udp messages.
+* setup a goroutine `a.taskLoop`. Then ping the all candidates.
+* startConnectivityChecks will setup a timer. When fire, call the pingAllcandidates
+
+```
+| 312 ▸   ▸   // TODO this should be dynamic, and grow when the connection is stable¬
+| 313 ▸   ▸   t := time.NewTicker(taskLoopInterval)¬
+| 314 ▸   ▸   agent.connectivityTicker = t¬
+| 315 ▸   ▸   agent.connectivityChan = t.C¬
+```
 
 
 `peerConnection.SetRemoteDescription` will set the state to `have-remote-offer` and run a goroutine `err := pc.iceTransport.Start`
