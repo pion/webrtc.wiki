@@ -97,7 +97,7 @@ pingCandidate will send STUN binding request to candidates.
 
 
 
-When click the `start session` button
+## When click the `start session` button
 
 go program will get inbound binding
 
