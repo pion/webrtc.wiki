@@ -108,9 +108,11 @@ pingCandidate will send STUN binding request to candidates.
 
 ## When click the `start session` button
 
-go program will get inbound binding
+My browser is in NAT. So you can see your ip is not your laptop ip in logs.
 
-`func (a *Agent) handleInbound`
+chrome will send bind request to sfu, sfu will recv udp 
+
+`(c *Candidate) recvLoop()` -> is stun -> k `func (a *Agent) handleInbound` -> setValidPair -> ice to connected -> `Agent.taskLoop` checkKeepalive  
 
 ```
 0  0x000000000078166b in github.com/pions/webrtc/pkg/ice.(*Agent).handleInbound
@@ -131,7 +133,7 @@ ice TRACE: 14:28:33.592461 agent.go:707: inbound STUN from x to srflx x related 
 ice DEBUG: 14:28:33.592477 agent.go:710: detected a new peer-reflexive candiate: x
 ice TRACE: 14:28:33.889331 agent.go:707: inbound STUN from x to host x
 ice TRACE: 14:28:33.889374 agent.go:637: got controlled message (success? false, usepair? true)
-ice TRACE: 14:28:33.889437 agent.go:389: Found valid candidate pair: prio 121792 (local, prio 3776) host x <-> prflx xrelated :0 (remote, prio 3360) (selected? true)
+ice TRACE: 14:28:33.889437 agent.go:389: Found valid candidate pair: prio 121792 (local, prio 3776) host x <-> prflx x related :0 (remote, prio 3360) (selected? true)
 pc INFO: 2019/02/26 14:28:33 ICE connection state changed: Connected
 ice TRACE: 14:28:33.939283 agent.go:707: inbound STUN from x to host x
 ice TRACE: 14:28:33.939304 agent.go:637: got controlled message (success? false, usepair? true)
