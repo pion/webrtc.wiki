@@ -121,6 +121,16 @@ chrome will send bind request to sfu, sfu will recv udp
 
 ### on track 
 
+as above said:
+
+    * ice start will run a goroutine for ice things:
+        1. pc.iceTransport.Start will -> agent.Accept -> a.connect -> select -> wait for  ice connected (start session button) 
+        2. dtls 
+        3. call openSRTP hang up  at `<-receiver.Receive(RTCRtpReceiveParameters)` wait for `pc.onTrack`
+        4. call pc.onTrackHandler ---> that is what you set in example.
+
+
+
 ```
 0  0x000000000086c4d3 in github.com/pions/webrtc.(*RTCPeerConnection).onTrack
    at /home/jinlei1/ksyun/src/github.com/pions/webrtc/rtcpeerconnection.go:281
