@@ -122,3 +122,32 @@ go program will get inbound binding
 ```
 
 
+### logs
+
+```
+ice TRACE: 14:28:33.491539 agent.go:707: inbound STUN from xxxxx:21122 to hostxxx:9494
+ice DEBUG: 14:28:33.491568 agent.go:710: detected a new peer-reflexive candiate: x
+ice TRACE: 14:28:33.592461 agent.go:707: inbound STUN from x to srflx x related x
+ice DEBUG: 14:28:33.592477 agent.go:710: detected a new peer-reflexive candiate: x
+ice TRACE: 14:28:33.889331 agent.go:707: inbound STUN from x to host x
+ice TRACE: 14:28:33.889374 agent.go:637: got controlled message (success? false, usepair? true)
+ice TRACE: 14:28:33.889437 agent.go:389: Found valid candidate pair: prio 121792 (local, prio 3776) host x <-> prflx xrelated :0 (remote, prio 3360) (selected? true)
+pc INFO: 2019/02/26 14:28:33 ICE connection state changed: Connected
+ice TRACE: 14:28:33.939283 agent.go:707: inbound STUN from x to host x
+ice TRACE: 14:28:33.939304 agent.go:637: got controlled message (success? false, usepair? true)
+ice TRACE: 14:28:33.939335 agent.go:389: Found valid candidate pair: prio 121792 (local, prio 3776) host x <-> prflx x related :0 (remote, prio 3360) (selected? true)
+ice TRACE: 14:28:34.816842 agent.go:431: checking keepalive
+pc DEBUG: 14:28:34.948918 rtcpeerconnection.go:286: got new track: &{isRawRTP:false sampleInput:<nil> rawInput:<nil> rtcpInput:<nil> ID: PayloadType:96 Kind:video Label: Ssrc:1847792403 Codec:0xc42019c000 Packets:0xc4202665a0 RTCPPackets:0x
+c420266600 Samples:<nil> RawRTP:<nil>}
+
+Curl an base64 SDP to start sendonly peer connection
+ice TRACE: 14:28:35.031824 agent.go:707: inbound STUN from x to host x
+ice TRACE: 14:28:35.031844 agent.go:637: got controlled message (success? false, usepair? true)
+ice TRACE: 14:28:35.031875 agent.go:389: Found valid candidate pair: prio 121792 (local, prio 3776) host x <-> prflx x related :0 (remote, prio 3360) (selected? true)
+pc WARNING: 2019/02/26 14:28:35 Failed to unmarshal RTCP packet, discarding: rtcp: packet too short
+ice TRACE: 14:28:36.037293 agent.go:707: inbound STUN from x to host x
+ice TRACE: 14:28:36.037323 agent.go:637: got controlled message (success? false, usepair? true)
+ice TRACE: 14:28:36.037360 agent.go:389: Found valid candidate pair: prio 121792 (local, prio 3776) host x <-> prflx x related :0 (remote, prio 3360) (selected? true)
+pc WARNING: 2019/02/26 14:28:36 Failed to unmarshal RTCP packet, discarding: rtcp: packet too short
+```
+
