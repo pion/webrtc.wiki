@@ -14,6 +14,7 @@ ice WARNING: 2019/02/18 15:40:58 could not listen udp xxx
 ice WARNING: 2019/02/18 15:40:58 could not allocate udp6 stun:stun.l.google.com:19302: Failed to create STUN client: dial udp6 xxxxxxxxxxx  connect: network is unreachable
 ```
 
+
  
 go program callback  trace:
 
@@ -125,6 +126,15 @@ chrome will send bind request to sfu, sfu will recv udp
    at /home/jinlei1/os/go/src/runtime/asm_amd64.s:2361
 ```
 
+
+```
+0  0x000000000087086b in github.com/pions/webrtc.(*RTCPeerConnection).openSRTP
+   at /home/jinlei1/ksyun/src/github.com/pions/webrtc/rtcpeerconnection.go:878
+1  0x0000000000879624 in github.com/pions/webrtc.(*RTCPeerConnection).SetRemoteDescription.func2
+   at /home/jinlei1/ksyun/src/github.com/pions/webrtc/rtcpeerconnection.go:833
+2  0x000000000045d601 in runtime.goexit
+   at /home/jinlei1/os/go/src/runtime/asm_amd64.s:2361
+```
 
 ```
 0  0x000000000078166b in github.com/pions/webrtc/pkg/ice.(*Agent).handleInbound
