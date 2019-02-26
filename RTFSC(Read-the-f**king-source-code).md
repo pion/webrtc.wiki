@@ -1,5 +1,7 @@
 # SFU 
 
+> comment the `pingallcandidates`, sfu runs well.
+
 ## When call `curl`, the server will:
 
 ### webrtc.New
