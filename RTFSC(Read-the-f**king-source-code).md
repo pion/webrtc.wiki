@@ -62,6 +62,8 @@ sfu will use the SDP from browser offer call this func
 * `peerConnection.SetRemoteDescription` will set the state to `have-remote-offer` and run a goroutine `err := pc.iceTransport.Start`
     * ice start will run a goroutine for ice things:
         1. pc.iceTransport.Start will -> agent.Accept -> a.connect -> select -> wait for  ice connected (start session button) 
+        2. dtls 
+        3. call openSRTP hang up  at `<-receiver.Receive(RTCRtpReceiveParameters)` wait for `pc.onTrack`
 * add remote candidates from SDP to icetransport
 * startConnectivityChecks
 
