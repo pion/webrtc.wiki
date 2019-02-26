@@ -114,6 +114,18 @@ chrome will send bind request to sfu, sfu will recv udp
 
 `(c *Candidate) recvLoop()` -> is stun -> k `func (a *Agent) handleInbound` -> setValidPair -> ice to connected -> `Agent.taskLoop` checkKeepalive  
 
+### on track 
+
+```
+0  0x000000000086c4d3 in github.com/pions/webrtc.(*RTCPeerConnection).onTrack
+   at /home/jinlei1/ksyun/src/github.com/pions/webrtc/rtcpeerconnection.go:281
+1  0x0000000000879e3e in github.com/pions/webrtc.(*RTCPeerConnection).openSRTP.func1
+   at /home/jinlei1/ksyun/src/github.com/pions/webrtc/rtcpeerconnection.go:932
+2  0x000000000045d601 in runtime.goexit
+   at /home/jinlei1/os/go/src/runtime/asm_amd64.s:2361
+```
+
+
 ```
 0  0x000000000078166b in github.com/pions/webrtc/pkg/ice.(*Agent).handleInbound
    at /home/jinlei1/ksyun/src/github.com/pions/webrtc/pkg/ice/agent.go:704
