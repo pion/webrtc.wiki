@@ -121,7 +121,7 @@ My browser is in NAT. So you can see your ip is not your laptop ip in logs.
 
 chrome will send bind request to sfu, sfu will recv udp 
 
-`(c *Candidate) recvLoop()` -> is stun -> k `func (a *Agent) handleInbound` -> setValidPair -> ice to connected -> `Agent.taskLoop` checkKeepalive  
+`(c *Candidate) recvLoop()` -> is stun -> k `func (a *Agent) handleInbound` -> setValidPair -> ice to connected -> `Agent.taskLoop` -> checkKeepalive  
 
 ### on track 
 
