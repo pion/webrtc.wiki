@@ -91,6 +91,8 @@ These are the protocols that make up the full WebRTC stack. The listed Sub-proto
 - [RFC5761](https://tools.ietf.org/html/rfc5761) Multiplexing RTP data packets and RTP Control Protocol
 - [RFC7022](https://tools.ietf.org/html/rfc7022) Canonical Names (CNAMEs)
 - [RFC8108](https://tools.ietf.org/html/rfc8108) Sending Multiple RTP Streams in a Single RTP Session
+- [RFC3611](https://tools.ietf.org/html/rfc3611)  RTCP XR
+
 
 ### DTLS
   **Spec:** [RFC6347](https://tools.ietf.org/html/rfc6347)
@@ -119,7 +121,6 @@ These are the protocols that make up the full WebRTC stack. The listed Sub-proto
 - [RFC4820](https://tools.ietf.org/html/rfc4820): Padding Chunk and Parameter for SCTP
 - [RFC5061](https://tools.ietf.org/html/rfc5061): SCTP Dynamic Address Reconfiguration
 - [RFC4895](https://tools.ietf.org/html/rfc4895): Authenticated Chunks
-- [RFC3611](https://tools.ietf.org/html/rfc3611): RTCP XR
 
 ### QUIC
   **API:** [webrtc-quic](https://w3c.github.io/webrtc-quic/)
