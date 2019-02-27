@@ -2,6 +2,10 @@
 
 > comment the `pingallcandidates`, sfu runs well.
 
+data flow:
+
+
+
 ## When call `curl`, the server will:
 
 ### webrtc.New
