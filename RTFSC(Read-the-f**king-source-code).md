@@ -195,7 +195,7 @@ pc WARNING: 2019/02/26 14:28:36 Failed to unmarshal RTCP packet, discarding: rtc
 
 ### receive rtcp
 
-
+Recevie will setup up two goroutine. One for RTP, One for Rtcp.
 
 ```
 0  0x00000000008a71c3 in github.com/pions/webrtc.(*RTCRtpReceiver).Receive
