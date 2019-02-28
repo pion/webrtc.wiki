@@ -8,3 +8,11 @@ If DEBUG enabled, it will show debug, warn ... logs.
 
 see `pkg/logging/scoped.go` for more details.
 
+
+PIONS_LOG_TRACE=ice PIONS_LOG_DEBUG=pc,dtls PIONS_LOG_INFO=all
+
+That will do
+
+trace: ice  
+debug: pc dtls  
+info: everything else!  
