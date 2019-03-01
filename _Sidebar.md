@@ -11,5 +11,5 @@
     1. [v2.0.0](https://github.com/pions/webrtc/wiki/v2.0.0-Release-Notes)
 1. Miscs
     1. [How to debug](https://github.com/pions/webrtc/wiki/How-to-debug%3F)
-    1. [RTFSC](https://github.com/pions/webrtc/wiki/RTFSC(Read-the-f**king-source-code))
+    1. [RTFSC](https://github.com/pions/webrtc/wiki/RTFSC(Read-the-f**king-source-code)---(OUTDATED!!!))
 1. [FAQ](https://github.com/pions/webrtc/wiki/FAQ)
