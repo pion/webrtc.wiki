@@ -49,6 +49,17 @@ Document how people can use pion-WebRTC on Android/IOS. Is it possible to captur
 
 ### Add e2e tests of pion-WebRTC <-> Chromium
 
+### Improve Logging
+### Move logging to `github.com/pions/log` (or something similar)
+Logging in our other subsystems is still done via `fmt` we need to fix this
+
+#### Allow users to set callbacks instead of printing
+We should hand off all our info to users, and allow them to decide what to do with it. I have heard the following use cases
+
+* Structured logging -- Users can save logs to JSON or other formats that work for them
+* Errors in detached threads -- Right now messages can be lost, if users can set a callback they can act upon them
+* Logging to stdout doesn't scale -- If a user is dealing with a high volume of logs this can be frustrating with them getting saved to syslog.
+
 ### Improve ICE
 Currently our ICE implementation is very naive, these are the things that need to get better
 
