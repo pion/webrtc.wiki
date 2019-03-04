@@ -52,6 +52,7 @@ Document how people can use pion-WebRTC on Android/IOS. Is it possible to captur
 ### Improve ICE
 Currently our ICE implementation is very naive, these are the things that need to get better
 
+* Trickle ICE
 * Support ICE-lite peers
 * Choose the best peer, not just the first that arrives (measure RTT etc..)
 * Actually assert the validity of incoming packets (right now we only check that the packet comes from the right IP)
