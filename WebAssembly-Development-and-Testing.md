@@ -16,7 +16,7 @@ Any files which import the `syscall/js` package must have the `+build js` build 
 
 The pions/webrtc repository includes tests which can be run in a Node.js/Wasm environment. To run these tests, use the following steps:
 
-- Install [Node.js version >= 11](https://nodejs.org/).
+- Install [Node.js version >= 10](https://nodejs.org/).
 - Install the [Yarn package manager](https://yarnpkg.com/en/) (usually just `npm i -g yarn`).
 - Run `yarn install` in the root of the repository. This will install the `wrtc` package which is required because Node.js does not support WebRTC out of the box.
 
