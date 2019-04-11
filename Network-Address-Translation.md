@@ -31,6 +31,8 @@ An old version of the stun spec ([RFC3489](https://tools.ietf.org/html/rfc3489))
 
 Additional research can be found in [RFC5780](https://tools.ietf.org/html/rfc5780)
 
+[ccding/go-stun](https://github.com/ccding/go-stun) may be helpful to figure out your nat type(s).
+
 ### NAT considerations
 NAT bindings should not be considered to be deterministic:
 - If an external port is already mapped to another host the NAT has to assign you another port.
