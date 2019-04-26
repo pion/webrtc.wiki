@@ -1,6 +1,35 @@
 # Contributing
 Thank you very much for contributing pion-WebRTC! This project only exists because of the work of individuals.
 
+## Pull request requirements
+
+### Linting
+Code must pass all enabled linters. 
+- `golangci-lint run`
+- `cd examples && golangci-lint run -D gochecknoinits`
+
+### Running tests
+There are two modes to run tests.
+- pure go: `go test -race -v ./...`
+- wasm binding: `yarn install && GOOS=js GOARCH=wasm go test -exec="./test-wasm/go_js_wasm_exec" -v ./...`
+
+Both set of tests must run without an error.
+
+### Code coverage
+Code coverage percentage must not be reduced by the contribution.
+
+### Commit messages
+Commit messages must be in the form:
+```
+Subject line, capitalized, no period, max 50 chars
+
+Commit message body, describe the changes exactle here. Use full
+sentences. Wrap the commit message body at 72 characters.
+```
+
+### Contributor
+The contributor's name (the commiter's name) must be added to the README.md.
+
 ## Project Ideas
 All the following projects are currently unowned, so feel free to work on anything here!
 If you do start on something please reach out so we can remove it from the list
