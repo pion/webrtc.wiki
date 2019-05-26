@@ -11,7 +11,7 @@ Code must pass all enabled linters.
 ### Running tests
 There are two modes to run tests.
 - pure go: `go test -race -v ./...`
-- wasm binding: `yarn install && GOOS=js GOARCH=wasm go test -exec="./test-wasm/go_js_wasm_exec" -v ./...`
+- wasm binding: `yarn install && GOOS=js GOARCH=wasm go test -exec="./test-wasm/go_js_wasm_exec" -v ./.`
 
 Both set of tests must run without an error.
 
@@ -23,7 +23,7 @@ Commit messages must be in the form:
 ```
 Subject line, capitalized, no period, max 50 chars
 
-Commit message body, describe the changes exactle here. Use full
+Commit message body, describe the changes exactly here. Use full
 sentences. Wrap the commit message body at 72 characters.
 ```
 
