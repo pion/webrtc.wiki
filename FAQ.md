@@ -1,6 +1,8 @@
 ## What is `Pion`
 Pion is an Open Source collective that is building software for RTC projects. We originally started with a Go TURN server and a Go WebRTC implementation. These are our most popular projects right now but we don't plan on stopping there.
 
+Pion also aims to create a community. Even if you aren't using a Pion project, we are here to support you. WebRTC is a wonderful technology, and making it easier to use is the goal. There are many important projects that are struggling with WebRTC, and we want to help.
+
 ## What does the name mean?
 [Pion](https://en.wikipedia.org/wiki/Pion) is meant to be a small part of your existing projects. The idea is that you take our software (a Pion) and add it to your existing code. We want to be the building blocks that help you build something great.
 
@@ -8,6 +10,9 @@ Pion is an Open Source collective that is building software for RTC projects. We
 Pion isn't a company, and we have no commercial intentions. It is entirely made up of individual contributors.
 
 By not worrying about making money we can do what we believe is best for the community/technically correct, and not work about short term financial/business obligations. 
+
+## How can I get involved?
+[Contributing](Contributing)
 
 ## What is WebRTC
 WebRTC is a standardized protocol for P2P communication. It allows two peers to exchange media and data. It is encrypted by default, and handles connectivity establishment in many different network conditions. It is supported in browsers, and has multiple out of browser implementations.
