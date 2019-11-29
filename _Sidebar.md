@@ -10,5 +10,5 @@
     1. [Good Docs](https://github.com/pions/webrtc/wiki/Useful-Articles)
 1. Miscs
     1. [How to debug](https://github.com/pions/webrtc/wiki/How-to-debug%3F)
-    2. [Code Deep Dive](https://github.com/pions/webrtc/wiki/RTFSC(Read-the-f**king-source-code)---(OUTDATED!!!))
+    2. [Code Deep Dive](Code Deep Dive)
 1. [FAQ](https://github.com/pions/webrtc/wiki/FAQ)
