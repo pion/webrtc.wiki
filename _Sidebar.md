@@ -10,7 +10,5 @@
     1. [Good Docs](https://github.com/pions/webrtc/wiki/Useful-Articles)
 1. Miscs
     1. [How to debug](https://github.com/pions/webrtc/wiki/How-to-debug%3F)
-    1. RTFSC(Read-the-f**king-source-code)
-        1. [New API]()
-        1. [OUTDATED](https://github.com/pions/webrtc/wiki/RTFSC(Read-the-f**king-source-code)---(OUTDATED!!!))
+    2. [Code Deep Dive](https://github.com/pions/webrtc/wiki/RTFSC(Read-the-f**king-source-code)---(OUTDATED!!!))
 1. [FAQ](https://github.com/pions/webrtc/wiki/FAQ)
