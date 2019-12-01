@@ -35,6 +35,10 @@ We should explore the bleeding edge standards. These technologies could open up 
 * QUIC (DataChannels and Media)
 * WebTransport
 
+### Support Open Source projects using Pion
+* We need to start an `awesome-pion` list so projects that use Pion are easily discoverable.
+* We should explore collecting donations so we can redistribute them to support things like [WebTorrent](https://github.com/anacrolix/torrent/issues/138#issuecomment-550128763)
+
 ### `RTPEngine`
 We should build a package that allows users to send/receive RTP over lossy networks. It should accept either raw media or RTP packets directly. It can have multiple inbound/outbound tracks, a `RTPEngine` can be shared across multiple `PeerConnections`s so `SSRC` must not be used as a unique ID. This should live completely outside `pion/webrtc` so people can use it directly/it can be tested.
 
@@ -44,3 +48,18 @@ It will try to provide the best possible experience possible, but then will prov
 * Handle/Emit NACKs. Emit signals so the user can know how much loss is taking place
 * Allow the user to choose what amount of loss they are willing to tolerate. `RTPEngine` should have zero loss or zero latency modes (and everything in between)
 * Easily generates graphs, it should have a `webrtc-internals` like experience so users can easily debug issues.
+
+### Work with other Open Source projects/small companies
+We would really love to work with other Open Source projects/small companies. It would be great if we could create a community of people working in the same space. There are lots of things still to learn, and it would be great if there was a community resource of people doing things in the WebRTC space.
+
+### Write a book about WebRTC protocols (not APIs)
+If people would find this useful, I would love to write a book (CreativeCommons) and make it available to everyone. It would also be great to reach out to experts in certain areas and get them to write chapters/sections on things they have deep knowledge about. Here are some of the chapters I think people would find interesting.
+```
+- ICE and NAT Traversal (General P2P topics, deep dive on networking topics of programmers)
+- DTLS and how it all actually works (TLS handshake and verifying the fingerprint)
+- SCTP (sending data over lossy networks and handling back pressure)
+- RTP over lossy networks (congestion control, NACK, FEC)
+- RTCP (the power of having PLI/BWE vs TCP)
+- QUIC (Talk about what it is trying to solve, congestion control across one protocol)
+....
+```
