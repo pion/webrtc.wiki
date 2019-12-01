@@ -63,3 +63,12 @@ If people would find this useful, I would love to write a book (CreativeCommons)
 - QUIC (Talk about what it is trying to solve, congestion control across one protocol)
 ....
 ```
+
+### Better tools for WebRTC debugging and simulations
+Tools like [webrtc-cli](https://github.com/gavv/webrtc-cli) make a big difference. We should explore what more we can do like `vnet` to help people get better at debugging/learning about RTC.
+
+### Get better at releasing
+We need to standardize on commit messages, and auto-cut releases. Currently it is too hard for users to follow what we are doing.
+
+### Start a mailing list for high signal/low noise emails
+We need to start a ASCII only email list where we don't have access to the emails themselves (but in the hands of a party we trust). It would be great if we could notify users about breaking changes in Pion and just general changes in the WebRTC landscape.
