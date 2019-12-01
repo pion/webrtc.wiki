@@ -24,4 +24,23 @@ WebRTC doesn't work for all Pion users yet. We have added some proprietary exten
 * Remove provisional offer/answers
 * Push back on APIs that aren't portable (dispatching off of input data types) 
 
+### Abstract away WebRTC 
+When people build a website they don't worry about HTTP at all, they just deploy a server. We should get to that same point with WebRTC. Users should be able to build P2P and Broadcast video applications without having to understand STUN, TURN, Signaling, SDP etc...
 
+They should be able to dive into these things later, but we need to find the balance that can empower users.
+
+### Implement Experimental Standards
+We should explore the bleeding edge standards. These technologies could open up new possibilities for what we can build. It also is a great chance to show people how easy it is to prototype things with Pion.
+
+* QUIC (DataChannels and Media)
+* WebTransport
+
+### `RTPEngine`
+We should build a package that allows users to send/receive RTP over lossy networks. It should accept either raw media or RTP packets directly. It can have multiple inbound/outbound tracks, a `RTPEngine` can be shared across multiple `PeerConnections`s so `SSRC` must not be used as a unique ID. This should live completely outside `pion/webrtc` so people can use it directly/it can be tested.
+
+It will try to provide the best possible experience possible, but then will provide an API so users can tweak the following.
+* Emit signals about suggested bitrate for congestion control.
+* Emit signals when PLI/FIR is requested.
+* Handle/Emit NACKs. Emit signals so the user can know how much loss is taking place
+* Allow the user to choose what amount of loss they are willing to tolerate. `RTPEngine` should have zero loss or zero latency modes (and everything in between)
+* Easily generates graphs, it should have a `webrtc-internals` like experience so users can easily debug issues.
