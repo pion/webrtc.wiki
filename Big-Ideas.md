@@ -70,6 +70,16 @@ If people would find this useful, I would love to write a book (CreativeCommons)
 ### Better tools for WebRTC debugging and simulations
 Tools like [webrtc-cli](https://github.com/gavv/webrtc-cli) make a big difference. We should explore what more we can do like `vnet` to help people get better at debugging/learning about RTC.
 
+Since we already collect webrtc stats based on, https://www.w3.org/TR/webrtc-stats/, we should be able to dump the data and visualize it, similar to how `go tool pprof` works. And, for the UI, we can follow what [chrome://webrtc-internals/](chrome://webrtc-internals/) does (see below for the screenshots).
+
+Event Logs (showing events in chronological order):
+
+![Event Logs](https://imgur.com/download/ZaMhRy3)
+
+Stats Graphs:
+
+![Stats Graphs](https://imgur.com/download/mSHYJj7)
+
 ### Get better at releasing
 We need to standardize on commit messages, and auto-cut releases. Currently it is too hard for users to follow what we are doing.
 
