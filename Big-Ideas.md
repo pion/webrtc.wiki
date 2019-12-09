@@ -85,3 +85,6 @@ We need to standardize on commit messages, and auto-cut releases. Currently it i
 
 ### Start a mailing list for high signal/low noise emails
 We need to start a ASCII only email list where we don't have access to the emails themselves (but in the hands of a party we trust). It would be great if we could notify users about breaking changes in Pion and just general changes in the WebRTC landscape.
+
+### Single port mode
+When using Pion in a server inside a corporate environment ports are usually restricted. If you have a cluster of servers behind a load balancer when expecting a remote connection you cannot know which one will receive it and you need all of them to be expecting them. Having a single port mode would make it easier to coordinate a group of agents where any of them can serve an incoming agent.
