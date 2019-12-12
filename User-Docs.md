@@ -8,20 +8,6 @@ I believe our next goal should be to gain that polish that convinces the more co
 to share the knowledge we have gained. The WebRTC community is filled with a lot of misinformation, and I think it
 would be a great opportunity to share what we know.
 
-## awesome-pion
-
-A showcase of all software written using Pion. awesome-go is a good initial example.
-
-This all should be in markdown, so we can view it directly on github. It would be nice if we also had a nice web version also
-we would style it with the pion brand etc...
-
-My goals are to call out
-
-- open source projects that use pion-WebRTC
-- projects that could use pion-WebRTC (Open source projects that need your help, encourage users to get involved)
-- ideas that we would like to see pion-WebRTC
-- non-free products that use pion-WebRTC
-
 ## pion.ly
 A place to quickly explain what WebRTC is capable of, and why pion-WebRTC is the best solution. So many people are amazed
 when I explain what ICE can accomplish (after using painful VPNs for VoIP etc..)
