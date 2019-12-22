@@ -1,6 +1,6 @@
 Enable debug messages by setting system env vars.
 ```
-PIONS_LOG_TRACE=all go run xxx.go
+PION_LOG_TRACE=all go run xxx.go
 ```
 If TRACE enabled, it will show the trace,debug ... logs.
 
@@ -9,7 +9,7 @@ If DEBUG enabled, it will show debug, warn ... logs.
 see `pkg/logging/scoped.go` for more details.
 
 
-PIONS_LOG_TRACE=ice PIONS_LOG_DEBUG=pc,dtls PIONS_LOG_INFO=all
+PION_LOG_TRACE=ice PION_LOG_DEBUG=pc,dtls PIONS_LOG_INFO=all
 
 That will do
 
