@@ -1,12 +1,8 @@
 # What is an MCU                                                                                                                                                                
-For WebRTC a MCU (Multipoint Conferencing Unit) is a server that can modify/mix/transcode media and then send it to viewers.                                                    
-These servers usually are doing heavy CPU/GPU based operations, and lots of flexibility is required. It is difficult to solve                                                   
-everyones use cases with a single product.                                                                                                                                      
+For WebRTC a MCU (Multipoint Conferencing Unit) is a server that can modify/mix/transcode media and then send it to viewers. These servers usually are doing heavy CPU/GPU based operations, and lots of flexibility is required. It is difficult to solve everyones use cases with a single product.                                                                                                                                      
                                                                                  
 ## Pion WebRTC is 'bottom up development'                                        
-Pion WebRTC is not a kitchen sink library. We try to solve a single problem at a time. We believe this gives developers more flexibility, and allows
-you to pick and choose components. Pion WebRTC does not come with any encoders/decoders. You are free to use something high level like                                     
-GStreamer or ffmpeg. You could also use x264 or libvpx directly, you know your problem best so you are free to choose the best tool for the job.
+Pion WebRTC is not a kitchen sink library. We try to solve a single problem at a time. We believe this gives developers more flexibility, and allows you to pick and choose components. Pion WebRTC does not come with any encoders/decoders. You are free to use something high level like GStreamer or ffmpeg. You could also use x264 or libvpx directly, you know your problem best so you are free to choose the best tool for the job.
 
 With Pion WebRTC the public API just accepts either bytes of media (H264, VP8, Opus) or RTP packets. You can consume/produce this data however you wish.
                                  
