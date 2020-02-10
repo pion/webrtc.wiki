@@ -1,4 +1,4 @@
-* Add/Remove Tracks at runtime
+* ~Add/Remove Tracks at runtime~
 * JitterBuffer
    * Buffer - a rtp packet cache
        * used to calculate the rtcp-nack and send to puber
