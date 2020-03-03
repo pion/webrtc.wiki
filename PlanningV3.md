@@ -3,6 +3,11 @@ boilerplate code, or in some cases prevent people from even building their appli
 
 This document attempts to address those issues.
 
+
+### Adding Comments
+I encourage everyone to comment on this page! When adding comments add them in italics and include your GitHub username
+*I believe this API can be improved by doing X -- Sean-Der*
+
 # New Media API Requirements
 ### API should allowing sending raw media (H264, Opus, VP8)
 
