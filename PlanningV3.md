@@ -160,7 +160,7 @@ type RTPReceiver interface {
 }
 ```
 
-How about if we compose OutboundStream/InboundStream into LocalTrack/RemoteTrack? In my head, both of them are trying to achieve similar things. @lherman-cs
+How about if we compose InboundStream/OutboundStream into LocalTrack/RemoteTrack? In my head, both of them are trying to achieve similar things. @lherman-cs
 
 Maybe something like,
 
