@@ -42,7 +42,8 @@ I was able to send libwebrtc arbitrary packets and figure how a undocumented fea
 A JitterBuffer is in charge of two task
 * Re-ordering and adding delay+sending retransmission requests
 * Responding to retransmission requests
-(rtp is a simple encode/decode package, this make people easy to use, consider add `JitterBuffer` to rtpengine?@adwpc)
+
+*@adwpc rtp is a simple encode/decode package, this make people easy to use, consider add `JitterBuffer` to rtpengine?*
 
 JitterBuffer will be an interface, and we will provide multiple implementations
 (Static, Dynamic) and allow users to pass their own
@@ -63,7 +64,8 @@ type JitterBufferH264 struct {}
 A CongestionController is in charge of two tasks.
 * Firing callbacks that request bitrate changes for an OutboundStream
 * Generating RTCP messages needed for an InboundStream
-(consider add `CongestionController` to rtpengine?@adwpc)
+
+* @adwpc consider add `CongestionController` to rtpengine? *
 
 ```
 // We will have multiple CongestionController implementations, and also allow users to pass in their own
@@ -80,7 +82,8 @@ type CongestionControllerTransportCC interface {}
 ```
 
 
-### Add `Session` to RTP Package ( @adwpc maybe rtp package just decode/encode is better, consider add `session` to another package rtpengine?  it depend on you @sean)
+### Add `Session` to RTP Package
+
 Session struct contains all the state needed for sending/receiving multiple RTP streams.
 
 Session also allows users to set a global Congestion Control implementation.
@@ -89,6 +92,8 @@ The JitterBuffer is set per OutboundStream/InboundStream. Audio/Video usually re
 behaviors/settings so we want to to support that.
 
 These will be pluggable, by default the Session has nothing set and will just pass things through.
+
+* @adwpc maybe rtp package just decode/encode is better, consider add `session` to another package rtpengine?  it depend on you *
 
 ```
 type StreamInfo struct {
