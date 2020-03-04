@@ -158,3 +158,21 @@ type RTPSender interface {
 type RTPReceiver interface {
   ReplaceTrack(RemoteTrack) error
 }
+```
+
+How about if we compose OutboundStream/InboundStream into LocalTrack/RemoteTrack? In my head, both of them are trying to achieve similar things. @lherman-cs
+
+Maybe something like,
+
+```
+type LocalTrack interface {
+  Track
+  *InboundStream
+  ...
+}
+type RemoteTrack interface {
+  Track
+  *OutboundStream
+  ...
+}
+```
