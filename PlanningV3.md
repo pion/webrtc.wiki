@@ -99,10 +99,13 @@ These will be pluggable, by default the Session has nothing set and will just pa
   - *How about defining an interface like `type StreamInterceptor interface { Intercept(InboundStream, OutboundStream ) }` and pass it on construction? This can do almost everything, e.g. buffer and retransmit triggered by other routine. @at-wat* 
 
 ```go
+
+// one stream may have multi ssrcs, for example rtx ssrc or simulcast ssrc
 type StreamInfo struct {
   SSRC        uint32
   PayloadType uint8
 }
+
 
 type Session struct {}
 
