@@ -133,8 +133,8 @@ type OutboundStream interface {
 	Write(b []byte) (n int, err error)
 	WriteSample(s Sample) (err error)
 }
-func NewJitterBufferedInboundStream(...) InboundStream
-func NewCongestionControlledOutboundStream(...) OutboundStream
+func NewJitterBufferedInboundStream(...) InboundStream {}
+func NewCongestionControlledOutboundStream(...) OutboundStream {}
 ```
 
 ### Remove `MediaEngine` from `pion/webrtc` and have user supply supported codecs to `SettingEngine`
