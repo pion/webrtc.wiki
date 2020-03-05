@@ -96,6 +96,7 @@ These will be pluggable, by default the Session has nothing set and will just pa
   - Should we just have methods on the Session (RTCP Compound Packets/Packets can be mapped to multiple streams)
 * How do I create an inbound/outbound stream?
   - I need to pass a JitterBuffer (or not)
+  - *How about defining an interface like `type StreamInterceptor interface { Intercept(InboundStream, OutboundStream ) }` and pass it on construction? This can do almost everything, e.g. buffer and retransmit triggered by other routine. @at-wat* 
 
 ```go
 type StreamInfo struct {
