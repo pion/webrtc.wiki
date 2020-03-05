@@ -42,7 +42,7 @@ I was able to send libwebrtc arbitrary packets and figure how a undocumented fea
 A JitterBuffer is in charge of two task
 * Re-ordering and adding delay+sending retransmission requests
 * Responding to retransmission requests
-
+* Synchronizing multiple streams is left up to the JitterBuffer. If you want to synchronize two JitterBuffers they can share state via their constructors
 
 JitterBuffer will be an interface, and we will provide multiple implementations
 (Static, Dynamic) and allow users to pass their own
