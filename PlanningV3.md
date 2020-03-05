@@ -123,6 +123,17 @@ func (s *OutboundStream) Write(b []byte) (n int, err error)
 func (s *sOutboundStream) WriteSample(s Sample) (err error)
 ```
 
+*`InboundStream` and `OutboundStream` would be better to be interfaces, so that actual implementation can have any logic including JitterBuffer. @at-wat*
+```go
+type InboundStream interface {
+	Read(b []byte) (n int, err error)
+	Close() (err error)
+}
+type OutboundStream interface {
+	Write(b []byte) (n int, err error)
+	WriteSample(s Sample) (err error)
+}
+```
 
 ### Remove `MediaEngine` from `pion/webrtc` and have user supply supported codecs to `SettingEngine`
 By default we will support all codecs. But users can call `SettingEngine.SetSupportedCodecs()`
@@ -177,6 +188,7 @@ type RemoteTrack interface {
   ...
 }
 ```
+*+1 to compose `InboundStream/OutboundStream` into `LocalTrack/RemoteTrack`, but `InboundStream/OutboundStream` are also better to be interfaces instead of `*struct`. @at-wat*
 
 *@adwpc rtp is a simple encode/decode package, this make people easy to use, consider add `JitterBuffer` `CongestionController` and `session` to rtpengine?*
 
