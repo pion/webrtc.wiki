@@ -47,7 +47,7 @@ A JitterBuffer is in charge of two task
 JitterBuffer will be an interface, and we will provide multiple implementations
 (Static, Dynamic) and allow users to pass their own
 
-```
+```go
 // We will have multiple JitterBuffer implementations, and also allow users to pass in their own
 type JitterBuffer interface{}
 
@@ -71,13 +71,13 @@ A CongestionController is in charge of two tasks.
 type CongestionController interface{}
 
 // https://tools.ietf.org/id/draft-alvestrand-rmcat-remb-03.html
-type CongestionControllerREMB interface {}
+type CongestionControllerREMB struct {}
 
 // https://tools.ietf.org/html/draft-ietf-rmcat-nada-09
-type CongestionControllerNADA interface {}
+type CongestionControllerNADA struct {}
 
 // https://tools.ietf.org/html/draft-holmer-rmcat-transport-wide-cc-extensions-00
-type CongestionControllerTransportCC interface {}
+type CongestionControllerTransportCC struct {}
 ```
 
 
@@ -92,8 +92,12 @@ behaviors/settings so we want to to support that.
 
 These will be pluggable, by default the Session has nothing set and will just pass things through.
 
+* Where should reading/writing RTCP happen?
+  - Should we just have methods on the Session (RTCP Compound Packets/Packets can be mapped to multiple streams)
+* How do I create an inbound/outbound stream?
+  - I need to pass a JitterBuffer (or not)
 
-```
+```go
 type StreamInfo struct {
   SSRC        uint32
   PayloadType uint8
@@ -101,40 +105,36 @@ type StreamInfo struct {
 
 type Session struct {}
 
+// CongestionController needs to be at the session level because it needs to take
+// all the global streams into account
 func NewSession(CongestionController) { }
-func (s *Session) CreateInboundStream(JitterBuffer, StreamInfo) InboundStream {}
-func (s *Session) CreateOutboundStream(JitterBuffer, StreamInfo) OutboundStream {}
+
+func (s *Session) AddInboundStream(InboundStream) {}
+func (s *Session) AddOutboundStream(InboundStream) {}
+
 func (s *Session) Stats() {}
-func (s *Session) InboundStreams() {}
-func (s *Session) OutboundStreams() {}
+func (s *Session) InboundStreams() []InboundStream {}
+func (s *Session) OutboundStreams() []OutboundStream {}
 
-type InboundStream struct {}
-func (r *InboundStream) Read(b []byte) (n int, err error)
-func (r *InboundStream) Close() (err error)
+// Why not have these be methods on the session?
+func NewInboundStream() InboundStream {} // Nothing
+func NewOutboundStream() InboundStream {} // Nothing
+func NewJitterBufferedInboundStream(...) InboundStream {} // If we need to send a NACK
+func NewJitterBufferedOutboundStream() OutboundStream {} // If we get a NACK
 
-
-type OutboundStream struct {}
-type Sample struct {
-	Data    []byte
-	Duration time.Duration
-}
-
-func (s *OutboundStream) Write(b []byte) (n int, err error)
-func (s *sOutboundStream) WriteSample(s Sample) (err error)
-```
-
-*`InboundStream` and `OutboundStream` would be better to be interfaces, so that actual implementation can have any logic including JitterBuffer. @at-wat*
-```go
 type InboundStream interface {
 	Read(b []byte) (n int, err error)
 	Close() (err error)
+}
+
+type Sample struct {
+	Data    []byte
+	Duration time.Duration
 }
 type OutboundStream interface {
 	Write(b []byte) (n int, err error)
 	WriteSample(s Sample) (err error)
 }
-func NewJitterBufferedInboundStream(...) InboundStream {}
-func NewCongestionControlledOutboundStream(...) OutboundStream {}
 ```
 
 ### Remove `MediaEngine` from `pion/webrtc` and have user supply supported codecs to `SettingEngine`
@@ -154,7 +154,7 @@ I am not sure how to design this yet, but a track in some cases can only be used
 like streaming a file off the disk you will send the same packets to everyone. Maybe a `TrackSingleSource` and `TrackMultipleSource`?
 
 The following is from @at-wat
-```
+```go
 type Track interface {
   ID() string
 }
@@ -178,7 +178,7 @@ type RTPReceiver interface {
 
 *How about if we compose InboundStream/OutboundStream into LocalTrack/RemoteTrack? In my head, both of them are trying to achieve similar things. @lherman-cs*
 
-```
+```go
 type LocalTrack interface {
   Track
   *InboundStream
