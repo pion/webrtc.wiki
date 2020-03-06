@@ -100,7 +100,15 @@ These will be pluggable, by default the Session has nothing set and will just pa
 
 ```go
 
-// one stream may have multi ssrcs, for example rtx ssrc or simulcast ssrc
+/*
+   One stream may have multi ssrcs, for example rtx ssrc or simulcast ssrc -- notedit
+
+   Good point, so here is what I think.
+   * For rtx we will have the NewOutboundStream constructor handles that.
+     - NewOutboundJitterBufferedStream will have a method on it that tells the user the SSRC it picked for SSRC
+     - NewOutboundJitterBufferedStream will have an option that allows you to have a distinct ssrc (or not)
+   * For Simulcast users will create multiple streams. In is their responsibility to group them in the SDP
+*/
 type StreamInfo struct {
   SSRC        uint32
   PayloadType uint8
