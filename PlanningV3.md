@@ -206,3 +206,11 @@ type RemoteTrack interface {
 
 *@adwpc rtp is a simple encode/decode package, this make people easy to use, consider add `JitterBuffer` `CongestionController` and `session` to rtpengine?*
 
+### Pass `context.Context` to blocking functions
+Blocking functions, especially connection handshakes and negotiations, may take long time and possibly fail later. Passing `context.Context` to such functions make it easier to safely clean-up the resources. 
+
+```go
+func (t *DTLSTransport) Start(ctx context.Context, remoteParameters DTLSParameters) error {}
+func (t *ICETransport) Start(ctx context.Context, gatherer *ICEGatherer, params ICEParameters, role *ICERole) error {}
+```
+*Added this - @at-wat*
