@@ -122,7 +122,7 @@ type Session struct {}
 func NewSession(CongestionController) { }
 
 func (s *Session) AddInboundStream(InboundStream) {}
-func (s *Session) AddOutboundStream(InboundStream) {}
+func (s *Session) AddOutboundStream(OutboundStream) {}
 
 func (s *Session) Stats() {}
 func (s *Session) InboundStreams() []InboundStream {}
