@@ -31,6 +31,11 @@ you don't fully believe in. With Pion it is very empowering that the
 only thing that I have to worry about is building tools that let people
 build their vision.
 
+The desires of the community drive the software, and this has been extremely important.
+I come from a media background, but having developers who are so interested in DataChannels
+has made the project what it is today. If I had just implemented my vision it would be a fraction
+of what it is today.
+
 ### It will be much harder for Pion to be a community
 
 For me Pion isn't just software, but a community to build things with
