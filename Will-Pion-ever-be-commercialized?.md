@@ -1,5 +1,7 @@
-I have decided to never commercialize the project. It was a hard
-decision, but I think it is best for the quality of the software.
+Pion will never be a commercial project, or have commercial offerings.
+There would be some benefits, but I believe we would lose more then we would gain.
+The goal of this project was to make WebRTC easier, and I still think we are just
+getting started.
 
 ### Pion would see less diverse contributions.
 
@@ -28,3 +30,16 @@ compromise their quality. You have to set hard deadlines, or push features
 you don't fully believe in. With Pion it is very empowering that the
 only thing that I have to worry about is building tools that let people
 build their vision.
+
+### It will be much harder for Pion to be a community
+
+For me Pion isn't just software, but a community to build things with
+others who are passionate. If I transition into making money I
+believe it would deflate the community. Eventually all the software I
+write will be deprecated, but I believe the relationships made through Pion
+will last.
+
+I don't think those relationships will be made if I transition to more 
+traditional software development. It is really fun to chase problems that I believe
+are important, even if they have no financial upside.
+
