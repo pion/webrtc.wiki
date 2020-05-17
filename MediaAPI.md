@@ -207,7 +207,9 @@ This design is actually similar to what Chromium does, https://chromium.googleso
 Note:
 I've created a couple of POCs in [mediadevices](https://github.com/pion/mediadevices/):
 1. Non-WebRTC: https://github.com/pion/mediadevices/blob/redesign/examples/simple/main.go
+   * Broadcast your camera stream through MJPEG server
 2. WebRTC: https://github.com/pion/mediadevices/blob/redesign/examples/webrtc/main.go
+   * Classic 1:1 WebRTC example using jsfiddle
 
 #### Fan-out video from one PeerConnection to many
 #### Distributing pre-recorded content
