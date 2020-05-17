@@ -152,7 +152,7 @@ Reference: https://w3c.github.io/mediacapture-main/#the-model-sources-sinks-cons
 This diagram shows that the data from the source can be broadcasted and transformed. Allowing users to encode their own videos/audios also gives some extra benefits for the users:
 1. Fan-out video to many PeerConnection
 2. Use the source for other outputs, e.g. simply stream mjpeg through HTTP server
-3. Transform the source, and the change will be reflected to all of the listeners
+3. Transform the source, the change will be reflected to all of the listeners
 4. Each listener has the option to transform the source without affecting other listeners
 
 So, I propose that we should have a functional option to allow users to give their encoders. 
