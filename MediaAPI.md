@@ -142,6 +142,73 @@ func main() {
 }
 ```
 
+## We should allow users to provide their own encoders  (_@lherman-cs_)
+
+I think we should allow users to encode their own videos/audios because the tracks that we receive from `GetUserMedia` should be still in raw format (because we need to be able to transform the video/audio). The following shows the data flow starting from `GetUserMedia` and ending at the other peer.
+
+![](https://w3c.github.io/mediacapture-main/images/change_states_before.svg)
+Reference: https://w3c.github.io/mediacapture-main/#the-model-sources-sinks-constraints-and-settings
+
+This diagram shows that the data from the source can be broadcasted and transformed. Allowing users to encode their own videos/audios also gives some extra benefits for the users:
+1. Fan-out video to many PeerConnection
+2. Use the source for other outputs, e.g. simply stream mjpeg through HTTP server
+3. Transform the source, and the change will be reflected to all of the listeners
+4. Each listener has the option to transform the source without affecting other listeners
+
+So, I propose that we should have a functional option to allow users to give their encoders. 
+
+```go
+type LocalTrack interface {
+  ReadRTP() (*rtp.Packet, error)
+  
+  // The following methods allow PeerConnection to use RTCP Feedback to automatically control the input
+
+  // SetBitRate sets current target bitrate, lower bitrate means smaller data will be transmitted
+  // but this also means that the quality will also be lower.
+  SetBitRate(int) error
+  // ForceKeyFrame forces the next frame to be a keyframe, aka intra-frame.
+  ForceKeyFrame() error
+}
+
+type EncoderBuilder interface {
+  Codec() webrtc.RTPCodec
+  // Notice that this signature is opaque. This allows pion/webrtc to stay Pure Go.
+  // The idea is to not require the main pion/webrtc package to know the input format from the track, 
+  // it only needs to care how to handle the encoded version. This way, we let the users decide
+  // whatever format they wish, which leads to a flexible design. But, since it is opaque, 
+  // it'll be more error-prone and feels more "magical".
+  BuildEncoder(Track) (LocalTrack, error)
+}
+
+type SettingEngine struct{
+  // internal stuff
+}
+
+func (engine *SettingEngine) WithEncoders(encoders ...codec.EncoderBuilder) {}
+
+
+func (pc *PeerConnection) AddTrack(track mediadevices.Track) {
+  // step 1: find common supported codec builders from SettingEngine
+  // note 1.1: if there are multiple codecs as the result, try to build in sequential order, 
+  //           if one fail, use the next ones. This is useful if we have 2 or more codec implementations. We allow users,
+  //           to prioritize some encoders, e.g. hardware accelerated codecs (it's common to fail since the device 
+  //           might not have hardware support).
+ 
+  // step 2: create a local track using the encoder builder
+
+  // step 2: create a new RTPSender
+
+  // step 3: replace the RTPSender's local track from step 3 with the local track from step 2
+}
+```
+
+This design is actually similar to what Chromium does, https://chromium.googlesource.com/external/webrtc/+/refs/heads/master/media/engine/webrtc_media_engine.h. They have a MediaEngine and it has an API to set encoder builders, later PeerConnnection can build encoders on the fly.
+
+Note:
+I've created a couple of POCs in [mediadevices](https://github.com/pion/mediadevices/):
+1. Non-WebRTC: https://github.com/pion/mediadevices/blob/redesign/examples/simple/main.go
+2. WebRTC: https://github.com/pion/mediadevices/blob/redesign/examples/webrtc/main.go
+
 #### Fan-out video from one PeerConnection to many
 #### Distributing pre-recorded content
 
