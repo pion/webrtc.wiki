@@ -142,7 +142,7 @@ func main() {
 }
 ```
 
-## We should allow users to provide their own encoders  (_@lherman-cs_)
+#### We should allow users to provide their own encoders  (_@lherman-cs_)
 
 I think we should allow users to encode their own videos/audios because the tracks that we receive from `GetUserMedia` should be still in raw format (because we need to be able to transform the video/audio). The following shows the data flow starting from `GetUserMedia` and ending at the other peer.
 
