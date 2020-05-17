@@ -184,10 +184,10 @@ type SettingEngine struct{
   // internal stuff
 }
 
-func (engine *SettingEngine) WithEncoders(encoders ...codec.EncoderBuilder) {}
+func (engine *SettingEngine) WithEncoders(encoders ...EncoderBuilder) {}
 
 
-func (pc *PeerConnection) AddTrack(track mediadevices.Track) {
+func (pc *PeerConnection) AddTrack(track Track) {
   // step 1: find common supported codec builders from SettingEngine
   // note 1.1: if there are multiple codecs as the result, try to build in sequential order, 
   //           if one fail, use the next ones. This is useful if we have 2 or more codec implementations. We allow users,
