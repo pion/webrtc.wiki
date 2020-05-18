@@ -225,7 +225,7 @@ _Maybe consider how this ties into a broader (Go) media pipeline? Over time you 
 
 ## @sgotti Proposal
 
-My view is that pion/webrtc should provide a fully compatible webrtc api with additional enhacements to cover all the use cases.
+My view is that pion/webrtc should provide a fully compatible webrtc api with additional enhancements to cover all the use cases.
 To do this we should introduce `MediaTrack` as a container of raw data and make the `RTPReceiver`/`RTPSender` read/write to `MediaTrack` and decode/encode rtp streams.
 
 The main issue is that the standard webrtc api won't let us satisfy all the possible kind of uses cases:
@@ -277,7 +277,7 @@ The rtpreceiver/rtpsender decoders/encoders could also provide a feedback to an 
 
 For reading/writing instead of putting methods on `RawTrack`/`RawRTPStream` user could just use receiver/sender  ReadRTP/ReadRTCP/WriteRTP/WriteRTCP methods.
 
-In raw mode we should choose if the sender will manipulate some rtp packet parse or not (who will set the right ssrc or mid and streamID header extensions in outgoing packets? The user or the Sender?).
+In raw mode we should choose if the sender will manipulate some rtp packet or not (who will set the right ssrc or mid and streamID header extensions in outgoing packets? The user or the Sender?).
 
 
 #### Choosing the Receiver/Sender mode:
