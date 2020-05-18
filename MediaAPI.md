@@ -233,7 +233,7 @@ The main issue is that the standard webrtc api won't let us satisfy all the poss
 ### What we **can do** with the standard webrtc api:
 
 * Create a full go webrtc client
-* Create s simple MCU
+* Create a simple MCU
 
 ### What we **cannot do** with the standard webrtc api:
 
