@@ -221,3 +221,88 @@ _Maybe consider how this ties into a broader (Go) media pipeline? Over time you 
 ### TODO/Questions
 * How do accomplish SVC?
 * How do we accomplish Simulcast
+
+
+## @sgotti Proposal
+
+My view is that pion/webrtc should provide a fully compatible webrtc api with additional enhacements to cover all the use cases.
+To do this we should introduce `MediaTrack` as a container of raw data and make the `RTPReceiver`/`RTPSender` read/write to `MediaTrack` and decode/encode rtp streams.
+
+The main issue is that the standard webrtc api won't let us satisfy all the possible kind of uses cases:
+
+### What we **can do** with the standard webrtc api:
+
+* Create a full go webrtc client
+* Create s simple MCU
+
+### What we **cannot do** with the standard webrtc api:
+
+* Create an SFU
+* Basically all the examples in pion/webrtc
+
+That's because in the above use cases a pion/webrtc user have the need to read/write from the rtp/rtcp streams, manipulating the packets.
+* An SFU has the need to read the rtp packets from receivers streams, change they header sequence/ssrc/timestamp and also some vp8/vp9/av1 packet headers (i.e vp9 pictureID and TL0PICIDX). Choose which simulcast streams to send or which vp8/vp9/av1 (svc) layers to send.
+* It also has the need to read rtcp packets to implement their own nack handling (requires a custom buffer of last sent packets), jitter buffer, congestion control algorithms etc...
+* The swap-tracks example has the same needs as the sfu.
+* The twitch stream example has the same needs, we don't want to re-encode the stream already decoded by the receiver (this will use much more cpu) but use the incoming rtp stream.
+
+(as a consideration, the current pion/webrtc v2 api permits the creation of what the standard webrtc api cannot do but doesn't permit what webrtc api can do...)
+
+### How can we achieve all the use cases?
+
+* Make two kind of rtpreceiver, rptsender and track. A **webrtc spec mode** and a **raw mode**  receiver/sender/track.
+
+#### "webrtcp spec mode" Receiver/Sender:
+
+##### Receiver
+* The Receiver will fully terminate the rtp/rtcp streams. It'll contain a decoder and a controller to handle incoming rtcp packets (sdes etc...) and send rtcp packets (nack, pli, fir, remb etc...). A receiver could receiver more than one rtp/rtcp strems when using simulcast or repair streams. SVC instead is just one rtp streams and the decoder should choose which the temporal/spatial/quality layers to decode (cpu constraints)
+
+##### Sender
+* The Sender will fully handle (create) the rtp/rtcp streams. It'll contain an encoder and a controller to handle incoming rtcp packets (nack, pli, fir, remb etc...). A sender could send more than one rtp stream when using simulcast or repair streams. SVC instead is just one rtp streams and the encoder should choose which temporal/spatial/quality layers to encode (cpu constraints).
+
+
+The rtpreceiver/rtpsender decoders/encoders could also provide a feedback to an external controller to handle global decisions (like congestion control, global bandwidth estimation) and can be externally tuned based on these/other decisions (vp9/av1 svc layers setup, changing the current encoing bandwidth, chaning the current decoding simulcast stream or svc layers etc...). For example, we have limited upload bandwidth, and we want to split it between N senders.
+
+##### MediaTrack
+`MediaTrack` api will be the one defined in the webrtc api with additional methods to Read/Write raw data (frames, audio etc...).
+
+
+#### "raw mode" Receiver/Sender:
+
+##### RawReceiver and RawSender
+* The rtpreceiver/rptsender will work like current pion/webrtc v2. They will directly provide their rtp/rtcp streams that could be read/written by the user (needed for sfu etc...)
+
+##### RawTrack
+`RawTrack` will have methods like the ones of the current `Track` in pion/webrtc v2 and provide `RTPStream` (see simulcast PR #1200) with ReadRTP/ReadRTCP/WriteRTP/WriteRTCP methods.
+It'll also properties containing the ID/Label and every track rtp stream will also have properties like ssrc, rid. These will be populated by the receiver when receiving or will be used by the sender in raw mode to choose how to negotiate (standard, simulcast, use repair streams).
+
+In raw mode we should choose if the sender will manipulate some rtp packet parse or not (who will set the right ssrc or mid and streamID header extensions in outgoing packets? The user or the Sender?).
+
+
+#### Choosing the Receiver/Sender mode:
+The webrtc standard has apis to define the sender behavior but not the receiver behavior: The `AddTransceiver` init options. I.e for simulcast/svc the `init.sendEncodings` options are the standard way to define how the sender should encode
+
+These are not enough for our needs since we also have to choose the receiver behavior. For example during negotiation a receiver could be automatically created and we would like to hook into it to set its mode.
+
+I'll add an option to the `SettingsEngine` to define a per `PeerConnection` default behavior of sender/receivers
+
+If we want to have fine grained behavior selection we should instead manually setup Transceivers adding the preferred `Track` type:
+
+If the "track" is a `MediaTrack` then they'll work in webrtc default mode, if it's a `RawTrack` they'll operate in raw mode.
+
+
+#### Examples 
+
+##### SFU
+
+An SFU will use "raw mode".
+When creating a transceiver pass to `AddTrack`/`AddTransceiverFromTrack` a `RawTrack`. The receiver/sender will work in "raw mode". The RawTrack properties will be used for negotiation (standard or simulcast, use repair streams)
+When a receiver has negotiated the `OnTrack` method will provide a `RawTrack` (this requires type casting...) and the receiver.
+
+##### WebRTC client
+
+When creating a transceiver pass to `AddTrack`/`AddTransceiverFromTrack` a `MediaTrack`. The receiver/sender will work in "webrtc spec mode". 
+When a receiver has been negotiated the `OnTrack` method will provide a `MediaTrack` (this requires type casting...)
+
+To setup the sender behavior use the standard `AddTransceiver` init options to use simulcast/svc. I.e for simulcast/svc the `init.sendEncodings` options (or add a custom sender method?)
+
