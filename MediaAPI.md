@@ -211,6 +211,8 @@ I've created a couple of POCs in [mediadevices](https://github.com/pion/mediadev
 2. WebRTC: https://github.com/pion/mediadevices/blob/redesign/examples/webrtc/main.go
    * Classic 1:1 WebRTC example using jsfiddle
 
+_Maybe consider how this ties into a broader (Go) media pipeline? Over time you could build out building blocks like enabling Picture-in-Picture, etc. -- Backkem_
+
 #### Fan-out video from one PeerConnection to many
 #### Distributing pre-recorded content
 
