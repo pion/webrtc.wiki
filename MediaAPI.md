@@ -273,8 +273,9 @@ The rtpreceiver/rtpsender decoders/encoders could also provide a feedback to an 
 * The rtpreceiver/rptsender will work like current pion/webrtc v2. They will directly provide their rtp/rtcp streams that could be read/written by the user (needed for sfu etc...)
 
 ##### RawTrack
-`RawTrack` will have methods like the ones of the current `Track` in pion/webrtc v2 and provide `RTPStream` (see simulcast PR #1200) with ReadRTP/ReadRTCP/WriteRTP/WriteRTCP methods.
-It'll also properties containing the ID/Label and every track rtp stream will also have properties like ssrc, rid. These will be populated by the receiver when receiving or will be used by the sender in raw mode to choose how to negotiate (standard, simulcast, use repair streams).
+`RawTrack` will have properties containing the ID/Label and every track rtp stream will also have properties like ssrc, rid. These will be populated by the receiver when receiving or will be used by the sender in raw mode to choose how to negotiate (standard, simulcast, use repair streams). It'll have a list of `RTPStreams` (see simulcast PR #1200).
+
+For reading/writing instead of putting methods on `RawTrack`/`RawRTPStream` user could just use receiver/sender  ReadRTP/ReadRTCP/WriteRTP/WriteRTCP methods.
 
 In raw mode we should choose if the sender will manipulate some rtp packet parse or not (who will set the right ssrc or mid and streamID header extensions in outgoing packets? The user or the Sender?).
 
