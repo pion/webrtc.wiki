@@ -307,10 +307,10 @@ To setup the sender behavior use the standard `AddTransceiver` init options to u
 
 ## @adwpc
 ### I think is two steps:
-* review and rewrite pion/webrtc dependent library: rtp rtcp etc..
-* rewrite pion/webrtc to v3
+* 1 review and rewrite pion/webrtc dependent library: rtp rtcp etc..
+* 2 rewrite pion/webrtc to v3
 
 ### Prefer pure GO
-We should make cgo pluggable or configuable if we have to use it
-This can make sfu or other app stable and high performance
+* We should make cgo pluggable or configuable if we have to use it
+* This can make sfu or other app stable and high performance
 
