@@ -12,8 +12,6 @@ I encourage everyone to comment on this page! When adding comments add them in i
 
 ### API Users
 *If you can think of more use cases please provide them, this list is not exhaustive!*
-#### No CGO or Pluggable CGO -adwpc
-prefer pure GO
 
 #### Sending pre-recorded content to viewer(s)
 A user has audio/video file on disk and wants to send the content to many viewers.
@@ -306,4 +304,9 @@ When creating a transceiver pass to `AddTrack`/`AddTransceiverFromTrack` a `Medi
 When a receiver has been negotiated the `OnTrack` method will provide a `MediaTrack` (this requires type casting...)
 
 To setup the sender behavior use the standard `AddTransceiver` init options to use simulcast/svc. I.e for simulcast/svc the `init.sendEncodings` options (or add a custom sender method?)
+
+## @adwpc No CGO or Pluggable C
+### Prefer pure GO
+We should make cgo pluggable or configuable if we have to use it
+This can make sfu or other app stable and high performance
 
