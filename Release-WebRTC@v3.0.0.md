@@ -1,3 +1,5 @@
+## Breaking Changes
+
 ### Trickle ICE is now enabled by default
 Before Pion WebRTC would gather all candidates before a `CreateOffer` or `CreateAnswer` generated a SDP. This would
 cause a few issues in real world applications. You can read about the benefits of Trickle ICE [here](https://webrtcglossary.com/trickle-ice/)
@@ -9,7 +11,7 @@ cause a few issues in real world applications. You can read about the benefits o
 Now you should exchange ICE Candidates that are pushed via the `OnICECandidate` callback.
 
 #### Before
-```
+```go
   peerConnection, _ := webrtc.NewPeerConnection(webrtc.Configuration{})
 
   offer, _ := peerConnection.CreateOffer()
@@ -20,7 +22,7 @@ Now you should exchange ICE Candidates that are pushed via the `OnICECandidate` 
 ```
 
 #### After
-```
+```go
   peerConnection, _ := webrtc.NewPeerConnection(webrtc.Configuration{})
 
   // Set ICE Candidate handler. As soon as a PeerConnection has gathered a candidate
@@ -43,7 +45,7 @@ Now you should exchange ICE Candidates that are pushed via the `OnICECandidate` 
 If you are unable to migrate we have provided a helper function to simulate the pre-v3 behavior.
 
 #### Helper function to simulate non-trickle ICE
-```
+```go
   peerConnection, _ := webrtc.NewPeerConnection(webrtc.Configuration{})
 
   offer, _ := peerConnection.CreateOffer()
@@ -59,6 +61,21 @@ If you are unable to migrate we have provided a helper function to simulate the 
 ```
 
 
-This was changed with [NOT LANDED](https://github.com/pion/webrtc/commit/NOT LANDED)
+This was changed with [bb3aa9](https://github.com/pion/webrtc/commit/bb3aa9717f912735dc09c46637965a3126a2ab2f)
 
+## New Features
 
+### ICE Restarts
+You can now initiate and accept an ICE Restart! This means that if a `PeerConnection` goes to `Disconnected` or `Failed` because of network interruption it is no longer fatal.
+
+To use you just need to pass `ICERestart: true` in your `OfferOptions`. The answering PeerConnection will then restart also. This is supported in FireFox/Chrome and Mobile WebRTC Clients.
+
+```go
+	peerConn, _ := NewPeerConnection(Configuration{})
+
+    // PeerConnection goes to ICEConnectionStateFailed
+
+	offer, _ := peerConn.CreateOffer(&OfferOptions{ICERestart: true})
+```
+
+This was implemented in [f29414](https://github.com/pion/webrtc/commit/f2941469f47c93124062dddd5c8805392c2506c9)
