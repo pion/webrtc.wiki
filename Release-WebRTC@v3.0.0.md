@@ -71,11 +71,11 @@ You can now initiate and accept an ICE Restart! This means that if a `PeerConnec
 To use you just need to pass `ICERestart: true` in your `OfferOptions`. The answering PeerConnection will then restart also. This is supported in FireFox/Chrome and Mobile WebRTC Clients.
 
 ```go
-	peerConn, _ := NewPeerConnection(Configuration{})
+  peerConn, _ := NewPeerConnection(Configuration{})
 
-    // PeerConnection goes to ICEConnectionStateFailed
+  // PeerConnection goes to ICEConnectionStateFailed
 
-	offer, _ := peerConn.CreateOffer(&OfferOptions{ICERestart: true})
+  offer, _ := peerConn.CreateOffer(&OfferOptions{ICERestart: true})
 ```
 
 This was implemented in [f29414](https://github.com/pion/webrtc/commit/f2941469f47c93124062dddd5c8805392c2506c9)
