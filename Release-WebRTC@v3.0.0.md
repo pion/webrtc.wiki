@@ -63,6 +63,11 @@ If you are unable to migrate we have provided a helper function to simulate the 
 
 This was changed with [bb3aa9](https://github.com/pion/webrtc/commit/bb3aa9717f912735dc09c46637965a3126a2ab2f)
 
+### A data channel is no longer implicitly created with a PeerConnection
+
+To simulate the old functionality, call `CreateDataChannel` after creating your PeerConnection
+
+
 ## New Features
 
 ### ICE Restarts
