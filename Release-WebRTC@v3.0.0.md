@@ -1,7 +1,7 @@
 ## Breaking Changes
 
 ### Trickle ICE is now enabled by default
-Before Pion WebRTC would gather all candidates before a `CreateOffer` or `CreateAnswer` generated a SDP. This would
+Before `/v3` Pion WebRTC would gather all candidates before a `CreateOffer` or `CreateAnswer` generated a SDP. This would
 cause a few issues in real world applications. You can read about the benefits of Trickle ICE [here](https://webrtcglossary.com/trickle-ice/)
 
 * Longer call connection times since we blocked for STUN/TURN even if not needed
@@ -64,9 +64,41 @@ If you are unable to migrate we have provided a helper function to simulate the 
 This was changed with [bb3aa9](https://github.com/pion/webrtc/commit/bb3aa9717f912735dc09c46637965a3126a2ab2f)
 
 ### A data channel is no longer implicitly created with a PeerConnection
+Before `/v3` Pion WebRTC would always insert a `application` Media Section. This means that an offer would work even if
+you didn't create a DataChannel or Transceiver, in `/v3` you MUST create a DataChannel or track first. To better illustrate
+these are two SDPs, each from a different version of Pion WebRTC
 
-To simulate the old functionality, call `CreateDataChannel` after creating your PeerConnection
+#### `/v2 SDP` with no CreateDataChannel
+```
+v=0
+o=- 8334017457074456852 1596089329 IN IP4 0.0.0.0
+s=-
+t=0 0
+a=fingerprint:sha-256 91:B0:3A:6E:9E:43:9A:9D:1B:71:17:7D:FB:D0:5C:81:12:6E:61:D5:6C:BF:92:E8:8D:04:F5:92:EF:62:36:C9
+a=group:BUNDLE 0
+m=application 9 DTLS/SCTP 5000
+c=IN IP4 0.0.0.0
+a=setup:actpass
+a=mid:0
+a=sendrecv
+a=sctpmap:5000 webrtc-datachannel 1024
+a=ice-ufrag:yBlrlyMmuDdCfawp
+a=ice-pwd:RzlouYCNYDNpPLJLdddFtUkMVpKVLYWz
+a=candidate:foundation 1 udp 2130706431 192.168.1.8 51147 typ host generation 0
+a=candidate:foundation 2 udp 2130706431 192.168.1.8 51147 typ host generation 0
+a=end-of-candidates
+```
+#### `/v3 SDP` with no CreateDataChannel
+```
+v=0
+o=- 8628031010413059766 1596089396 IN IP4 0.0.0.0
+s=-
+t=0 0
+a=fingerprint:sha-256 64:79:7C:73:6B:8A:CF:34:9D:D0:9C:6B:31:07:44:0A:CD:56:F0:74:62:72:D4:23:D5:BC:B2:C9:46:55:C5:A3
+a=group:BUNDLE
+```
 
+To simulate the old functionality, call `CreateDataChannel` after creating your PeerConnection and before calling anything else.
 
 ## New Features
 
