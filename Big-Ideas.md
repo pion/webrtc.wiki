@@ -6,8 +6,7 @@ Some of these are rough ideas and still require a lot of thought, others just re
 
 We want to add everyone's ideas, please join [Slack](https://pion.ly/slack) and share with us. We would love to have you!
 
-### GetUserMedia in Go
-Currently we expect users to capture and encode media themselves using GStreamer, ffmpeg or another media library. We should provide portable APIs so users can call `getUserMedia` in their Go code. We should continue to provide flexibility so users can share pre-recorded content. Many users are re-streaming content (RTMP -> WebRTC) or serving files from the disk.
+## Ideas we would love to see built
 
 ### Pure Go Encoder/Decoders
 We should explore the value of implementing a pure Go Opus encoder/decoder. If it could open up new interesting projects it could be worth exploring, or it could be a lot of effort for little value.
@@ -25,9 +24,9 @@ WebRTC doesn't work for all Pion users yet. We have added some proprietary exten
 * More control over latency/loss tradeoffs. User should be able to choose how much loss they are willing to tolerate.
 * setCodecPreference doesn't work everywhere yet
 * Remove provisional offer/answers
-* Push back on APIs that aren't portable (dispatching off of input data types) 
+* Push back on APIs that aren't portable (dispatching off of input data types)
 
-### Abstract away WebRTC 
+### Abstract away WebRTC
 When people build a website they don't worry about HTTP at all, they just deploy a server. We should get to that same point with WebRTC. Users should be able to build P2P and Broadcast video applications without having to understand STUN, TURN, Signaling, SDP etc...
 
 They should be able to dive into these things later, but we need to find the balance that can empower users.
@@ -55,17 +54,6 @@ It will try to provide the best possible experience possible, but then will prov
 ### Work with other Open Source projects/small companies
 We would really love to work with other Open Source projects/small companies. It would be great if we could create a community of people working in the same space. There are lots of things still to learn, and it would be great if there was a community resource of people doing things in the WebRTC space.
 
-### Write a book about WebRTC protocols (not APIs)
-If people would find this useful, I would love to write a book (CreativeCommons) and make it available to everyone. It would also be great to reach out to experts in certain areas and get them to write chapters/sections on things they have deep knowledge about. Here are some of the chapters I think people would find interesting.
-```
-- ICE and NAT Traversal (General P2P topics, deep dive on networking topics of programmers)
-- DTLS and how it all actually works (TLS handshake and verifying the fingerprint)
-- SCTP (sending data over lossy networks and handling back pressure)
-- RTP over lossy networks (congestion control, NACK, FEC)
-- RTCP (the power of having PLI/BWE vs TCP)
-- QUIC (Talk about what it is trying to solve, congestion control across one protocol)
-....
-```
 
 ### Better tools for WebRTC debugging and simulations
 Tools like [webrtc-cli](https://github.com/gavv/webrtc-cli) make a big difference. We should explore what more we can do like `vnet` to help people get better at debugging/learning about RTC.
@@ -99,3 +87,24 @@ Use the existing examples
 * Use go test to run the tests
 * Place integration tests behind a build flag to avoid bloating unit tests (E.g.: go test github.com/pions/webrtc -tags=integration)
 * Communicate test data/results over http in order to minimize use of specialized APIs for test subjects (like a browser, node, ...).
+
+## Ideas we built!
+
+### GetUserMedia in Go
+Available at [pion/mediadevices](https://github.com/pion/mediadevices)
+
+Currently we expect users to capture and encode media themselves using GStreamer, ffmpeg or another media library. We should provide portable APIs so users can call `getUserMedia` in their Go code. We should continue to provide flexibility so users can share pre-recorded content. Many users are re-streaming content (RTMP -> WebRTC) or serving files from the disk.
+
+### Write a book about WebRTC protocols (not APIs)
+Available at [https://webrtcforthecurious.com](https://webrtcforthecurious.com)
+
+If people would find this useful, I would love to write a book (CreativeCommons) and make it available to everyone. It would also be great to reach out to experts in certain areas and get them to write chapters/sections on things they have deep knowledge about. Here are some of the chapters I think people would find interesting.
+```
+- ICE and NAT Traversal (General P2P topics, deep dive on networking topics of programmers)
+- DTLS and how it all actually works (TLS handshake and verifying the fingerprint)
+- SCTP (sending data over lossy networks and handling back pressure)
+- RTP over lossy networks (congestion control, NACK, FEC)
+- RTCP (the power of having PLI/BWE vs TCP)
+- QUIC (Talk about what it is trying to solve, congestion control across one protocol)
+....
+```
