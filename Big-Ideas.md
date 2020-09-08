@@ -88,3 +88,14 @@ We need to start a ASCII only email list where we don't have access to the email
 
 ### Single port mode
 When using Pion in a server inside a corporate environment ports are usually restricted. If you have a cluster of servers behind a load balancer when expecting a remote connection you cannot know which one will receive it and you need all of them to be expecting them. Having a single port mode would make it easier to coordinate a group of agents where any of them can serve an incoming agent.
+
+### Run tests against examples
+Turn examples into integration tests. See https://github.com/pion/webrtc/issues/139
+
+Design goals:
+
+Use the existing examples
+* Have minimal impact on the example code E.g.: add event listeners on the existing textareas.
+* Use go test to run the tests
+* Place integration tests behind a build flag to avoid bloating unit tests (E.g.: go test github.com/pions/webrtc -tags=integration)
+* Communicate test data/results over http in order to minimize use of specialized APIs for test subjects (like a browser, node, ...).
