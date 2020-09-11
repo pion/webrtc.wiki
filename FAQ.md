@@ -28,6 +28,10 @@ Other dependency management tools are not actively supported, but we have some d
 * dep is adding support in [This PR](https://github.com/golang/dep/pull/1963)
 
 ## Any talks on Pion?
+* [CommCon 2020](https://www.youtube.com/watch?v=3fRw4uKakLM)
+* ["Go Time" Podcast](https://changelog.com/gotime/127)
+* [PNW Remote Go Meetup - 14 April 2020](https://www.youtube.com/watch?v=FdgoOrJH8ok&t=989)
+* [WebRTC Live #37](https://vimeo.com/380076363)
 * [KrankyGeek 2019](https://www.youtube.com/watch?v=BYtNI4esj1I)
 * [Programming Throwdown](https://www.programmingthrowdown.com/2019/10/episode-95-webrtc-with-sean-dubois.html)
 * [GopherCon 2019](https://www.youtube.com/watch?v=Syt7TnikBfk)
