@@ -100,6 +100,36 @@ a=group:BUNDLE
 
 To simulate the old functionality, call `CreateDataChannel` after creating your PeerConnection and before calling anything else.
 
+This was changed with [abd6a3](https://github.com/pion/webrtc/commit/abd6a35654756080699952b43edf7f21a6a8b8b8)
+
+### `Track` is now an interface
+The design of the Track API in `/v3` has been updated to accommodate more use cases and reduce the sharp edges in the API.
+Before we used one structure to represent incoming and outgoing media. This didn't match with how WebRTC actually works.
+In WebRTC a track isn't bi-directional. Having `Read` and `Write` on the same structure was confusing.
+
+#### Split `Track` into `TrackLocal` and `TrackRemote`
+Now we have `TrackLocal` and `TrackRemote`. `TrackLocal` is used to send media, `TrackRemote` is used to receive media.
+
+`TrackRemote` has a similar API to `/v2`. It has `Read` and `ReadRTP` and code will continue to work with just a name change `Track -> TrackRemote`
+
+`TrackLocal` is now an interface, and will require more work to port. For existing code you will want to use one of the `TrackLocal` implementations.
+`NewLocalTrackStaticSample` or `NewLocalTrackStaticRTP` depending on what type of data you were sending before.
+
+#### Pion now only implements the Transceiver API
+`AddTrack` has been removed from Pion. Use `AddTransceiverFromKind` or `AddTransceiverFromTrack`.
+
+In the browser `AddTransceiver` is the API you should be using as well. You can read more about this topic from Mozilla [The evolution of WebRTC 1.0](https://blog.mozilla.org/webrtc/the-evolution-of-webrtc/)
+
+#### Users no longer have to manage SSRC/PayloadType
+When creating a Track you don't need to know these values. When writing packets you don't need to pull these values either. Internally
+we make sure that everything is properly set.
+
+#### Other packages can satisfy `LocalTrack`
+[pion/mediadevices](https://github.com/pion/mediadevices) now can provide an API that feels like `getUserMedia` in the browser. Before it wasn't able to generate
+anything that `pion/webrtc` could directly call `AddTrack` on.
+
+This was changed with [NOT_LANDED](https://github.com/pion/webrtc/commit/NOT_LANDED)
+
 ## New Features
 
 ### ICE Restarts
