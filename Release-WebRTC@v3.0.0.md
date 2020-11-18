@@ -115,20 +115,59 @@ Now we have `TrackLocal` and `TrackRemote`. `TrackLocal` is used to send media, 
 `TrackLocal` is now an interface, and will require more work to port. For existing code you will want to use one of the `TrackLocal` implementations.
 `NewLocalTrackStaticSample` or `NewLocalTrackStaticRTP` depending on what type of data you were sending before.
 
-#### Pion now only implements the Transceiver API
-`AddTrack` has been removed from Pion. Use `AddTransceiverFromKind` or `AddTransceiverFromTrack`.
+Code that looks like
 
-In the browser `AddTransceiver` is the API you should be using as well. You can read more about this topic from Mozilla [The evolution of WebRTC 1.0](https://blog.mozilla.org/webrtc/the-evolution-of-webrtc/)
+```go
+  videoTrack, err := peerConnection.NewTrack(payloadType, randutil.NewMathRandomGenerator().Uint32(), "video", "pion")
+```
+
+Needs to become like one of the following
+
+```go
+  videoTrack, err := webrtc.NewTrackLocalStaticSample(webrtc.RTPCodecCapability{MimeType: "video/vp8"}, "video", "pion")
+```
+
+```go
+  videoTrack, err := webrtc.NewTrackLocalStaticRTP(webrtc.RTPCodecCapability{MimeType: "video/vp8"}, "video", "pion")
+```
 
 #### Users no longer have to manage SSRC/PayloadType
 When creating a Track you don't need to know these values. When writing packets you don't need to pull these values either. Internally
-we make sure that everything is properly set.
+we make sure that everything is properly set. This means that `mediaengine.PopulateFromSDP` has been removed, and you can delete any code that does this.
 
 #### Other packages can satisfy `LocalTrack`
 [pion/mediadevices](https://github.com/pion/mediadevices) now can provide an API that feels like `getUserMedia` in the browser. Before it wasn't able to generate
 anything that `pion/webrtc` could directly call `AddTrack` on.
 
-This was changed with [NOT_LANDED](https://github.com/pion/webrtc/commit/NOT_LANDED)
+A user could also implement `LocalTrack` and and add custom behavior.
+
+### MediaEngine API has changed
+We now use data structures from the W3C to configure available codecs and header extensions. You can also define your own MimeTypes, allowing
+you to send any codec you wish! `pion/webrtc` can support for a new codec with just calls to the public API.
+
+Before
+```go
+  m.RegisterCodec(webrtc.NewRTPOpusCodec(webrtc.DefaultPayloadTypeOpus, 48000))
+  m.RegisterCodec(webrtc.NewRTPVP8Codec(webrtc.DefaultPayloadTypeVP8, 90000))
+```
+
+After
+```go
+  if err := m.RegisterCodec(webrtc.RTPCodecParameters{
+    RTPCodecCapability: webrtc.RTPCodecCapability{MimeType: "video/VP8", ClockRate: 90000, Channels: 0, SDPFmtpLine: "", RTCPFeedback: nil},
+    PayloadType:        96,
+  }, webrtc.RTPCodecTypeVideo); err != nil {
+    panic(err)
+  }
+  if err := m.RegisterCodec(webrtc.RTPCodecParameters{
+    RTPCodecCapability: webrtc.RTPCodecCapability{MimeType: "audio/opus", ClockRate: 48000, Channels: 0, SDPFmtpLine: "", RTCPFeedback: nil},
+    PayloadType:        111,
+  }, webrtc.RTPCodecTypeAudio); err != nil {
+    panic(err)
+  }
+```
+
+This was changed with [7edfb7](https://github.com/pion/webrtc/commit/7edfb701e09e89258d4b3235cded99befc8058fd)
 
 ## New Features
 
@@ -146,3 +185,35 @@ To use you just need to pass `ICERestart: true` in your `OfferOptions`. The answ
 ```
 
 This was implemented in [f29414](https://github.com/pion/webrtc/commit/f2941469f47c93124062dddd5c8805392c2506c9)
+
+### Interceptors
+v3.0.0 introduces a new Pion specific concept called interceptors. Interceptors are pluggable RTP/RTCP processesors.
+Via a public API users can easily add and customize operations that are run on inbound/outbound RTP. Interceptors are
+an interface this means A user could provide their own implementation. Or you can use one of the interceptors Pion
+will have in-tree.
+
+We designed this with the following vision.
+
+* Useful defaults. Nontechnical users should be able to build things without tuning.
+* Don't block unique use cases. We shouldn't paint ourself in a corner. We want to support interesting WebRTC users
+* Allow users to bring their own logic. We should encourage easy changing. Innovation in this area is important.
+* Allow users to learn. Don't put this stuff deep in the code base. Should be easy to jump into so people can learn.
+
+These are the use cases this API was designed support.
+
+* FEC
+  - Apply FEC, allow user to choose between trade-offs
+
+* NACK Responder
+  - Respond to inbound NACKs, with user customizable buffer size
+
+* JitterBuffer
+  - Applying delay/re-ordering
+  - Sending NACK
+
+* Congestion Control
+  - Generate Sender/Receiver/Transport Wide Congestion Control Reports
+  - Process these reports and provide BWE
+
+* Stats
+  - Process the inbound/outbound packets and provide analysis of the RTP stream
