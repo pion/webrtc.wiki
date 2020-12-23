@@ -1,5 +1,10 @@
-## Breaking Changes
+The Pion team is very excited to announce the v3.0.0 release of Pion WebRTC. Pion WebRTC is a Go implementation of WebRTC. If you haven't used it before check out [awesome-pion](https://github.com/pion/awesome-pion) or [example-webrtc-applications](https://github.com/pion/example-webrtc-applications) for what people are doing. We maintain a feature list and other helpful resources in our [README.md](https://github.com/pion/webrtc/blob/master/README.md)
 
+This release includes 264 commits from 43 authors. We reduced sharp edges in the media API, add performance gains in media and datachannel paths and brought ourselves more in alignment with the browser API.
+
+We do have quite a few breaking changes. Please read them carefully, most of these things can't be caught at compile time. Reading this document could save a lot of time debugging. Each change will have a linked commit. Looking at `examples/` in the linked commit should show what code you need to change in your application.
+
+## Breaking Changes
 ### Trickle ICE is now enabled by default
 Before `/v3` Pion WebRTC would gather all candidates before a `CreateOffer` or `CreateAnswer` generated a SDP. This would
 cause a few issues in real world applications. You can read about the benefits of Trickle ICE [here](https://webrtcglossary.com/trickle-ice/)
@@ -136,7 +141,7 @@ When creating a Track you don't need to know these values. When writing packets 
 we make sure that everything is properly set. This means that `mediaengine.PopulateFromSDP` has been removed, and you can delete any code that does this.
 
 #### Other packages can satisfy `LocalTrack`
-[pion/mediadevices](https://github.com/pion/mediadevices) now can provide an API that feels like `getUserMedia` in the browser. Before it wasn't able to generate
+[pion/mediadevices](https://github.com/pion/mediadevices/blob/master/examples/webrtc/main.go) now can provide an API that feels like `getUserMedia` in the browser. Before it wasn't able to generate
 anything that `pion/webrtc` could directly call `AddTrack` on.
 
 A user could also implement `LocalTrack` and and add custom behavior.
@@ -186,8 +191,35 @@ To use you just need to pass `ICERestart: true` in your `OfferOptions`. The answ
 
 This was implemented in [f29414](https://github.com/pion/webrtc/commit/f2941469f47c93124062dddd5c8805392c2506c9)
 
-### Interceptors
-v3.0.0 introduces a new Pion specific concept called interceptors. Interceptors are pluggable RTP/RTCP processesors.
+### ICE TCP
+Pion WebRTC can now act as passive ICE TCP candidate. This means that ICE Agents that support TCP can connect to Pion. You no longer have to deploy a TURN server to connect in networks that only support TCP.
+
+Since this isn't part of the standard WebRTC API it requires SettingEngine usage. You can see how to use it in [examples/ice-tcp](https://github.com/pion/webrtc/tree/master/examples/ice-tcp)
+
+This was implemented in [2236dd](https://github.com/pion/webrtc/commit/2236ddeafd18b1fc4553c0dba8884d4ecd7ff9c9)
+
+### OnNegotationNeeded
+[onnegotationneeded](https://w3c.github.io/webrtc-pc/#event-negotiation) is now available. You can define a callback and be notified whenever session negotiation needs to done.
+
+`OnNegotationNeeded` in pion/webrtc will behave differently that in the browser because we are operating in a multi-threaded environment. Make sure to have proper locking around your signaling/Session Description handling.
+
+This was implemented in [c5819d](https://github.com/pion/webrtc/commit/c5819d521f4de602a0501ba873d436fb1271108)
+
+
+### Simulcast
+You can now send Simulcast feeds to Pion WebRTC! It uses MID/RID identification as defined in [ietf-mmusic-sdp-simulcast](https://tools.ietf.org/html/draft-ietf-mmusic-sdp-simulcast-14). An example has been provided at [examples/simulcast](https://github.com/pion/webrtc/tree/master/examples/simulcast).
+
+This was implemented in [6ee528](https://github.com/pion/webrtc/commit/6ee528d349a5642fd43e90fec67a287cf31c01a9)
+
+### SRTP AEAD_AES_128_GCM
+pion/srtp added support for the SRTP Cipher [AEAD_AES_128_GCM](https://tools.ietf.org/html/rfc7714). Thanks to hardware acceleration you can see up to a 400% performance improvement. You can run benchmarks in pion/srtp to see if your hardware supports it.
+
+This cipher is on by default, so no change is required. During negotiation Pion WebRTC will prefer this cipher, but fall back to others if not available.
+
+This was implemented in [f871f4](https://github.com/pion/srtp/commit/f871f43141302fefa7fcdde700674881f0194670)
+
+### Interceptor
+v3.0.0 introduces a new Pion specific concept known as a [interceptor](https://github.com/pion/interceptor). A Interceptor is a pluggable RTP/RTCP processesor.
 Via a public API users can easily add and customize operations that are run on inbound/outbound RTP. Interceptors are
 an interface this means A user could provide their own implementation. Or you can use one of the interceptors Pion
 will have in-tree.
@@ -199,21 +231,28 @@ We designed this with the following vision.
 * Allow users to bring their own logic. We should encourage easy changing. Innovation in this area is important.
 * Allow users to learn. Don't put this stuff deep in the code base. Should be easy to jump into so people can learn.
 
-These are the use cases this API was designed support.
+In this release we only are providing a NACK Generator/Responder interceptor. We will be implementing more and you can import the latest
+at anytime! This means you can update your pion/interceptor version without having to upgrade pion/webrtc!
 
-* FEC
-  - Apply FEC, allow user to choose between trade-offs
+We plan on implementing the following. Check the [README](https://github.com/pion/interceptor/blob/master/README.md) in pion/interceptor for the most up to date information.
 
-* NACK Responder
-  - Respond to inbound NACKs, with user customizable buffer size
+* [Sender and Receiver Reports](https://tools.ietf.org/html/rfc3550#section-6.4)
+  - Bandwidth Estimation from Receiver Reports
+* [Transport Wide Congestion Control Feedback](https://tools.ietf.org/html/draft-holmer-rmcat-transport-wide-cc-extensions-01)
+  - [NADA](https://tools.ietf.org/html/rfc8698)
+  - [Google Congestion Control](https://tools.ietf.org/html/draft-ietf-rmcat-gcc-02)
+* JitterBuffer, re-order packets and wait for arrival
+* [FlexFec](https://tools.ietf.org/html/draft-ietf-payload-flexible-fec-scheme-20)
+* [webrtc-stats](https://www.w3.org/TR/webrtc-stats/) compliant statistics generation
 
-* JitterBuffer
-  - Applying delay/re-ordering
-  - Sending NACK
+## WebRTC for the Curious
+The Pion developers started a free book on how WebRTC actually works. It is available at https://webrtcforthecurious.com and is hosted from GitHub. It is A book about WebRTC in depth, not just about the APIs.  Learn the full details of ICE, SCTP, DTLS, SRTP, and how they work together to make up the WebRTC stack.
 
-* Congestion Control
-  - Generate Sender/Receiver/Transport Wide Congestion Control Reports
-  - Process these reports and provide BWE
+This is also a great resource if you are trying to debug. Learn the tools of the trade and how to approach WebRTC issues.
 
-* Stats
-  - Process the inbound/outbound packets and provide analysis of the RTP stream
+This book is vendor agnostic and will not have any Pion specific information.
+
+## Projects that have been migrated
+This is a list of projects that have been migrated to v3.0.0 already. If you are confused about what API changes you need these may be helpful
+
+* [pion/example-webrtc-applications](https://github.com/pion/example-webrtc-applications/commit/36cc229b8002db5e9fc4cf04d923e5bda69b7106)
