@@ -192,7 +192,9 @@ To use you just need to pass `ICERestart: true` in your `OfferOptions`. The answ
 This was implemented in [f29414](https://github.com/pion/webrtc/commit/f2941469f47c93124062dddd5c8805392c2506c9)
 
 ### ICE TCP
-Pion WebRTC can now act as passive ICE TCP candidate. This means that ICE Agents that support TCP can connect to Pion. You no longer have to deploy a TURN server to connect in networks that only support TCP.
+Pion WebRTC now can act as a passive ICE TCP candidates. This means that a remote ICE Agent that supports TCP active can connect to Pion without using UDP. Before the only way to achieve ICE Connectivity in UDP-less networks was by using a TURN server.
+
+You should still deploy and use a TURN server for NAT traversal.
 
 Since this isn't part of the standard WebRTC API it requires SettingEngine usage. You can see how to use it in [examples/ice-tcp](https://github.com/pion/webrtc/tree/master/examples/ice-tcp)
 
