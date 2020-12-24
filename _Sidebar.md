@@ -12,4 +12,6 @@
     1. [How to debug](How-to-debug%3F)
     2. [Code Deep Dive](Code-Deep-Dive)
 1. [FAQ](FAQ)
-1. [Big Ideas](Big-Ideas)
+1. Release notes
+    1. [WebRTC v2.0.0](Release-WebRTC%40v2.0.0)
+    2. [WebRTC v3.0.0](Release-WebRTC%40v3.0.0)
