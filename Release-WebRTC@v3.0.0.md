@@ -221,7 +221,7 @@ This cipher is on by default, so no change is required. During negotiation Pion 
 This was implemented in [f871f4](https://github.com/pion/srtp/commit/f871f43141302fefa7fcdde700674881f0194670)
 
 ### Interceptor
-v3.0.0 introduces a new Pion specific concept known as a [interceptor](https://github.com/pion/interceptor). A Interceptor is a pluggable RTP/RTCP processesor.
+v3.0.0 introduces a new Pion specific concept known as a [interceptor](https://github.com/pion/interceptor). A Interceptor is a pluggable RTP/RTCP processor.
 Via a public API users can easily add and customize operations that are run on inbound/outbound RTP. Interceptors are
 an interface this means A user could provide their own implementation. Or you can use one of the interceptors Pion
 will have in-tree.
