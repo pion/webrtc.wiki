@@ -37,20 +37,6 @@ We should explore the bleeding edge standards. These technologies could open up 
 * QUIC (DataChannels and Media)
 * WebTransport
 
-### Support Open Source projects using Pion
-* We need to start an `awesome-pion` list so projects that use Pion are easily discoverable.
-* We should explore collecting donations so we can redistribute them to support things like [WebTorrent](https://github.com/anacrolix/torrent/issues/138#issuecomment-550128763)
-
-### `RTPEngine`
-We should build a package that allows users to send/receive RTP over lossy networks. It should accept either raw media or RTP packets directly. It can have multiple inbound/outbound tracks, a `RTPEngine` can be shared across multiple `PeerConnections`s so `SSRC` must not be used as a unique ID. This should live completely outside `pion/webrtc` so people can use it directly/it can be tested.
-
-It will try to provide the best possible experience possible, but then will provide an API so users can tweak the following.
-* Emit signals about suggested bitrate for congestion control.
-* Emit signals when PLI/FIR is requested.
-* Handle/Emit NACKs. Emit signals so the user can know how much loss is taking place
-* Allow the user to choose what amount of loss they are willing to tolerate. `RTPEngine` should have zero loss or zero latency modes (and everything in between)
-* Easily generates graphs, it should have a `webrtc-internals` like experience so users can easily debug issues.
-
 ### Work with other Open Source projects/small companies
 We would really love to work with other Open Source projects/small companies. It would be great if we could create a community of people working in the same space. There are lots of things still to learn, and it would be great if there was a community resource of people doing things in the WebRTC space.
 
@@ -108,3 +94,22 @@ If people would find this useful, I would love to write a book (CreativeCommons)
 - QUIC (Talk about what it is trying to solve, congestion control across one protocol)
 ....
 ```
+
+### Support Open Source projects using Pion
+Available at [pion/awesome-pion](https://github.com/pion/awesome-pion)
+
+* We need to start an `awesome-pion` list so projects that use Pion are easily discoverable.
+* We should explore collecting donations so we can redistribute them to support things like [WebTorrent](https://github.com/anacrolix/torrent/issues/138#issuecomment-550128763)
+
+### `RTPEngine`
+Available at [pion/interceptor](https://github.com/pion/interceptor)
+
+We should build a package that allows users to send/receive RTP over lossy networks. It should accept either raw media or RTP packets directly. It can have multiple inbound/outbound tracks, a `RTPEngine` can be shared across multiple `PeerConnections`s so `SSRC` must not be used as a unique ID. This should live completely outside `pion/webrtc` so people can use it directly/it can be tested.
+
+It will try to provide the best possible experience possible, but then will provide an API so users can tweak the following.
+* Emit signals about suggested bitrate for congestion control.
+* Emit signals when PLI/FIR is requested.
+* Handle/Emit NACKs. Emit signals so the user can know how much loss is taking place
+* Allow the user to choose what amount of loss they are willing to tolerate. `RTPEngine` should have zero loss or zero latency modes (and everything in between)
+* Easily generates graphs, it should have a `webrtc-internals` like experience so users can easily debug issues.
+
