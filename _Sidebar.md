@@ -10,7 +10,6 @@
     1. [Good Docs](Useful-Articles)
 1. Miscs
     1. [How to debug](How-to-debug%3F)
-    2. [Code Deep Dive](Code-Deep-Dive)
 1. [FAQ](FAQ)
 1. Release notes
     1. [WebRTC v2.0.0](Release-WebRTC%40v2.0.0)
