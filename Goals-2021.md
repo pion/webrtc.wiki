@@ -18,10 +18,6 @@
     * WebRTC for the Curious first for general debugging
     * Wiki page for Pion specific tools
 
-### Improve Quality and Confidence (missing blocking features)
-  - Move Bandwidth Estimation and Error Correction from Ion into Interceptor
-  - Finish GetStats
-
 ### Provide career opportunities
   - Promote companies that use Pion. Helps hiring and gives small companies a little more advertising
   - Developers should make projects under their own name. Better recognition/ownership
@@ -84,3 +80,7 @@
 ### Empower use cases that only Pion/Go can do
   - Finish WASM
   - TinyGo
+
+### Improve Quality and Confidence (missing blocking features)
+  - Move Bandwidth Estimation and Error Correction from Ion into Interceptor
+  - Finish GetStats
