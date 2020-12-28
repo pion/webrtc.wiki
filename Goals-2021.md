@@ -22,7 +22,7 @@
   - Promote companies that use Pion. Helps hiring and gives small companies a little more advertising
   - Developers should make projects under their own name. Better recognition/ownership
   - Host meetup every ~3 months. Get speakers from the community
-  - Provide a better 'first time contributor list'
+  - First time contributor list. Contact Sean-Der on [Slack](https://pion.ly/slack) or email sean@pion.ly for help.
     * webrtc/v3 porting [issue](https://github.com/pion/webrtc/issues/1615)
     * https://github.com/pion/dtls/issues/11
     * https://github.com/pion/dtls/issues/253
