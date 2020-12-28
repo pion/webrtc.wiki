@@ -1,21 +1,19 @@
 ### Reduce tech debt
-  - Port importers to /v3
-  - Drive down issue and PR backlog (dtls, turn and ice especially)
-  - Improve performance and prevent regressions
-    * WebRTC
-    * ICE
-    * SCTP
-    * TURN
-    * SRTP
+  - Port client applications to /v3 [issue](https://github.com/pion/webrtc/issues/1615)
+  - Drive down issue and PR backlog ([dtls](https://github.com/pion/dtls), [turn](https://github.com/pion/turn) and [ice](https://github.com/pion/ice) especially)
+  - Improve performance and prevent regressions [issue](https://github.com/pion/webrtc/issues/1560)
+    * Important for WebRTC, ICE, SCTP, TURN, SRTP
 
 ### Improve Quality and Confidence (missing blocking features)
-  - Pull Bandwidth Estimation and Error correction from Ion into Interceptor
+  - Move Bandwidth Estimation and Error Correction from Ion into Interceptor
   - GetStats
 
 ### Improve developer productivity
   - Interceptor that generates packet dumps
   - H264 Analyzer
-  - FAQ on Debugging (Point to WebRTC for the Curious)
+  - FAQ on Debugging
+    * WebRTC for the Curious first for general debugging
+    * Wiki page for Pion specific tools
 
 ### Provide career opportunities
   - Promote companies that use Pion. Helps hiring and publicizes companies that use Pion
