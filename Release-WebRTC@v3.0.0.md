@@ -255,6 +255,4 @@ This is also a great resource if you are trying to debug. Learn the tools of the
 This book is vendor agnostic and will not have any Pion specific information.
 
 ## Projects that have been migrated
-This is a list of projects that have been migrated to v3.0.0 already. If you are confused about what API changes you need these may be helpful
-
-* [pion/example-webrtc-applications](https://github.com/pion/example-webrtc-applications/commit/36cc229b8002db5e9fc4cf04d923e5bda69b7106)
+See https://github.com/pion/webrtc/issues/1615 fora list of projects that have been migrated to v3.0.0 already. If you are confused about what API changes you need these may be helpful
