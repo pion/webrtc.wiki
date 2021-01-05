@@ -7,11 +7,9 @@ Don't take it personally when your work doesn't get reviewed or merged in a time
 ### Start with small tasks/Don't burn yourself out
 It is better to get something done, then nothing at all. Try starting with a small task first, and grabbing larger things as time moves on
 
-
 # Where Pion needs your help
 ### Supporting users on Slack or Stackoverflow
 Answering questions and working with the community is really important. Most community members use <a href="/slack" target="_blank">Slack</a>, but it would also be helpful to work with people on Stackoverflow
-
 
 ### Triaging user issues
 We have lots of issues that have been filed, but not addressed yet.
@@ -26,15 +24,13 @@ It also is helpful to review old triaged issues, they haven't got the attention 
 * <a href="https://github.com/search?q=-label%3A%22triaged%22+is%3Aopen+type%3Aissue+org%3Apion" target="_blank">untriaged issues</a>
 * <a href="https://github.com/search?o=asc&q=label%3A%22triaged%22+is%3Aopen+type%3Aissue+org%3Apion&s=updated&type=Issues" target="_blank">stale triaged issues</a>
 * <a href="https://github.com/search?o=asc&q=label%3A%22question%22+is%3Aopen+type%3Aissue+org%3Apion&s=updated&type=Issues" target="_blank">question issues</a>
-
+* <a href="https://github.com/search?o=asc&q=is%3Aopen+type%3Aissue+org%3Apion&s=updated&type=Issues" target="_blank">all issues</a>
 
 ### Documentation
-We are working on building not just documentation about using Pion, but deep knowledge of WebRTC. Collecting up information (useful links, RFCs) and writing summations for technology would greatly enhance the Knowledge Base.
+[WebRTC for the Curious](https://webrtcforthecurious.com) is a Open Source book we are working on. Your feedback and involvement would really help the WebRTC community.
 
 ### Supporting Community Projects
-Many Open Source projects use Pion. The following projects would love your help, and please add your project if you are interested in getting outside help!
-
-* <a href="https://github.com/libp2p/go-libp2p-webrtc-direct" target="_blank">IPFS</a>
+Many Open Source projects use Pion. The following projects would love your help, and please add your project if you are interested in getting outside help! See [awesome-pion](https://github.com/pion/awesome-pion) for a list of Pion users.
 
 ### Review Unmerged PRs
 A great way to learn/get involved would be to review existing PRs. You can see them <a href="https://github.com/search?q=is%3Aopen+type%3Apr+org%3Apion" target="_blank">here</a>
@@ -68,17 +64,11 @@ The following developers are available for mentoring, and are happy to help you 
 ### Run all automated tests and checks before submitting.
 Your code will likely not be reviewed if it fails the automated checks. The code may be high quality, but most developers assume it isn't ready until the build is green.
 
-In the root of each repo there is a `.travis.yml` file, this contains all the checks that are run. These checks are different for each repository. You can see the checks that run for Pion WebRTC <a href="https://github.com/pion/webrtc/blob/master/.travis.yml#L37" target="_blank">Here</a> as an example
+We use GitHub Actions and all our checks can be see [here](https://github.com/pion/.goassets/tree/master/ci). These are the commands you will need to run locally.
 
-### Write a good commit message
-Each commit message is checked for the following rules
-
-```
-Subject line, capitalized, no period, max 50 chars
-
-Commit message body, describe the changes exactly here. Use full
-sentences. Wrap the commit message body at 72 characters.
-```
-
-### Authors must be added to the README.md
-Add yourself to the README.md if this is your first time contributing.
+* `golangci-lint run` [How to install](https://golangci-lint.run/usage/install/#local-installation)
+* `go test -race ./...`
+* `.github/lint-commit-message.sh`
+* `.github/assert-contributors.sh`
+* `.github/lint-disallowed-functions-in-library.sh`
+* `.github/lint-filename.sh`
