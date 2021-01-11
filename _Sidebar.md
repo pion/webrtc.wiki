@@ -3,6 +3,7 @@
 1. [Dev Docs](Dev-Docs)
     1. [Contributing](Contributing)
     1. [Code Structure](Code-Structure)
+    1. [Debug Tools](Debugging-WebRTC)
     1. [Relative Drafts And Usages](Relative-Drafts-And-Usages)
     1. [Network Address Translation](Network-Address-Translation)
     1. [WebAssembly Development and Testing](WebAssembly-Development-and-Testing)
