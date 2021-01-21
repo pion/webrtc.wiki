@@ -1,4 +1,4 @@
-### Pion
+## Pion
 
 Enable debug messages by setting system env vars.
 ```
@@ -18,3 +18,9 @@ That will do
 trace: ice  
 debug: pc dtls  
 info: everything else!  
+
+## WebRTC stats
+
+> The WebRTC API has a vast array of statistics available, covering the entire breadth of the WebRTC connectivity system, from sender to receiver and peer to peer. 
+
+[WebRTC Statistics API](https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_Statistics_API)
