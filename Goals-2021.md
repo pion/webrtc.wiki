@@ -1,6 +1,10 @@
 ### Reduce tech debt
   - Port client applications to /v3 [issue](https://github.com/pion/webrtc/issues/1615)
   - Drive down issue and PR backlog ([dtls](https://github.com/pion/dtls), [turn](https://github.com/pion/turn) and [ice](https://github.com/pion/ice) especially)
+  - Create tooling that graphs the amount of issues per repo
+    * Find repos that aren't getting updated
+    * Find repos that have lots of issues/PRs
+  - Write wiki page that explains the architecture of pion/webrtc and onboards new devs
   - Improve performance and prevent regressions [issue](https://github.com/pion/webrtc/issues/1560)
     * Important for WebRTC, ICE, SCTP, TURN, SRTP
   - Setup fuzz testing (submit to oss-fuzz)
