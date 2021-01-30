@@ -7,13 +7,15 @@ There are three folders here, respectively, `examples`, `internal`, `pkg`.
 - `pkg`: independent common modules
 
 # Design Proposals
-[TransportDesign](https://github.com/pion/webrtc/wiki/TransportDesign)
+[TransportDesign](TransportDesign)
 
-[Logging API](https://github.com/pion/webrtc/wiki/LoggingAPI)
+[Logging API](LoggingAPI)
 
-[Single Port Mode](https://github.com/pion/webrtc/wiki/SinglePortMode)
+[Single Port Mode](SinglePortMode)
 
-[RTPEngine](https://github.com/pion/webrtc/wiki/RTPEngine)
+[RTPEngine](RTPEngine)
 
 
 # Architecture
+
+[Pion WebRTC Architecture](Architecture-WebRTC)
