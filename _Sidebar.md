@@ -7,8 +7,6 @@
     1. [Relative Drafts And Usages](Relative-Drafts-And-Usages)
     1. [Network Address Translation](Network-Address-Translation)
     1. [WebAssembly Development and Testing](WebAssembly-Development-and-Testing)
-1. [User Docs](User-Docs)
-    1. [Good Docs](Useful-Articles)
 1. Miscs
     1. [How to debug](How-to-debug%3F)
 1. [FAQ](FAQ)
