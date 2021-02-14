@@ -1,4 +1,22 @@
-### Reduce tech debt
+### Large projects that need owners
+  - Finish pion/interceptor NACK implementation
+    * Support NACKs have a distinct SSRC
+    * Evict the NACK cache properly
+    * See https://github.com/pion/interceptor/issues/9 for more details
+  - Add pion/interceptor jitterbuffer implementation
+    * Cache incoming packets and re-arrange them
+    * Allow users to define cache behavior (% loss, delay etc..)
+  - Add pion/interceptor Transport Wide Congestion Control implementation
+    * Generate reports for incomming streams
+  - Add pion/interceptor RED/FlexFEC implementation
+    * Research is needed. What is support look like for other agents? What other roadbumps could we hit.
+  - Add pion/interceptor Bandwidth Estimation
+    * See https://github.com/pion/interceptor/issues/25 for more details
+  - Finish GetStats implementation
+    * Count incoming/outgoing packets and give users insights
+    * callstats.io integration?
+
+### Reduce tech debt, not related to core code
   - Port client applications to /v3 [issue](https://github.com/pion/webrtc/issues/1615)
   - Drive down issue and PR backlog ([dtls](https://github.com/pion/dtls), [turn](https://github.com/pion/turn) and [ice](https://github.com/pion/ice) especially)
   - Create tooling that graphs the amount of issues per repo
@@ -12,15 +30,16 @@
   - Automate Change log generation [issue](https://github.com/pion/.goassets/issues/11)
 
 ### Improve developer productivity
-  - Interceptor that generates packet dumps
+  - FAQ on Debugging
+    * WebRTC for the Curious first for general debugging
+    * Wiki page for Pion specific tools
+  - pion/interceptor that generates packet dumps
+    * useful for debugging
   - H264 Interceptor Analyzer
     * IDR Interval
     * Every SPS/PPS has an IDR
     * Invalid H264
     * B-Frames
-  - FAQ on Debugging
-    * WebRTC for the Curious first for general debugging
-    * Wiki page for Pion specific tools
 
 ### Provide career opportunities
   - Promote companies that use Pion. Helps hiring and gives small companies a little more advertising
@@ -84,7 +103,3 @@
 ### Empower use cases that only Pion/Go can do
   - Finish WASM
   - TinyGo
-
-### Improve Quality and Confidence (missing blocking features)
-  - Move Bandwidth Estimation and Error Correction from Ion into Interceptor
-  - Finish GetStats
