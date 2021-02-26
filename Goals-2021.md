@@ -1,7 +1,16 @@
 ### Large projects that need owners
+  - Add pion/interceptor Bandwidth Estimation
+    * Also need to add network simulation logic to pion/transport (packet loss, bufferbloat etc..)
+    * See https://github.com/pion/interceptor/issues/25 for more details
+  - Support Large SCTP messages
+    * Currently we have a hard cap at 65535. We need to research what the technical blockers are here
+    * https://github.com/pion/webrtc/issues/1396 and https://github.com/pion/webrtc/issues/758
+    * See https://blog.mozilla.org/webrtc/large-data-channel-messages/ and https://lgrahl.de/articles/demystifying-webrtc-dc-size-limit.html
+  - AV1 and H265 Support
+    * Need to write packetizer/depacketizer for both
   - Finish pion/interceptor NACK implementation
     * Support NACKs have a distinct SSRC
-    * Evict the NACK cache properly
+    * Evict the NACK cache properly. Should be Round Trip Time * 4
     * See https://github.com/pion/interceptor/issues/9 for more details
   - Add pion/interceptor jitterbuffer implementation
     * Cache incoming packets and re-arrange them
@@ -10,11 +19,19 @@
     * Generate reports for incomming streams
   - Add pion/interceptor RED/FlexFEC implementation
     * Research is needed. What is support look like for other agents? What other roadbumps could we hit.
-  - Add pion/interceptor Bandwidth Estimation
-    * See https://github.com/pion/interceptor/issues/25 for more details
   - Finish GetStats implementation
     * Count incoming/outgoing packets and give users insights
     * callstats.io integration?
+  - Support TURN Server bandwidth tracking
+    * https://github.com/pion/turn/issues/150
+  - Support un-bundled audio/video
+    * Currently pion/webrtc only supports one ICETransport, so each sides uses one port for the entire call
+    * Instead we should allow all audio to be run over one port, all video over another
+    * This will require a SettingEngine entry. Would be a good question at w3c.
+    * see https://github.com/pion/interceptor/issues/25#issuecomment-782775189 for more details
+  - Add media support to WASM bindings
+    * You could write your code in Go, then deploy to native and web
+    * https://github.com/pion/webrtc/issues/500
 
 ### Reduce tech debt, not related to core code
   - Port client applications to /v3 [issue](https://github.com/pion/webrtc/issues/1615)
