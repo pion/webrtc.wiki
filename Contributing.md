@@ -8,6 +8,9 @@ Don't take it personally when your work doesn't get reviewed or merged in a time
 It is better to get something done, then nothing at all. Try starting with a small task first, and grabbing larger things as time moves on
 
 # Where Pion needs your help
+### List of issues
+Check out our [Goals](Goals-2021) page. We maintain a list of everything we want to accomplish. We need help in lots of different areas. Even if you don't know Go or WebRTC we have tasks for you!
+
 ### Supporting users on Slack or Stackoverflow
 Answering questions and working with the community is really important. Most community members use <a href="/slack" target="_blank">Slack</a>, but it would also be helpful to work with people on Stackoverflow
 
