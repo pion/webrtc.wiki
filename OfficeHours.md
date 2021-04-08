@@ -1,5 +1,6 @@
 The Pion community host office hours to discuss Pion and general #WebRTC.
-Come hang out, ask questions, get help debuging and talk about cool ideas.
+Come hang out, ask questions, get help debugging and hear about the cool things
+being built with WebRTC.
 
 * April 21st 2021 - 4PM  PST
 * May 3rd 2021    - 11AM PST
@@ -10,7 +11,7 @@ Come hang out, ask questions, get help debuging and talk about cool ideas.
 * July 14th 2021  - 4PM  PST
 * July 26th 2021  - 11AM PST
 
-Join us at https://pion.ly/officehours, we hope to see you there!
+Join at https://pion.ly/officehours. We hope to see you there!
 
 These will be hosted on a Pion based SFU. We will be rotating between [peer-calls](https://github.com/peer-calls/peer-calls),
 [galene](https://galene.org), [ion](https://github.com/pion/ion), and [kraken](https://github.com/MixinNetwork/kraken)
