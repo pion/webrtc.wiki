@@ -11,7 +11,6 @@ In the browser storing & loading a certificate is done using `RTCCertificate` an
 
 ## In Pion 
 
-To generate a permanent certificate you need to use the low level API:
 To support this feature pion supports PEM serialization.
 `Certificate` has a `PEM()` method returning a string with two PEM blocks `CERTIFICATE` & `PRIVATE KEY`.
 
