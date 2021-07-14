@@ -9,7 +9,7 @@ Pion also aims to create a community. Even if you aren't using a Pion project, w
 ## How does Pion make money, is it a company?
 Pion isn't a company, and we have no commercial intentions. It is entirely made up of individual contributors.
 
-By not worrying about making money we can do what we believe is best for the community/technically correct, and not work about short term financial/business obligations. 
+By not worrying about making money we can do what we believe is best for the community/technically correct, and not worry about short term financial/business obligations. 
 
 ## How can I get involved?
 [Contributing](Contributing)
