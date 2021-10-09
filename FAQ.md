@@ -28,6 +28,7 @@ Other dependency management tools are not actively supported, but we have some d
 * dep is adding support in [This PR](https://github.com/golang/dep/pull/1963)
 
 ## Any talks on Pion?
+* [WebRTC: The secret power you didn't know Go has | Conf42: Golang 2021](https://www.youtube.com/watch?v=4kdU9_a-gII&ab_channel=Conf42)
 * [CommCon 2020](https://www.youtube.com/watch?v=3fRw4uKakLM)
 * ["Go Time" Podcast](https://changelog.com/gotime/127)
 * [PNW Remote Go Meetup - 14 April 2020](https://www.youtube.com/watch?v=FdgoOrJH8ok&t=989)
