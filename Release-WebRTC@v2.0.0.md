@@ -164,7 +164,7 @@ The only behavior difference is that the user must supply a SSRC for Sample trac
 
 This was changed with [6aeb34](https://github.com/pion/webrtc/commit/6aeb34)
 
-### Correct incorrect API
+### Correct incorrect APIs
 - Instead of returning `ice.ConnectionState` the `OnICEConnectionStateChange` callback should return a `webrtc.RTCIceConnectionState`. This was changed with [bf422e0](https://github.com/pion/webrtc/commit/bf422e0)
 - `webrtc.AddIceCandidate` should take a `webrtc.RTCIceCandidateInit` instead of a string. This was changed with [0e619e2](https://github.com/pion/webrtc/commit/0e619e2)
 - Trickle ICE: Changed candidate gathering from synchronous to asynchronous. **This change has not landed in master yet**
