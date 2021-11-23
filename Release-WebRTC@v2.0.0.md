@@ -76,7 +76,7 @@ This was changed with [b67f73](https://github.com/pion/webrtc/commit/b67f73)
 ### Media API
 The Track API has been rewritten to remove Channels from the public API. This was done because we ran into the following issues.
 
-* Using tight loops to read/write from Channels to exchange RTP/RTCP packets is more expensive then I realized
+* Using tight loops to read/write from Channels to exchange RTP/RTCP packets is more expensive than I realized
 * We were unable to return errors when reading/write RTP or RTCP
 * We were unable to close channels (or risk causing a panic if the user writes to them)
 * Packet drops because the buffered channel (size 15) is not large enough to handle surges.
