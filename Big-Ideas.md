@@ -14,9 +14,6 @@ We should explore the value of implementing a pure Go Opus encoder/decoder. If i
 ### WebRTC on Embedded Devices
 There is a large demand for embedded/IoT devices. People want something that is easy to build, and has a very small footprint. We need to make `Pion WebRTC` work with [TinyGo](https://github.com/tinygo-org/tinygo) and document/explain how to easily use it. This could open up an entire market of devices that communicate inside the same LAN.
 
-### Autoscaling/Distributed SFU
-WebRTC needs to be easier at scale. We need to make it possible for Open Source/small companies to deploy/run WebRTC. This is being solved by [ion](https://github.com/pion/ion). We need to do a better job of publishing/supporting the developers who are working on it.
-
 ### Improve WebRTC Standards
 WebRTC doesn't work for all Pion users yet. We have added some proprietary extensions, we should work on upstreaming these changes.
 * Restrict candidate gathering to only some interfaces/port ranges
@@ -60,8 +57,6 @@ We need to standardize on commit messages, and auto-cut releases. Currently it i
 ### Start a mailing list for high signal/low noise emails
 We need to start a ASCII only email list where we don't have access to the emails themselves (but in the hands of a party we trust). It would be great if we could notify users about breaking changes in Pion and just general changes in the WebRTC landscape.
 
-### Single port mode
-When using Pion in a server inside a corporate environment ports are usually restricted. If you have a cluster of servers behind a load balancer when expecting a remote connection you cannot know which one will receive it and you need all of them to be expecting them. Having a single port mode would make it easier to coordinate a group of agents where any of them can serve an incoming agent.
 
 ### Run tests against examples
 Turn examples into integration tests. See https://github.com/pion/webrtc/issues/139
@@ -75,6 +70,17 @@ Use the existing examples
 * Communicate test data/results over http in order to minimize use of specialized APIs for test subjects (like a browser, node, ...).
 
 ## Ideas we built!
+
+### Autoscaling/Distributed SFU
+See [LiveKit](https://livekit.io/). An OpenSource SFU that comes with full Kubernetes support out of the box.
+
+WebRTC needs to be easier at scale. We need to make it possible for Open Source/small companies to deploy/run WebRTC. This is being solved by [ion](https://github.com/pion/ion). We need to do a better job of publishing/supporting the developers who are working on it.
+
+
+### Single port mode
+You can use just a single [UDP](https://github.com/pion/webrtc/tree/master/examples/ice-single-port) and [TCP](https://github.com/pion/webrtc/tree/master/examples/ice-tcp) port.
+
+When using Pion in a server inside a corporate environment ports are usually restricted. If you have a cluster of servers behind a load balancer when expecting a remote connection you cannot know which one will receive it and you need all of them to be expecting them. Having a single port mode would make it easier to coordinate a group of agents where any of them can serve an incoming agent.
 
 ### GetUserMedia in Go
 Available at [pion/mediadevices](https://github.com/pion/mediadevices)
