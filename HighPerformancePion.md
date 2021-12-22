@@ -26,6 +26,7 @@ need to depend on OS buffers for network traffic.
 Data that isn't being actively Read by the user will have to be discarded. If RTP packets arrive for the following SSRCes arrive `1, 2, 3` and the user is only
 attempting to Read `2` and `3` we need to discard `1`. We can never be sure that users will ever request `1`.
 
+Cancelling a single `Read` may be tricky. Making this work in a performant manner will be important.
 
 ### No (Un)Marshaling
 Today modifying values requires a full Marshal/Unmarshal. If you want to change a value we process the entire packet, and then have to repack the entire packet.
@@ -51,18 +52,11 @@ Before the selected candidate pair is chosen we will need to perform copies. We 
 
 ### pion/srtp
 **API Changes**
-We will remove `srtp.Session`. This code provides SSRC demuxing, and it isn't possible to prove the callback API without some
-sort of internal buffer. Instead callers have to demux SSRC themselves.
+We will need to modify `srtp.Session` extensively. It provides callbacks and internal buffering. We may need to instead do demuxing inside of `pion/webrtc`
+ourselves?
 
 **Internal Changes**
 None, only deletion of `srtp.Session`
-
-### pion/dtls
-**API Changes**
-None
-
-**Internal Changes**
-ApplicationData needs to be read directly into the buffer provided by `Read`.
 
 
 ### pion/webrtc
@@ -88,6 +82,9 @@ We have two choices I believe
 **Internal Changes**
 
 ### pion/sctp
+Out of scope
+
+### pion/dtls
 Out of scope
 
 ## Testing
