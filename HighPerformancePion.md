@@ -76,6 +76,39 @@ a.Read(buffC) // Read for SSRC 3
 
 I believe we will have to use callback based API. The lifetime of the buffer will be however long the callback is executed.
 
+```go
+package main
+
+import (
+    "crypto/rand"
+    "fmt"
+)
+
+func main() {
+    callbackMap := map[byte]func([]byte, int){
+        0:   func([]byte, int) { fmt.Println("Got 0") },
+        10:  func([]byte, int) { fmt.Println("Got 10") },
+        25:  func([]byte, int) { fmt.Println("Got 25") },
+        250: func([]byte, int) { fmt.Println("Got 500") },
+    }
+
+    buff := make([]byte, 1500)
+    for {
+        n, _ := Read(buff)
+        if callback, ok := callbackMap[buff[0]]; ok {
+            callback(buff, n)
+        }
+    }
+}
+
+func Read(buff []byte) (int, error) {
+    rand.Read(buff)
+    return len(buff), nil
+}
+```
+
+I have explored making Read work with a single buffer and demuxing, but haven't found a way to do it with zero copies.
+
 **Internal Changes**
 
 ### pion/sctp
