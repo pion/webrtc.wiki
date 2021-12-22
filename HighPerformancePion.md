@@ -74,10 +74,7 @@ a.Read(buffC) // Read for SSRC 3
 
 ```
 
-We have two choices I believe
-
-* Reader based API that you instead pass a `*[]byte`
-* Callback based API
+I believe we will have to use callback based API. The lifetime of the buffer will be however long the callback is executed.
 
 **Internal Changes**
 
