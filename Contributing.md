@@ -12,7 +12,7 @@ It is better to get something done, then nothing at all. Try starting with a sma
 Check out our [Goals](Goals-2021) page. We maintain a list of everything we want to accomplish. We need help in lots of different areas. Even if you don't know Go or WebRTC we have tasks for you!
 
 ### Supporting users on Slack or Stackoverflow
-Answering questions and working with the community is really important. Most community members use <a href="/slack" target="_blank">Slack</a>, but it would also be helpful to work with people on Stackoverflow
+Answering questions and working with the community is really important. Most community members use <a href="https://pion.ly/slack/" target="_blank">Slack</a>, but it would also be helpful to work with people on Stackoverflow
 
 ### Triaging user issues
 We have lots of issues that have been filed, but not addressed yet.
@@ -58,7 +58,7 @@ Time to code! To find a good task here are our open issues in order of difficult
 
 # Writing a good PR
 ### Find a reviewer
-Talk to a developer on <a href="/slack" target="_blank">Slack</a> or Github before you start work. Things may have changed since the issue was reported, so don't start work until you are sure everything will work!
+Talk to a developer on <a href="https://pion.ly/slack/" target="_blank">Slack</a> or Github before you start work. Things may have changed since the issue was reported, so don't start work until you are sure everything will work!
 
 The following developers are available for mentoring, and are happy to help you through the whole process.
 
