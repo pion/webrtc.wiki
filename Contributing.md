@@ -71,7 +71,9 @@ We use GitHub Actions and all our checks can be see [here](https://github.com/pi
 
 * `golangci-lint run` [How to install](https://golangci-lint.run/usage/install/#local-installation)
 * `go test -race ./...`
-* `.github/lint-commit-message.sh`
-* `.github/assert-contributors.sh`
-* `.github/lint-disallowed-functions-in-library.sh`
-* `.github/lint-filename.sh`
+
+You will also need to run the following scripts from [Pion's common goassets](https://github.com/pion/.goassets/tree/master/scripts):
+* `scripts/lint-commit-message.sh`
+* `scripts/assert-contributors.sh`
+* `scripts/lint-disallowed-functions-in-library.sh`
+* `scripts/lint-filename.sh`
