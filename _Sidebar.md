@@ -7,8 +7,6 @@
     1. [Relative Drafts And Usages](Relative-Drafts-And-Usages)
     1. [Network Address Translation](Network-Address-Translation)
     1. [WebAssembly Development and Testing](WebAssembly-Development-and-Testing)
-1. Miscs
-    1. [How to debug](Debugging-WebRTC)
 1. [FAQ](FAQ)
 1. Release notes
     1. [WebRTC v2.0.0](Release-WebRTC%40v2.0.0)
