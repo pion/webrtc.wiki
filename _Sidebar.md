@@ -11,6 +11,7 @@
 1. Release notes
     1. [WebRTC v2.0.0](Release-WebRTC%40v2.0.0)
     2. [WebRTC v3.0.0](Release-WebRTC%40v3.0.0)
+    3. [WebRTC v4.0.0](Release-WebRTC%40v4.0.0)
 1. Goals
     1. [Goals 2021](Goals-2021)
 1. [Big Ideas](Big-Ideas)
