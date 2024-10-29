@@ -87,36 +87,6 @@ for {
 ```
 This was changed with [b549c9](https://github.com/pion/webrtc/commit/b549c9580d74648e41fab5a6165a584f67478f5e)
 
-## New Features
-
-### DTLS Provides Hooks for Censorship Circumvention
-Network operators have been attempting to block Pion by looking for patterns in the DTLS Handshake. [Wired](https://www.wired.com/story/tor-browser-russia-blocks/)
-wrote an article on the work Tor has been doing to circumvent these blocks.
-
-If you are attempting to get around network blocks check out some of these options in the SettingEngine.
-
-* [SetDTLSCertificateRequestMessageHook](https://pkg.go.dev/github.com/pion/webrtc/v4#SettingEngine.SetDTLSCertificateRequestMessageHook)
-* [SetDTLSCustomerCipherSuites](https://pkg.go.dev/github.com/pion/webrtc/v4#SettingEngine.SetDTLSCustomerCipherSuites)
-* [SetDTLSEllipticCurves](https://pkg.go.dev/github.com/pion/webrtc/v4#SettingEngine.SetDTLSEllipticCurves)
-* [SetDTLSExtendedMasterSecret](https://pkg.go.dev/github.com/pion/webrtc/v4#SettingEngine.SetDTLSExtendedMasterSecret)
-* [SetDTLSServerHelloMessageHook](https://pkg.go.dev/github.com/pion/webrtc/v4#SettingEngine.SetDTLSServerHelloMessageHook)
-
-### RFC 4588 (Retransmissions use a distinct SSRC)
-Before `/v4` Pion used the same media stream for the original media and retransmissions. We now by default use a different
-SSRC for sending and receiving media. This provides two major improvements.
-
-* We are able to distinguish between late packets and retransmissions
-* We are able to enable Replay Detection, before an attacker could replay old packets and we had to accept them.
-
-### SCTP Zero Checksum
-SCTP by default runs a checksum for each Chunk. If you are running SCTP over a insecure/lossy transport this is a useful feature.
-WebRTC runs SCTP over DTLS, which also provides a checksum. This means that each packet was being checksummed twice. Enable
-the feature via the following SettingEngine flag
-
-* [EnableSCTPZeroChecksum](https://pkg.go.dev/github.com/pion/webrtc/v4#SettingEngine.EnableSCTPZeroChecksum)
-
-This was implemented in [932b71](https://github.com/pion/sctp/commit/932b71a772d275c971727d022f0fe55b7916f7e2)
-
 ### NewAPI creates MediaEngine/Interceptor by default
 `/v4` removes unnecessary boilerplate when creating PeerConnections. You no longer have to call `RegisterDefaultCodecs`
 or `RegisterDefaultInterceptors` if you just want to add a SettingEngine.
@@ -148,6 +118,35 @@ peerConnection, err := webrtc.NewAPI(webrtc.WithSettingEngine(s)).NewPeerConnect
 ```
 This was changed with [b549c9](https://github.com/pion/webrtc/commit/b549c9580d74648e41fab5a6165a584f67478f5e)
 
+## New Features
+
+### DTLS Provides Hooks for Censorship Circumvention
+Network operators have been attempting to block Pion by looking for patterns in the DTLS Handshake. [Wired](https://www.wired.com/story/tor-browser-russia-blocks/)
+wrote an article on the work Tor has been doing to circumvent these blocks.
+
+If you are attempting to get around network blocks check out some of these options in the SettingEngine.
+
+* [SetDTLSCertificateRequestMessageHook](https://pkg.go.dev/github.com/pion/webrtc/v4#SettingEngine.SetDTLSCertificateRequestMessageHook)
+* [SetDTLSCustomerCipherSuites](https://pkg.go.dev/github.com/pion/webrtc/v4#SettingEngine.SetDTLSCustomerCipherSuites)
+* [SetDTLSEllipticCurves](https://pkg.go.dev/github.com/pion/webrtc/v4#SettingEngine.SetDTLSEllipticCurves)
+* [SetDTLSExtendedMasterSecret](https://pkg.go.dev/github.com/pion/webrtc/v4#SettingEngine.SetDTLSExtendedMasterSecret)
+* [SetDTLSServerHelloMessageHook](https://pkg.go.dev/github.com/pion/webrtc/v4#SettingEngine.SetDTLSServerHelloMessageHook)
+
+### RFC 4588 (Retransmissions use a distinct SSRC)
+Before `/v4` Pion used the same media stream for the original media and retransmissions. We now by default use a different
+SSRC for sending and receiving media. This provides two major improvements.
+
+* We are able to distinguish between late packets and retransmissions
+* We are able to enable Replay Detection, before an attacker could replay old packets and we had to accept them.
+
+### SCTP Zero Checksum
+SCTP by default runs a checksum for each Chunk. If you are running SCTP over a insecure/lossy transport this is a useful feature.
+WebRTC runs SCTP over DTLS, which also provides a checksum. This means that each packet was being checksummed twice. Enable
+the feature via the following SettingEngine flag
+
+* [EnableSCTPZeroChecksum](https://pkg.go.dev/github.com/pion/webrtc/v4#SettingEngine.EnableSCTPZeroChecksum)
+
+This was implemented in [932b71](https://github.com/pion/sctp/commit/932b71a772d275c971727d022f0fe55b7916f7e2)
 
 ### WHIP/WHEP Examples
 Examples for using the WHIP/WHEP Protocol have been added in [examples/whip-whep](https://github.com/pion/webrtc/tree/master/examples/whip-whep).
