@@ -27,7 +27,7 @@ pion/ice <----> pion/webrtc(internal/mux)
 inspects each packet that flows through the system and routes it as needed. We later can create handlers and route into specific components.
 
 `pion/srtp` encrypts/decrypts all media traffic. a `muxfunc` is created in the [DTLSTransport](https://github.com/pion/webrtc/blob/master/dtlstransport.go#L262-L263). This `muxfunc` then passes all media into a
-[srtp.SessionSRTP](https://github.com/pion/srtp/blob/master/session_srtp.go) or [srtp.SessionSRTCP](https://github.com/pion/srtp/blob/master/session_srtcp.go). `pion/webrtc` later will later interact with these
+[srtp.SessionSRTP](https://github.com/pion/srtp/blob/master/session_srtp.go) or [srtp.SessionSRTCP](https://github.com/pion/srtp/blob/master/session_srtcp.go). `pion/webrtc` will later interact with these
 sessions.
 
 `pion/dtls` encrypts/decrypts all encrypted data traffic. a `muxfunc` is created in the [DTLSTransport](https://github.com/pion/webrtc/blob/master/dtlstransport.go#L284). This `muxfunc` then passes all data into `pion/dtls`.
