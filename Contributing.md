@@ -69,7 +69,7 @@ Your code will likely not be reviewed if it fails the automated checks. The code
 
 We use GitHub Actions and all our checks can be see [here](https://github.com/pion/.goassets/tree/master/ci). These are the commands you will need to run locally.
 
-* `golangci-lint run` [How to install](https://golangci-lint.run/usage/install/#local-installation)
+* `golangci-lint run` [How to install](https://golangci-lint.run/welcome/install/#binaries)
 * `go test -race ./...`
 
 You will also need to run the following scripts from [Pion's common goassets](https://github.com/pion/.goassets/tree/master/scripts):
