@@ -69,6 +69,13 @@ Use the existing examples
 * Place integration tests behind a build flag to avoid bloating unit tests (E.g.: go test github.com/pions/webrtc -tags=integration)
 * Communicate test data/results over http in order to minimize use of specialized APIs for test subjects (like a browser, node, ...).
 
+### End to end FEC support
+
+Thanks to [@aalekseevx](https://github.com/aalekseevx/) and [@pougetat](https://github.com/pougetat), pion already has a working FlexFEC03 sender in https://github.com/pion/interceptor. We need to add FEC receiving & decoding support too.
+
+> [3DRX](github.com/3DRX)'s personal thought, please feel free to delete once discussion resolved with a conclution.  
+> Along the way, we may or may not have to change the existing receiver side interceptor's behavior. Current behavior with video + rtx is interceptor get's bind twice, once on video ssrc, once on rtx ssrc. If we want to add FEC decode support without changing pion/webrtc's internal architecture, we will need to make interceptors bind to another track, the fec ssrc. There've been a discussion [here](https://github.com/pion/webrtc/pull/3157) about the possibility of only bind interceptor once, and provide all ssrc's information (just like send side, the StreamInfo struct already have rtx and fec ssrc attributes, but they are not set on receive side), this certainly will break all existing interceptors that binds to a remote(receiving) track.
+
 ## Ideas we built!
 
 ### Autoscaling/Distributed SFU
