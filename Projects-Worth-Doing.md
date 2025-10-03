@@ -7,17 +7,6 @@ This is a list of projects that pass these tests.
 * No bikeshedding. Pion maintainers agree issue is worth solving.
 * Fun/rewarding for developer. It's a project someone can be proud of
 
-## DTLS 1.3
-Pion currently only supports DTLS 1.2 implementing 1.3 has a bunch of improvements
-that would help out Pion users.
-
-- Faster connect times (One less round trip during handshake)
-- Less overhead (Record layer is smaller)
-- Privacy (SeqNums encrypted )
-- Security (Only AEAD ciphers)
-
-[Issue](https://github.com/pion/dtls/issues/188)
-
 ## ICE sendmmsg support
 Pion sends UDP packets one at a time. Doing this send syscall is the most expensive
 operation happening for most Pion users. For some platforms it is possible to batch
@@ -59,3 +48,45 @@ the best thing to read on the topic. It ends with a very exciting summary.
     saturated connections and in the event of tail loss. The benefits
     are not limited to loss. RACK is also much more resilient
     against packet reordering in the network.
+
+## DTLS 1.3
+Pion currently only supports DTLS 1.2 implementing 1.3 has a bunch of improvements
+that would help out Pion users.
+
+- Faster connect times (One less round trip during handshake)
+- Less overhead (Record layer is smaller)
+- Privacy (SeqNums encrypted )
+- Security (Only AEAD ciphers)
+
+[Issue](https://github.com/pion/dtls/issues/188)
+
+## Improve ICE Candidate Selection Logic
+WebRTC connection times are slower if Pion is the Controlling ICE Agent (vs the Controlled Agent).
+This has been filed as the following issues.
+
+[pion/webrtc#3174](https://github.com/pion/webrtc/issues/3174)
+[pion/ice#324](https://github.com/pion/ice/issues/324)
+
+If these are fixed we could reduce the connection times by 2 seconds in some cases!
+
+### Add a MPEG Transport Stream implementation to pion/webrtc
+Having this in-tree would make building media projects a lot easier! Connecting WebRTC
+to SRT and other systems often involves having to process MPEG Transport Streams.
+
+See [pion/webrtc#3169](https://github.com/pion/webrtc/issues/3169)
+
+## Finish `pion/explainer`
+WebRTC developers are often frustrated/confused by the Offer/Answer in WebRTC. This
+project offers a Web UI where developers can paste in their offer/answer and then lets
+them interact and modify to learn more.
+
+It might make more sense to restart this project from scratch! The project involves
+using Go + WASM and `pion/sdp` to parse and explain the values.
+
+You can then link to webrtforthecurious.com maybe to help teach users.
+
+## Finish `pion/opus`
+Pion Opus only provides a Silk Decoder. This will be a long project, but maybe starting
+with a Silk encoder is a good place.
+
+When this is complete we could provide users with pure Go conferencing software!
