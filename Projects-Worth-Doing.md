@@ -90,3 +90,12 @@ Pion Opus only provides a Silk Decoder. This will be a long project, but maybe s
 with a Silk encoder is a good place.
 
 When this is complete we could provide users with pure Go conferencing software!
+
+## Update awesome-pion
+Lots of great Pion projects have been built recently. We should update https://github.com/pion/awesome-pion to show them off
+
+## Upgrade projects to v4
+We should look through all the v3 importers on [this](https://pkg.go.dev/github.com/pion/webrtc/v3?tab=importedby) page
+and update them to v4 if possible.
+
+If they can't be updated to v4 we should fix the problem that is keeping them on v3!
