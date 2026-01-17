@@ -11,9 +11,6 @@ We want to add everyone's ideas, please join [Slack](https://pion.ly/slack) and 
 ### Pure Go Encoder/Decoders
 We should explore the value of implementing a pure Go Opus encoder/decoder. If it could open up new interesting projects it could be worth exploring, or it could be a lot of effort for little value.
 
-### WebRTC on Embedded Devices
-There is a large demand for embedded/IoT devices. People want something that is easy to build, and has a very small footprint. We need to make `Pion WebRTC` work with [TinyGo](https://github.com/tinygo-org/tinygo) and document/explain how to easily use it. This could open up an entire market of devices that communicate inside the same LAN.
-
 ### Improve WebRTC Standards
 WebRTC doesn't work for all Pion users yet. We have added some proprietary extensions, we should work on upstreaming these changes.
 * Restrict candidate gathering to only some interfaces/port ranges
@@ -73,10 +70,15 @@ Use the existing examples
 
 Thanks to [@aalekseevx](https://github.com/aalekseevx/) and [@pougetat](https://github.com/pougetat), pion already has a working FlexFEC03 sender in https://github.com/pion/interceptor. We need to add FEC receiving & decoding support too.
 
-> [3DRX](github.com/3DRX)'s personal thought, please feel free to delete once discussion resolved with a conclution.  
+> [3DRX](github.com/3DRX)'s personal thought, please feel free to delete once discussion resolved with a conclution.
 > Along the way, we may or may not have to change the existing receiver side interceptor's behavior. Current behavior with video + rtx is interceptor get's bind twice, once on video ssrc, once on rtx ssrc. If we want to add FEC decode support without changing pion/webrtc's internal architecture, we will need to make interceptors bind to another track, the fec ssrc. There've been a discussion [here](https://github.com/pion/webrtc/pull/3157) about the possibility of only bind interceptor once, and provide all ssrc's information (just like send side, the StreamInfo struct already have rtx and fec ssrc attributes, but they are not set on receive side), this certainly will break all existing interceptors that binds to a remote(receiving) track.
 
 ## Ideas we built!
+
+### WebRTC on Embedded Devices
+See [libpeer](https://github.com/sepfy/libpeer). A WebRTC library that is designed for microcontrollers.
+
+There is a large demand for embedded/IoT devices. People want something that is easy to build, and has a very small footprint. We need to make `Pion WebRTC` work with [TinyGo](https://github.com/tinygo-org/tinygo) and document/explain how to easily use it. This could open up an entire market of devices that communicate inside the same LAN.
 
 ### Autoscaling/Distributed SFU
 See [LiveKit](https://livekit.io/). An OpenSource SFU that comes with full Kubernetes support out of the box.
