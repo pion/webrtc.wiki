@@ -10,11 +10,19 @@ Join our [discord](https://pion.ly/discord) or create a GitHub issue would love 
 Greatest impact we can have on peoples lives. Should we start a system making it easier for companies
 looking for WebRTC developers to hire Pion contributors? Can we pay people to work on Pion?
 
-### Find a owner/maintainer for every Pion repo
-This doesn't have to be anything offical, and the developer doesn't even need to fix the issue. It would
-be good for someone to care/have a vision for the repo. Would be nice to just try and keep issue/PRs at 0.
+### Find owners/maintainers for every Pion repo
 
-This is our count per repo on 2026-01-19
+Each Pion repository should have multiple maintainers (at-least 2-3) who care about the project and have a rough vision for where it's going.
+
+This doesn't need to be official or heavy-weight, and maintainers don't need to personally fix every issue. The goal is simply that:
+
+1. Someone is paying attention.
+2. Issues and PRs are acknowledged.
+3. Multiple repo maintainers so local direction and context aren't lost when one person is busy or disappears.
+
+A healthy target would be to keep open issues and PRs as close to zero as possible, or at least always understood and intentionally open.
+
+This is our current open issue/PR count per repo as of 2026-01-19:
 
 ```
 webrtc                       69
