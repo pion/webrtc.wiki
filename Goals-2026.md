@@ -59,6 +59,8 @@ webrtc-voicemail             0
 
 ### Release a initial version of [ion](https://github.com/pion/ion)
 A WebRTC Server that autoscales and handles common use cases out of the box.
+- Native container and K8s support.
+- Abstraction around media stream for future things like AI support? 
 
 ### WebRTC easier on microcontrollers
 WebRTC on microcontrollers allows developers to build their own security cameras, robotics, AI assistants etc..
