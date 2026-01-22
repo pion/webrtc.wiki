@@ -70,6 +70,11 @@ Lots of interesting projects and products, but still too hard for most to jump i
 this project would have a huge impact. Making it work for Arduino would open it up to a whole new
 segment of developers.
 
+### Networking and Performance
+Continue optimizing the core libraries to handle higher loads and more complex network environments.
+- **Connection Bonding:** Bonding multiple network interfaces would allow for greater throughput by aggregating bandwidth across connections.
+- **sendmmsg support:** `sendmsg` support on Linux devices would allow sending multiple messages in one system call, which should significantly reduce overhead and latency for high-throughput application.  
+
 ### Interactive Learning+Debugging of Offer/Answer model
 Users can drop their Offer/Answer and understand what is happening during the session.
 * How many media sections
