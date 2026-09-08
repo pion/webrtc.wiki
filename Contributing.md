@@ -29,6 +29,24 @@ It also is helpful to review old triaged issues, they haven't got the attention 
 * <a href="https://github.com/search?o=asc&q=label%3A%22question%22+is%3Aopen+type%3Aissue+org%3Apion&s=updated&type=Issues" target="_blank">question issues</a>
 * <a href="https://github.com/search?o=asc&q=is%3Aopen+type%3Aissue+org%3Apion&s=updated&type=Issues" target="_blank">all issues</a>
 
+### AI-Assisted Pull Requests
+
+> This policy applies to pull requests submitted after September 8, 2026.
+
+We don't consider AI use to be a problem, but **you are responsible for the code you submit**. You should review the code and understand how it works, and be able to explain and discuss the implementation during review.
+
+We also expect review discussions to be human. Please respond to questions and feedback yourself rather than just passing them through an AI agent and directly back to the discussion.
+
+Please write the PR description yourself, in your own words. Avoid submitting long, automatically generated descriptions. The description should clearly explain:
+
+* What problem does this PR solve?
+* Why is this change needed? For example you have a use case, or fixing the interoperability with another client?
+* Any related specs or other implementation code if applied.
+
+If an AI tool helped identify an issue, please verify that the issue is real and reproducible before opening a PR. We have found that many CVEs and DoS vulnerabilities identified by AI agents are false positives or just unreachable in practice.
+
+PRs that appear to be un-reviewed agent output, have unnecessarily long AI-generated descriptions, or whose authors can't explain the changes may be deprioritized (we'll start adding tags to these PRs) or closed them if we fail to understand what change.
+
 ### Documentation
 [WebRTC for the Curious](https://webrtcforthecurious.com) is a Open Source book we are working on. Your feedback and involvement would really help the WebRTC community.
 
