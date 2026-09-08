@@ -63,6 +63,7 @@ Talk to a developer on <a href="https://pion.ly/slack/" target="_blank">Slack</a
 The following developers are available for mentoring, and are happy to help you through the whole process.
 
 * Sean DuBois <a href='https://github.com/Sean-Der' target='_blank'>Sean-Der</a>
+* Jo Turk <a href='https://github.com/joturk' target='_blank'>Jo Turk</a> - Discord: <a href='https://discord.com/users/748788223324454922' target='_blank'>@joixio</a> 
 
 ### Run all automated tests and checks before submitting.
 Your code will likely not be reviewed if it fails the automated checks. The code may be high quality, but most developers assume it isn't ready until the build is green.
