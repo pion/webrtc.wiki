@@ -6,8 +6,6 @@ This release adds DTLS 1.3 and DTLS restarts. Remote tracks are announced as soo
 
 These new features required breaking changes. Please read them carefully, most of these things can't be caught at compile time. Reading this document could save a lot of time debugging. Each change will have a linked commit. Looking at `examples/` in the linked commit should show what code you need to change in your application.
 
-> **Draft:** These notes are being written for v5.0.0. The changes below are present in [v5.0.0-rc.3](https://github.com/pion/webrtc/releases/tag/v5.0.0-rc.3). Follow [the v5 release tracker](https://github.com/pion/webrtc/issues/3561) for remaining work.
-
 ## Breaking Changes
 
 ### PeerConnections no longer close on DTLS Close
