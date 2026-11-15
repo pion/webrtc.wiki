@@ -127,9 +127,11 @@ The obsolete `pkg/null` package has also been removed. [Change](https://github.c
 
 ## New Features
 
-### DTLS 1.3 and DTLS Restarts
+### DTLS 1.3
 
 The transport stack adds DTLS 1.3 support through [DTLS v4](https://github.com/pion/webrtc/commit/f3f54369bcce3ba78c491aecdcbfab357a90947e).
+
+### DTLS Restarts
 
 `OfferOptions.DTLSRestart` requests a new DTLS association and also implies an ICE restart. During renegotiation it generates a new local certificate and fingerprint. Remote restart detection accounts for changes to the fingerprint, `tls-id` or DTLS role. See [restart support](https://github.com/pion/webrtc/commit/591900d1d034378e3ddfeb9ae61dd242dc030d1c), [certificate rotation](https://github.com/pion/webrtc/commit/141274245dfd68856696e4c658bebcea212c05ef) and the current [offer options](https://github.com/pion/webrtc/blob/v5.0.0-rc.3/offeransweroptions.go).
 
@@ -140,10 +142,6 @@ When acting as a DTLS server with a full ICE agent, Pion now skips the DTLS `Hel
 ### Codec Changes during Renegotiation
 
 Reused transceivers now refresh codec preferences derived from the remote description when a subsequent offer changes the codec. Explicit application choices made through `SetCodecPreferences` are preserved. The regression coverage includes codec changes per MID and rejected media sections. [Change](https://github.com/pion/webrtc/commit/0c8c424aa3fbd1ae6f963654510e381be88d4e53).
-
-### More Transport and RTP Statistics
-
-`/v5` adds [outbound RTP statistics](https://github.com/pion/webrtc/commit/7edc4f526228c26d5c80e524dde01be2f0f0875d) and improves [DTLS and SRTP statistics](https://github.com/pion/webrtc/commit/fb1274dc18241ca14981861f3c7842ca9a23041a). Transport stats are owned by the DTLS transport and include information about the underlying ICE transport. [Ownership change](https://github.com/pion/webrtc/commit/326a6565d7a881516447d24af959b7ae0fe5f4e3).
 
 ## WebRTC for the Curious
 
