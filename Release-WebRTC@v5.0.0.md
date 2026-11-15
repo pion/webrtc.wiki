@@ -10,30 +10,6 @@ These new features required breaking changes. Please read them carefully, most o
 
 ## Breaking Changes
 
-### Go Module and Go Version
-
-`/v5` uses the module path `github.com/pion/webrtc/v5`. Update your imports, including subpackages such as `pkg/media` and `pkg/media/samplebuilder`.
-
-#### Before
-
-```go
-import "github.com/pion/webrtc/v4"
-```
-
-#### After
-
-```go
-import "github.com/pion/webrtc/v5"
-```
-
-The current release candidate requires Go 1.24.0 or later. To try it, run:
-
-```sh
-go get github.com/pion/webrtc/v5@v5.0.0-rc.3
-```
-
-See the [go.mod for this candidate](https://github.com/pion/webrtc/blob/v5.0.0-rc.3/go.mod).
-
 ### PeerConnections no longer close on DTLS Close
 
 Before `/v5` a remote DTLS close notification would close the entire PeerConnection. The DTLS transport can now close while the PeerConnection stays open. This allows a new DTLS association to be established through a DTLS restart.
