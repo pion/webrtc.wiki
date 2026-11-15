@@ -123,8 +123,6 @@ Statistics now follow the current WebRTC statistics model more closely. If your 
 - ICE candidate `ip` is now `address`. [Change](https://github.com/pion/webrtc/commit/bfe8f1e65521b733e9ba771d6041b03e815bf001).
 - RTP packet counters such as `PacketsSent` and `PacketsReceived` now use `uint64`. [Change](https://github.com/pion/webrtc/commit/06ba77a334e2807cf6b70952a67bf8c2d97f5ead).
 
-The obsolete `pkg/null` package has also been removed. [Change](https://github.com/pion/webrtc/commit/015bbd2e3d6e33bd94de87b4f927ed8b1f6e8068).
-
 ## New Features
 
 ### DTLS 1.3
