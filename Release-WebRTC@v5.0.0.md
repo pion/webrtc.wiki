@@ -125,6 +125,38 @@ Statistics now follow the current WebRTC statistics model more closely. If your 
 
 ## New Features
 
+Some of these features were also delivered in v4 point releases. This section covers improvements since v4.0.0.
+
+### RTP Header Encryption (Cryptex)
+
+WebRTC encrypts media with SRTP, but RTP header extensions can still reveal information about the stream. Cryptex (RFC 9335) adds encryption for RTP header extensions and contributing source identifiers (CSRCs), giving applications more privacy for their media metadata.
+
+Pion negotiates Cryptex when the remote peer supports it. Set `Configuration.RTPHeaderEncryptionPolicy` to `RTPHeaderEncryptionPolicyRequire` if your application must reject connections that cannot negotiate header encryption. You can check the result with `RTPTransceiver.RTPHeaderEncryptionNegotiated()`.
+
+This was implemented in [26f7ef](https://github.com/pion/webrtc/commit/26f7ef74103f34dafe2b317832ea1a3ef9ba689f). See the [header encryption policies](https://github.com/pion/webrtc/blob/v5.0.0-rc.3/rtpheaderencryptionpolicy.go).
+
+### DataChannel Message Interleaving
+
+A large message on one DataChannel could hold up smaller messages on other DataChannels sharing the same SCTP association. RFC 8260 message interleaving lets SCTP schedule fragments from different messages more fairly. This is useful when sending a file while also exchanging chat messages or game controls.
+
+Interleaving is negotiated automatically when both peers support it. It reduces blocking between DataChannels; ordered delivery within a DataChannel still applies.
+
+This was implemented in [pion/sctp#443](https://github.com/pion/sctp/pull/443).
+
+### Faster DataChannel Setup with SNAP
+
+SNAP moves the SCTP handshake information into the SDP offer/answer exchange, saving two network round trips when both peers support it. This lets applications start exchanging DataChannel messages sooner, especially on high-latency connections.
+
+Enable it with `SettingEngine.EnableSctpSnap(true)`. The [warp example](https://github.com/pion/webrtc/blob/v5.0.0-rc.3/examples/warp/main.go) shows how to configure it.
+
+This was implemented in [f3879a](https://github.com/pion/webrtc/commit/f3879aef1f5e650b195c8e74d2c298e54e31dbdf).
+
+### Hostnames in ICE Candidates
+
+Remote ICE candidates can now use DNS hostnames. Pion resolves the hostname before adding the candidate to its connectivity checks. This is useful for custom servers and signaling gateways that advertise named endpoints instead of literal IP addresses.
+
+This was implemented in [pion/ice@8cfaa2](https://github.com/pion/ice/commit/8cfaa2ea1e409d43848c64ceee1bdf8908fb9687).
+
 ### DTLS 1.3
 
 The transport stack adds DTLS 1.3 support through [DTLS v4](https://github.com/pion/webrtc/commit/f3f54369bcce3ba78c491aecdcbfab357a90947e).
